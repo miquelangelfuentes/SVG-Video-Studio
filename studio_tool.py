@@ -53,7 +53,7 @@ def check_audio(p,meta):
     return audio
 
 def review(id,width,height):
-    p,m=project(id);check_audio(p,m);out=p/'review';out.mkdir(exist_ok=True)
+    p,m=project(id);check_import(p);check_audio(p,m);out=p/'review';out.mkdir(exist_ok=True)
     with page_for(id,width,height) as (page,errors):
         samples=sorted({0,*[s['start']+(s['end']-s['start'])*q for s in m['scenes'] for q in (.05,.5,.95)]})
         for i,t in enumerate(samples):
@@ -66,8 +66,15 @@ def review(id,width,height):
         if errors: raise RuntimeError('\n'.join(errors))
     print(f'PASS: {len(samples)} sampled frames, bounds and repeat-frame test; inspect {out} manually.')
 
+def check_import(p):
+    if (p/'input/integrity.json').exists():
+        from import_project import verify
+        verify(p)
+
 def render(id,width,height,fps):
-    p,m=project(id);audio=check_audio(p,m);fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out.mkdir(parents=True,exist_ok=True)
+    p,m=project(id);check_import(p)
+    if any(s['id']=='placeholder' for s in m['scenes']):raise ValueError('Replace the storyboard placeholder before rendering')
+    audio=check_audio(p,m);fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out.mkdir(parents=True,exist_ok=True)
     if min(width,height,fps)<=0 or width%2 or height%2 or width*9!=height*16: raise ValueError('Use positive even 16:9 dimensions and positive fps')
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)

@@ -7,3 +7,5 @@
 - Do not commit raw recordings, private assets, rendered output or secrets. Check actual publication rights; keep an asset register. Never silently publish user media.
 - Run `npm test`, `python -m py_compile studio_tool.py`, `python studio_tool.py review <id>`, then a short draft render before a full render. Inspect the video, not only code or screenshots. Document skipped checks and reasons in the review log. Do not claim a browser or render check passed without running it.
 - Keep changes small, reproducible and documented. Update docs/ROADMAP.md and project review after each milestone.
+
+- Prefer `python import_project.py create <id> <audio> <srt>` and `python import_project.py verify <id>` for new projects. Keep the integrity record and original inputs private; replace the placeholder only after storyboarding. Run `python -m unittest discover -s tests -p 'test_*.py'` for import regression tests.

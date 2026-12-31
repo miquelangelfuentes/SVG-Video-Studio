@@ -8,3 +8,7 @@
 6. Export final video plus original subtitles and editable source. Confirm rights and permissions before publication. Keep private inputs local. Archive a manifest of tool versions, source hashes and render parameters; use incremental rendering only after cache invalidation is verified (future feature).
 
 Storyboard columns: scene ID | start/end seconds | subtitle cue IDs | intended learning | visual states and motion | source/asset | review status.
+
+## Importing existing narration
+
+Use `python import_project.py create <id> <audio> <srt>` to copy inputs byte-for-byte, detect duration, validate cue intervals, warn on overlaps and initialize the storyboard. Use `verify <id>` before modifying scenes or rendering. Review warnings, supported browser codecs and private metadata. The importer deliberately creates a single placeholder scene rather than automatically turning every subtitle into a scene; final rendering refuses this placeholder.

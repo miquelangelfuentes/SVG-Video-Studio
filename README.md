@@ -35,3 +35,13 @@ v0.1 scaffold. Unit tests and an independent FFmpeg encoding smoke test passed. 
 ## Local integration smoke test
 
 Run `python smoke_test.py` to test the six-second demo with Chromium, encoding, decoded frame checks and input/subtitle hashes. For a separate SVG-only check, run `python smoke_test.py --svg-only` (requires an FFmpeg build with the `librsvg` decoder; see `ffmpeg -decoders`). This produces `output/demo/svg-smoke.mp4`, not a production browser render. Neither command uses hosted services. The SVG-only test has passed; the browser test remains blocked in the managed environment.
+
+## Import your existing audio and SRT
+
+```sh
+python import_project.py create M2A path/to/narration.wav path/to/subtitles.srt
+python import_project.py verify M2A
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The importer probes the original audio, validates UTF-8 SRT timing (up to 1 ms end tolerance), reports overlapping cues, copies bytes unchanged to ignored `projects/M2A/input/`, records SHA-256 hashes, and creates a project manifest and placeholder scene. Existing projects are never overwritten. Start the preview server and open `/studio/index.html?project=M2A`. Replace the placeholder after storyboarding; rendering rejects it. Review/render recheck recorded input integrity. WAV, MP3, M4A, AAC, OGG, Opus, FLAC and WebM extensions are accepted for probing; browser playback support varies by codec and build and must be tested. Non-UTF-8 and non-SRT subtitle files are not supported yet. Review all project metadata before committing to this public repository; no narration or SRT is published by the importer.
