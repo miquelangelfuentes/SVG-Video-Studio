@@ -63,3 +63,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, originals unchanged.
 - `tests/export-guided-frames.js`: 180 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 18 seconds (ffprobe confirmed). Six decoded intermediate/final frames inspected: context and enlarged crop are visible, outlines move to the intended regions, quotation remains legible. The PNG is a raster of an existing project-owned composition, not a software UI screenshot. No new dependencies.
 - The SVG-only fixture exercises approval and image rendering, not the browser fetch loader. The checks cannot verify redaction, provenance truth, or full PNG validity; cropped assets retain full image bytes. Actual Chromium image loading, frame-by-frame screenshot timing, real subtitles and external UI screenshots remain unverified. Browser check not re-run due to previously recorded restriction.
+
+## 2026-12-31 — turn 11 animated gallery
+
+- `npm test`: 36/36 pass, including three new registry tests for completeness/unique IDs, serializable metadata, deterministic changing SVG output and cue-anchor rendering for entries with declared targets. Python import tests: 4/4 pass. `node --check studio/gallery.js` passes.
+- `python smoke_test.py --svg-only`: PASS, 60 frames, six seconds, original inputs preserved.
+- `node tests/prepare-gallery.js output/gallery-frames` generated the local raster and metadata for thirteen components and all 780 sample frames. FFmpeg encoded a silent 78-second H.264 MP4 at 640×360, 10 fps; ffprobe confirmed duration, resolution and frame count. Thirteen decoded final-state frames inspected, no visible clipping in those samples.
+- Browser gallery interactions, responsive layout, keyboard navigation and real narration are unverified. Browser test not re-run due to previously recorded restriction. The gallery requires prior local sample preparation with FFmpeg librsvg; no new dependencies. The registry is descriptive and sample-specific. The existing focus pattern has no event anchors.

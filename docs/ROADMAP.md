@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Ten of the proposed 20 development turns have been executed; 10 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Eleven of the proposed 20 development turns have been executed; 9 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 3. Core engine and import | Partial; SVG-only integration and import tests pass | Run integrated Chromium render and playback on normal local installation; validate other audio codecs |
 | 4. Preview and timeline | Partial; scene/cue tracks, boundary edits, cue-anchored events and local draft persistence implemented | Verify actual browser interactions and Windows persistence; consider waveform and direct save |
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
-| 6. Portfolio | Thirteen patterns; screenshot and document expansion implemented | Build gallery; verify browser and real media |
+| 6. Portfolio | Thirteen patterns and local animated gallery implemented | Verify gallery interactions, browser and real media |
 | 7. Codex skill | Draft | Test on an actual tutorial, incorporate expanded portfolio and QA |
 | 8. QA | Partial | Add text overlap, contrast, subtitle collision, asset audit and duration checks; inspect renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
@@ -34,5 +34,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 10: raster context/detail, guided screenshot annotation and document excerpt focus; thirteen reusable components. Local PNG provenance/review assertions, SHA-256 and crop bounds checks. 37 combined JS/Python tests pass; 180-frame sample encoded and six representative frames inspected. No real external application screenshot or automatic redaction tested.
 
+- Turn 11: central registry of all thirteen patterns, Catalan local animated gallery with filters and playback controls, generated metadata and raster sample, 40 combined JS/Python tests pass. All 780 gallery frames encoded and thirteen final-state frames inspected.
+
 ## Next milestone
-Turn 11: build an animated component gallery with a central component registry, reproducible previews, usage guidance, event target and parameter metadata. Verify all examples and distinguish browser checks from SVG-only checks. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 12: extend research on educational video and agent-assisted production, review source quality and licences, and consolidate a practical Codex skill for source-grounded, narration-driven authoring using the registry and QA workflow. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

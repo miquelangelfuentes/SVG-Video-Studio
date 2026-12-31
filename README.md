@@ -83,3 +83,21 @@ The provisional visual system is implemented in `studio/design.js`, with a share
 ## Guided demonstrations (turn 10)
 
 `studio/guided-patterns.js` adds screenshot context/detail, guided highlights and document excerpt emphasis. Images are local reviewed PNG derivatives with SHA-256, source and permission records. Cropping is not redaction: the complete PNG is embedded, so remove private pixels and metadata before import. See `docs/PORTFOLIO.md` for the parameter conventions, reproduction commands and remaining limitations. The portfolio now contains thirteen patterns.
+
+## Animated component gallery (turn 11)
+
+Prepare the gallery's project-owned raster sample and machine-readable registry (requires the optional FFmpeg librsvg decoder):
+
+```sh
+node tests/prepare-gallery.js
+python studio_tool.py preview
+```
+
+Open `http://127.0.0.1:8000/studio/gallery.html` or follow the gallery link in the studio. The Catalan gallery offers category filtering, selection, play/pause, restart and seeking for thirteen six-second examples, with educational uses, parameters, module/function names, limitations and sample target IDs. No autoplay, no network services. The generated registry JSON and PNG are local ignored files; regenerate after changes. The registry source is `studio/registry.js`. For an independent video of all examples:
+
+```sh
+node tests/prepare-gallery.js output/gallery-frames
+ffmpeg -framerate 10 -i output/gallery-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/gallery-demo.mp4
+```
+
+Browser interactions remain unverified. The gallery is a local reference, not a component editor or a published website.

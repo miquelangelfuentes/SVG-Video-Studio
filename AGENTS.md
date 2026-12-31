@@ -17,3 +17,5 @@
 - Prefer shared deterministic primitives in `studio/motion.js` and follow `docs/MOTION.md`. Use cue-aware progress for declared targets, keep connectors attached to moving objects, avoid decorative loops and check intermediate states as well as endpoints.
 
 - For captures, use authentic approved local PNG derivatives, record source/version and rights, permanently redact private pixels and metadata before embedding, and verify hashes. A crop or overlay is not redaction. Do not set human approval flags without review. Keep user images and metadata private unless explicitly approved for publication. Quote excerpts faithfully and identify their source.
+
+- Consult `studio/registry.js` and `docs/PORTFOLIO.md` when selecting a visual pattern. Treat example parameters and targets as sample-specific, not an exhaustive schema. Do not copy fictional data or fallback timings into a real tutorial. Regenerate the local gallery with `node tests/prepare-gallery.js`; keep generated files ignored.

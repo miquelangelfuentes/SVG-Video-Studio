@@ -7,3 +7,5 @@ projects/*/review/
 
 projects/*/.timeline-lock/
 projects/*/.timeline-*.tmp
+
+studio/generated/

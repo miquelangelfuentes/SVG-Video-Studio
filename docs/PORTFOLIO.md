@@ -80,3 +80,11 @@ ffmpeg -framerate 10 -i output/guided-frames/%03d.svg -c:v libx264 -pix_fmt yuv4
 ```
 
 Three six-second examples were encoded and six representative frames inspected. The browser loader, actual software screenshots, real captions, image decoding in Chromium and production performance of embedded PNGs remain unverified. No automated redaction or screenshot capture feature is claimed.
+
+## Turn 11: central registry and animated gallery
+
+The thirteen existing patterns are indexed in `studio/registry.js`, grouped into processes, concepts/data and demonstrations. Each entry supplies module/function, parameters, example target IDs, didactic use, constraints, a six-second sample and a deterministic draw function. The original selective-focus pattern has no editable event targets; the others expose the targets of the sample. This is a catalogue of examples, not a complete schema or free-form scene editor.
+
+Run `node tests/prepare-gallery.js` from the repository root to generate the project-owned sample PNG and machine-readable `studio/generated/registry.json` (FFmpeg with librsvg required). Start the local studio server and open `/studio/gallery.html`. The interface is in Catalan and starts paused at the final state; select a pattern, play/pause, restart or seek manually. The generator can export a complete sequence of frames using an optional output directory. Generated files are ignored, and no private media is needed.
+
+The local SVG-only integration encoded all thirteen six-second samples into a 78-second video, with 780 frames at 640×360. Thirteen decoded final-state frames were inspected. The gallery browser interactions and responsive layout remain unverified. The raster sample depicts our own hierarchy composition, and the chart data are explicitly fictitious.
