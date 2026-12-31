@@ -9,3 +9,6 @@ projects/*/.timeline-lock/
 projects/*/.timeline-*.tmp
 
 studio/generated/
+
+# Real pilot projects contain private source material and scene content.
+projects/pilot-*/

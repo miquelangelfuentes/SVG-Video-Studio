@@ -24,3 +24,7 @@ Capture actual software states from the relevant version, not generated substitu
 ## Acceptance and evidence (turn 12)
 
 Use the source-register.md and review.md templates from projects/template (copy into imported projects if absent). Map each material visual claim to its source, keep unsupported claims out of the storyboard, and distinguish illustrative data from factual data. Identify visual information not conveyed by narration and provide a descriptive transcript or equivalent appropriate to the audience. Existing SRT is immutable: flag missing relevant audio information and provide an approved separate accessible derivative if needed. No fixed video-length rule overrides approved narration. Follow the skill's definition of done; evaluate skill behavior with docs/SKILL-EVALUATION.md before claiming it reliably produces finished tutorials. A real user pilot and local browser verification remain required.
+
+## Real pilot preparation (turn 18)
+
+Use `prepare_pilot.py` and `docs/PILOT.md` for a private pilot with actual audio, matching SRT and supplied source documents. It creates a derived cue index and copies the brief, storyboard, source/asset registers and review templates; all pilot files are ignored by Git. Inputs verified only is not production approval. The Windows acceptance report and approved storyboard remain required before full pilot production; inspect the actual narrated video and obtain separate publication permission.

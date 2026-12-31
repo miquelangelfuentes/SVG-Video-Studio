@@ -125,3 +125,7 @@ Use `python studio_tool.py render <id> --format webm` for VP9/Opus; MP4 remains 
 ## Windows setup and local acceptance (turn 17)
 
 See [Windows setup](docs/WINDOWS.md). With Python, Node and FFmpeg/ffprobe available, run `setup-windows.ps1` in PowerShell, then `.venv\Scripts\python.exe local_integration.py`. Diagnostics and acceptance are separate; the runner uses a disposable silent demo and writes a local JSON report. Linux regression tests pass, but Chromium navigation is blocked in the managed environment. Windows acceptance and the real tutorial pilot remain pending.
+
+## Private tutorial pilot (turn 18 preparation)
+
+See [pilot handoff](docs/PILOT.md). `python prepare_pilot.py create pilot-M2A <audio> <subtitles> --source <document>` initializes an entirely Git-ignored pilot directory with byte-preserved originals, a private cue index, source hashes and planning/review templates. Run `python prepare_pilot.py verify pilot-M2A` to verify the imported inputs and source copies. This is preparation, not storyboard approval or a finished video. Complete the local Windows acceptance gate, use the actual supplied materials and obtain storyboard approval before full pilot production.

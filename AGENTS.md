@@ -29,3 +29,5 @@
 - Prefer WebM when an open-format output is suitable; retain MP4 compatibility. Check actual encoded streams and input/output hashes, keep render manifests private by default, and distinguish installed licence metadata from a complete dependency audit.
 
 - Follow `docs/WINDOWS.md` for local setup and acceptance. Run `local_integration.py` on a permitted target installation; preserve its per-stage results and inspect the actual encoded fixture. Do not bypass browser policy, misrepresent a Linux run as Windows validation, or proceed to a stable release without resolving the browser and real-pilot gates.
+
+- For a real private pilot follow `docs/PILOT.md` and `prepare_pilot.py`; keep `projects/pilot-*/` ignored, including editable scene content, and never force-add it. Verify source hashes and cue index before and after production. Record actual Windows acceptance and storyboard approval before claiming pilot completion. No silent fixture counts as a narrated pilot.
