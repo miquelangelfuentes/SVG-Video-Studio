@@ -113,3 +113,7 @@ The local review command now produces `projects/<id>/review/visual-qa.json`, wit
 ## Temporal QA (turn 14)
 
 Run `python studio_tool.py preflight <id>` before reviewing to check scene coverage, subtitle/event timing and declared local asset hashes. Review now samples frame indices around critical boundaries and includes caption-box checks in its JSON report. Register approved PNG derivatives in `input/assets.json`; see `docs/VISUAL-QA.md`. Actual browser caption geometry remains unverified. No new dependencies.
+
+## Streaming and incremental rendering (turn 15)
+
+Rendering now streams PNG frames directly into FFmpeg. Add `--incremental --cache-mib 512` to reuse identical SVG frames from a private bounded cache; progress reports submitted frames and reuse/capture counts. The complete MP4 is still encoded on every run. See `docs/RENDERING.md` for the pure-renderer contract, invalidation, cache cleanup and limitations. The SVG-only fixture and streaming tests pass; the integrated browser path remains unverified.

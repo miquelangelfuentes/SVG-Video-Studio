@@ -23,3 +23,5 @@
 - Follow `docs/VISUAL-QA.md`: inspect the JSON report and rendered samples. Declare backgrounds and alignment only when justified; document any intentional overlap or safe-area exception. Never treat unverified contrast, warnings, or a blocked browser as a pass.
 
 - Run `python studio_tool.py preflight <id>` before visual review; resolve invalid timing and changed/unregistered assets. Keep `input/assets.json` private by default, with human-reviewed records. Use the sampled caption report as evidence only for measured content, and inspect semantic speech alignment and real overlays manually.
+
+- Follow `docs/RENDERING.md`. Use incremental rendering only for pure SVG scenes, not external style changes or mutable browser state. Never treat frame cache hits as visual QA. Preserve input hashes, inspect encoded output, and report browser/cache testing scope accurately.

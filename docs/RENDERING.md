@@ -1,0 +1,20 @@
+# Streaming and incremental rendering (turn 15)
+
+The default local renderer streams each PNG screenshot directly into FFmpeg. It no longer stores a full directory of temporary frame images. The encoded MP4, subtitle copy, probe metadata and render statistics are staged in a temporary directory on the output filesystem, then replaced individually after successful encoding, stream/duration checks and source hash verification. The original audio and SRT are not edited. Individual replacements are atomic, not a transactional multi-file publication.
+
+## Commands
+
+```sh
+python studio_tool.py render M2A --width 1920 --height 1080
+python studio_tool.py render M2A --width 1920 --height 1080 --incremental --cache-mib 512
+```
+
+The optional incremental mode keys cached PNG frames by exact serialized SVG markup and a scope fingerprint of the viewport, operating system, browser version, shared studio files, local project resources and discovered font files. Project manifest and scenes.js are evaluated via their resulting SVG rather than globally invalidating every frame. This assumes trusted pure scene renderers: all visible state must be in the SVG, no mutable external styles or runtime side effects, no wall-clock animations, no external resources. If that contract is not met, use the default uncached mode. Changes to other project source files/assets, fonts or the viewport invalidate the cache broadly. Fontconfig is used on Linux; the Windows font directory discovery is not tested, and cannot guarantee identical rendering across systems. If fingerprinting fails, caching is disabled. Browser upgrades and platform changes invalidate the scope. Browser flags, drivers and unusual font configuration may affect rendering; clear the cache if uncertain. No claim of universal pixel equivalence across machines.
+
+Frames are still evaluated at every output time and the complete MP4 is re-encoded. Reuse avoids expensive screenshot capture, not all computation. Different scene markup triggers capture of the changed frames while identical frames can be reused even within a first run. Cache entries are SHA-256 checked, dimension checked, and evicted in least-recently-used order under the requested limit for recognized PNG entries. New entries from failed capture/encode runs are discarded. The cache is private in ignored output/<id>/frame-cache; deleting it when no render is running forces recapture. If a render is forcibly terminated, inspect the cache and remove its .lock only after confirming no process is active. The cache cap excludes final video, temporary encoded files and unrecognized leftovers; it is not a bound on total disk or RAM. Avoid concurrent renders to the same output project.
+
+Frame progress reports total frames, percentage, reused frames and captured frames, at one-second-of-video intervals. Rendering and encoding happen concurrently; the progress is capture/stream submission progress, not the percentage of final muxing completed. render-stats.json records successful run counts and resolution/FPS. The original audio is encoded into AAC for the MP4; original input bytes and SRT sidecar are verified.
+
+## Validation scope
+
+A browser-independent test streamed actual PNG rasterizations of the existing six-second SVG demo through the new encoder/cache. First run: 25 captures, 35 reused frames. Second run: zero captures, 60 reused. Both encoded 60 frames at 640×360 and 10 fps; decoded video frame hashes were identical and original audio/SRT hashes unchanged. This establishes reuse for the SVG-only fixture, not a measured browser performance speedup. Synthetic regression cases check selective invalidation, resource fingerprinting, cache size, corruption, failed-run cleanup and real FFmpeg encoding. Actual integrated Chromium screenshot capture and Windows cache behavior remain pending.

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Fourteen of the proposed 20 development turns have been executed; 6 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Fifteen of the proposed 20 development turns have been executed; 5 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Verify actual browser measurements, semantic synchronization and complete renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
-| 10. Refinement | Pending | Incremental renders, WebM export, reproducibility manifest, cross-platform setup, regression suite |
+| 10. Refinement | Streaming and optional frame caching implemented; independent tests pass | Verify Chromium incremental path, add WebM export, reproducibility manifest, licence audit, cross-platform setup and final regressions |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -42,5 +42,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 14: browser-independent temporal preflight, critical-frame sampling, declared PNG inventory checks and caption geometry evaluator integrated with review JSON. 51 combined JS/Python tests pass; demo preflight and SVG-only smoke test pass. Chromium still blocked; actual caption geometry remains unverified.
 
+- Turn 15: streaming MP4 encoder, optional size-limited content-addressed PNG cache, source/resource fingerprinting, frame progress and output stats. 55 combined JS/Python tests pass; SVG-only demo repeated with 35/60 and 60/60 cache hits and identical decoded frame hashes. Actual Chromium capture and Windows remain unverified.
+
 ## Next milestone
-Turn 15: optimize rendering with bounded resource use, progress reporting and safe incremental reuse; verify cache invalidation and avoid changing original inputs. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 16: add open WebM export, reproducibility metadata and a documented dependency/licence audit. Test actual encoded streams, retain original inputs and distinguish verified binaries from unreviewed transitive dependencies. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

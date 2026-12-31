@@ -90,29 +90,60 @@ def check_import(p):
         from import_project import verify
         verify(p)
 
-def render(id,width,height,fps):
-    p,m=project(id);check_import(p)
+def render(id,width,height,fps,incremental=False,cache_mib=512):
+    from render_pipeline import FrameCache,render_scope,frame_bytes,encode_frames,file_digest
+    from temporal_qa import preflight
+    p,m=project(id);check_import(p);preflight(p,m)
     if any(s['id']=='placeholder' for s in m['scenes']):raise ValueError('Replace the storyboard placeholder before rendering')
-    audio=check_audio(p,m);fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out.mkdir(parents=True,exist_ok=True)
-    if min(width,height,fps)<=0 or width%2 or height%2 or width*9!=height*16: raise ValueError('Use positive even 16:9 dimensions and positive fps')
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp=Path(tmp)
+    audio=check_audio(p,m);subs=(p/m['subtitles']).resolve();original=(file_digest(audio),file_digest(subs));source_files=[p/'project.json',p/'scenes.js'];source_before=tuple(file_digest(f) for f in source_files)
+    fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out.mkdir(parents=True,exist_ok=True)
+    if min(width,height,fps)<=0 or width%2 or height%2 or width*9!=height*16:raise ValueError('Use positive even 16:9 dimensions and positive fps')
+    if cache_mib<1:raise ValueError('Cache limit must be positive')
+    hits=0
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        tmp=Path(tmp);target=tmp/'video.mp4'
         with page_for(id,width,height) as (page,errors):
-            for i in range(count):
-                page.evaluate('(t)=>window.studio.renderAt(t)',i/fps);page.screenshot(path=str(tmp/f'{i:07d}.png'))
-                if (i+1)%max(1,fps)==0 or i+1==count:print(f'Frames {i+1}/{count} ({100*(i+1)/count:.1f}%)',flush=True)
-            if errors: raise RuntimeError('\n'.join(errors))
-        target=tmp/'video.mp4';subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(fps),'-i',str(tmp/'%07d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(target)],check=True)
-        info=probe(target);streams={s['codec_type']:s for s in info['streams']};assert streams['video']['width']==width and streams['video']['height']==height and 'audio' in streams
+            scope=None
+            if incremental:
+                try:scope=render_scope(ROOT,p,page.context.browser.version,width,height)
+                except (OSError,ValueError,subprocess.SubprocessError) as exc:print(f'Cache disabled: {exc}',flush=True)
+            with FrameCache(out/'frame-cache',cache_mib*1024**2,width,height) if scope else contextlib.nullcontext(None) as cache:
+                def capture():
+                    page.evaluate("""async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('#canvas image')].map(async el=>{const img=new Image();img.src=el.getAttribute('href')||el.getAttribute('xlink:href');await img.decode()}))}""")
+                    return page.screenshot(type='png')
+                def frames():
+                    nonlocal hits
+                    for i in range(count):
+                        page.evaluate('(t)=>window.studio.renderAt(t)',i/fps)
+                        markup=page.locator('#canvas').evaluate('(e)=>e.outerHTML') if cache else ''
+                        data,hit=frame_bytes(markup,scope,capture,cache)
+                        hits+=int(hit)
+                        if errors:raise RuntimeError('\n'.join(errors))
+                        if (i+1)%max(1,fps)==0 or i+1==count:print(f'Frames {i+1}/{count} ({100*(i+1)/count:.1f}%) | reused {hits} | captured {i+1-hits}',flush=True)
+                        yield data
+                print('Rendering and encoding concurrently',flush=True)
+                encode_frames(frames(),audio,target,fps)
+                if errors:raise RuntimeError('\n'.join(errors))
+                if tuple(file_digest(f) for f in source_files)!=source_before:raise RuntimeError('Scene source or manifest changed during render')
+                if scope and scope!=render_scope(ROOT,p,page.context.browser.version,width,height):raise RuntimeError('Rendering resources changed during render')
+        info=probe(target);streams={s['codec_type']:s for s in info['streams']}
+        v=streams['video']
+        if (v['width'],v['height'],int(v['nb_frames']))!=(width,height,count) or 'audio' not in streams:raise RuntimeError('Unexpected output stream metadata')
         if abs(float(info['format']['duration'])-m['duration'])>1/fps+.05:raise RuntimeError('Unexpected output duration')
-        shutil.copyfile(target,out/'video.mp4');shutil.copyfile(p/m['subtitles'],out/'subtitles.srt');(out/'ffprobe.json').write_text(json.dumps(info,indent=2))
-    print(f'PASS: {out / "video.mp4"}')
+        if (file_digest(audio),file_digest(subs))!=original:raise RuntimeError('Original inputs changed during render')
+        shutil.copyfile(subs,tmp/'subtitles.srt')
+        if file_digest(tmp/'subtitles.srt')!=original[1]:raise RuntimeError('Subtitle copy mismatch')
+        (tmp/'ffprobe.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
+        (tmp/'render-stats.json').write_text(json.dumps({'frames':count,'reused':hits,'captured':count-hits,'cache_enabled':bool(scope),'fps':fps,'resolution':[width,height]},indent=2),encoding='utf-8')
+        for name in ('video.mp4','subtitles.srt','ffprobe.json','render-stats.json'):os.replace(tmp/name,out/name)
+    print(f'PASS: {out / "video.mp4"} | reused {hits}/{count}',flush=True)
 
 def main():
     parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='cmd',required=True);sub.add_parser('demo');s=sub.add_parser('preflight');s.add_argument('project');s=sub.add_parser('preview');s.add_argument('--port',type=int,default=8000)
     for name in ['render','review']:
         s=sub.add_parser(name);s.add_argument('project');s.add_argument('--width',type=int,default=1920);s.add_argument('--height',type=int,default=1080)
-        if name=='render':s.add_argument('--fps',type=int)
+        if name=='render':
+            s.add_argument('--fps',type=int);s.add_argument('--incremental',action='store_true');s.add_argument('--cache-mib',type=int,default=512)
     a=parser.parse_args()
     if a.cmd=='demo':demo()
     elif a.cmd=='preflight':
@@ -121,5 +152,5 @@ def main():
     elif a.cmd=='preview':
         with server(a.port) as srv:print(f'http://127.0.0.1:{a.port}/studio/index.html?project=demo',flush=True);srv.serve_forever()
     elif a.cmd=='review':review(a.project,a.width,a.height)
-    else:render(a.project,a.width,a.height,a.fps)
+    else:render(a.project,a.width,a.height,a.fps,a.incremental,a.cache_mib)
 if __name__=='__main__':main()
