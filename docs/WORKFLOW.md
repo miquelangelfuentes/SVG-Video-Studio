@@ -12,3 +12,7 @@ Storyboard columns: scene ID | start/end seconds | subtitle cue IDs | intended l
 ## Importing existing narration
 
 Use `python import_project.py create <id> <audio> <srt>` to copy inputs byte-for-byte, detect duration, validate cue intervals, warn on overlaps and initialize the storyboard. Use `verify <id>` before modifying scenes or rendering. Review warnings, supported browser codecs and private metadata. The importer deliberately creates a single placeholder scene rather than automatically turning every subtitle into a scene; final rendering refuses this placeholder.
+
+## Cue-anchored animation events
+
+Declare supported scene targets, then assign absolute or subtitle-relative event timing. Check each event fits inside its scene. Review actual visual changes before exporting. Use the local draft-application CLI to validate and persist only the manifest; reload the preview and verify original input integrity. One event per target is supported; custom scenes must consume the animation context explicitly.

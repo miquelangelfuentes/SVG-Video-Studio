@@ -24,3 +24,9 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, 6 seconds, originals unchanged.
 - `python smoke_test.py`: still blocked at Chromium navigation by `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Actual interaction, layout, zoom, browser download and keyboard behavior are not verified. The unit tests validate logic, not the DOM.
 - Scene edits are intentionally in-memory with manual JSON export; no server write, no new dependencies. Audio duration track is not a waveform. Animation event editing and safe persistence remain turn 5 work.
+
+## 2026-12-31 — turn 5 animation events and persistence
+
+- `npm test`: 13/13 pass; five new tests cover cue anchors, deterministic seek, invalid/duplicate targets and boundary conflicts, actual SVG opacity changes, draft metadata and stale-draft rejection, and filesystem persistence preserving audio/SRT bytes. Python import tests: 4/4 pass. JS syntax checks and Python compilation pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, 6 seconds, originals unchanged. The demo uses default timings; the cue-anchored opacity changes are separately unit-tested.
+- `python smoke_test.py`: remains blocked at Chromium navigation with `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Actual timeline UI interaction, browser download, browser audio synchronization and Windows filesystem behavior remain unverified. Local CLI persistence verified on Linux fixtures; no real user media supplied. One event per declared target, no direct browser write endpoint, no added dependencies.

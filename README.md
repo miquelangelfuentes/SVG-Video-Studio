@@ -48,4 +48,18 @@ The importer probes the original audio, validates UTF-8 SRT timing (up to 1 ms e
 
 ## Visual timeline (turn 4)
 
-The preview now includes scene blocks, locked subtitle cues with separate overlap lanes, a locked audio-duration track, a playhead and zoom from 1× to 8×. Click a block to seek to its start or click an empty track position. Edit a shared scene boundary numerically and apply; the adjacent scenes remain contiguous and must each retain at least one frame of duration. Reset discards draft edits. Export downloads a validated `project.json`; review and replace the local manifest manually to persist changes for rendering. The original audio/SRT are never written. The audio track is a duration bar, not a waveform. Adding/deleting scenes, animation events, direct persistence and integrated browser validation are pending.
+The preview now includes scene blocks, locked subtitle cues with separate overlap lanes, a locked audio-duration track, a playhead and zoom from 1× to 8×. Click a block to seek to its start or click an empty track position. Edit a shared scene boundary numerically and apply; the adjacent scenes remain contiguous and must each retain at least one frame of duration. Reset discards draft edits. Export downloads a timeline draft; apply it locally using the command below. The original audio/SRT are never written. The audio track is a duration bar, not a waveform. Adding/deleting scenes, one-click browser persistence and integrated browser validation are pending.
+
+## Animation events and local persistence (turn 5)
+
+Scene modules may export `eventTargets`, mapping scene IDs to supported animation targets. The process and comparison components support `reveal-0`, `reveal-1` (and `reveal-2` for the process). The optional third renderer argument is an animation context; use `ctx.progress(target, fallbackStart, fallbackDuration)` for deterministic, seekable progress. Targets without an event retain their default timing.
+
+Edit an event in the timeline using an absolute timestamp or the start/end of an original subtitle cue plus an offset. Specify its duration. Only one event per target per scene is supported at present; events must fit within that scene. Subtitle cue references are zero-based positions in the SRT, not its printed sequence numbers.
+
+Export the timeline draft and apply it from the repository root:
+
+```sh
+node apply-timeline.js M2A path/to/timeline-draft.json
+```
+
+The local CLI rejects stale drafts, changed locked metadata and invalid events, checks source hashes (including the import integrity record if present), and atomically replaces only the project manifest. A lock prevents concurrent CLI saves. It does not expose a server write endpoint. Reload the browser to see persisted changes. Only trusted local scene modules should be used. Actual browser interactions and Windows-specific persistence are still unverified.
