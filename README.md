@@ -31,3 +31,7 @@ Read [AGENTS.md](AGENTS.md), [workflow](docs/WORKFLOW.md), [design](docs/DESIGN.
 ## Status
 
 v0.1 scaffold. Unit tests and an independent FFmpeg encoding smoke test passed. The managed browser in the authoring environment blocked local navigation; browser preview, sampled screenshots, and integrated rendering require verification on a normal local installation. No real training audio or subtitles were supplied. See [validation](docs/VALIDATION.md).
+
+## Local integration smoke test
+
+Run `python smoke_test.py` to test the six-second demo with Chromium, encoding, decoded frame checks and input/subtitle hashes. For a separate SVG-only check, run `python smoke_test.py --svg-only` (requires an FFmpeg build with the `librsvg` decoder; see `ffmpeg -decoders`). This produces `output/demo/svg-smoke.mp4`, not a production browser render. Neither command uses hosted services. The SVG-only test has passed; the browser test remains blocked in the managed environment.
