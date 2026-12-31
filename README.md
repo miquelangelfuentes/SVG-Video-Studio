@@ -1,0 +1,33 @@
+# SVG Video Studio
+
+An independent, local-first toolkit for producing narrated educational videos from editable SVG scenes, existing audio and SRT subtitles. No paid rendering service, AI API, Remotion or GSAP. Code: GPL-3.0-only. Original educational content can use CC BY 4.0; check each asset's rights before publishing.
+
+## Quick start
+
+Install Python 3.10+ (3.13 tested for non-browser checks), Node.js 22+ for tests, FFmpeg/ffprobe with libx264, and an open-source Chromium build. Use a virtual environment and install the pinned Playwright package. If no system Chromium is available, `python -m playwright install chromium` downloads a compatible browser. `CHROMIUM_PATH` can point to an existing Chromium executable. On Windows, use PowerShell and set `$env:CHROMIUM_PATH` if needed. Install DejaVu Sans or choose an approved open font; pin its version for production. Installation needs internet; rendering is local.
+
+```sh
+python -m pip install -r requirements.txt
+npm test
+python studio_tool.py demo
+python studio_tool.py preview
+```
+
+Open the printed localhost address. The demo has six seconds of **silent test audio**, not a teaching narration. The player has audio controls, a timeline, scene selection, speed, frame stepping and an optional subtitle overlay. Stop the server with Ctrl+C. Only run trusted local project code.
+
+```sh
+python studio_tool.py review demo --width 640 --height 360
+python studio_tool.py render demo --width 640 --height 360 --fps 10
+```
+
+The production default is 1920×1080 at the project's frame rate (30 fps in the template). The review writes PNGs into `projects/demo/review/`. The render produces MP4 and an unchanged SRT sidecar in `output/demo/`. Audio is encoded as AAC in the output, not changed in the source. The encoded frame duration is rounded up to a frame boundary. No hosted services are called by the renderer. The current review is sampled, not a proof of layout correctness.
+
+## Your first tutorial
+
+Copy `projects/template` to `projects/<id>`. Add your existing audio to `input/`, copy your original SRT, and edit `project.json` with the actual audio filename, duration (from ffprobe), frame rate and scene boundaries. Use the storyboard process before authoring `scenes.js`. The preview URL accepts `?project=<id>`. Keep audio and private inputs out of Git by default; the sample SRT is fictional. Real subtitles may be private too: review before committing, or store them in `input/` and update the manifest path.
+
+Read [AGENTS.md](AGENTS.md), [workflow](docs/WORKFLOW.md), [design](docs/DESIGN.md), [motion](docs/MOTION.md), [portfolio](docs/PORTFOLIO.md), [research](docs/RESEARCH.md), [licences](docs/DEPENDENCIES.md) and [roadmap](docs/ROADMAP.md).
+
+## Status
+
+v0.1 scaffold. Unit tests and an independent FFmpeg encoding smoke test passed. The managed browser in the authoring environment blocked local navigation; browser preview, sampled screenshots, and integrated rendering require verification on a normal local installation. No real training audio or subtitles were supplied. See [validation](docs/VALIDATION.md).
