@@ -1,16 +1,16 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Eleven of the proposed 20 development turns have been executed; 9 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Twelve of the proposed 20 development turns have been executed; 8 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
-| 1. Research baseline | Initial complete | Extend comparative research into visual storytelling and animation patterns |
+| 1. Research baseline | Targeted review extended | Real pilot and viewer feedback; not a systematic review |
 | 2. Architecture/licensing | Partial | Audit exact dependency tree, codecs and installed binaries |
 | 3. Core engine and import | Partial; SVG-only integration and import tests pass | Run integrated Chromium render and playback on normal local installation; validate other audio codecs |
 | 4. Preview and timeline | Partial; scene/cue tracks, boundary edits, cue-anchored events and local draft persistence implemented | Verify actual browser interactions and Windows persistence; consider waveform and direct save |
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
 | 6. Portfolio | Thirteen patterns and local animated gallery implemented | Verify gallery interactions, browser and real media |
-| 7. Codex skill | Draft | Test on an actual tutorial, incorporate expanded portfolio and QA |
+| 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Partial | Add text overlap, contrast, subtitle collision, asset audit and duration checks; inspect renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
 | 10. Refinement | Pending | Incremental renders, WebM export, reproducibility manifest, cross-platform setup, regression suite |
@@ -36,5 +36,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 11: central registry of all thirteen patterns, Catalan local animated gallery with filters and playback controls, generated metadata and raster sample, 40 combined JS/Python tests pass. All 780 gallery frames encoded and thirteen final-state frames inspected.
 
+- Turn 12: targeted source review, comparative workflow/licence notes, consolidated educational-video skill, claim/review templates and manual agent evaluation protocol. No new runtime dependencies. Agent evaluations and real tutorial pilot not yet executed.
+
 ## Next milestone
-Turn 12: extend research on educational video and agent-assisted production, review source quality and licences, and consolidate a practical Codex skill for source-grounded, narration-driven authoring using the registry and QA workflow. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 13: implement automated visual QA for text bounds, unintended overlaps, alignment and static contrast; define meaningful exceptions and distinguish planned geometry from actual browser metrics. Add regression fixtures and produce machine-readable review results. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

@@ -101,3 +101,7 @@ ffmpeg -framerate 10 -i output/gallery-frames/%03d.svg -c:v libx264 -pix_fmt yuv
 ```
 
 Browser interactions remain unverified. The gallery is a local reference, not a component editor or a published website.
+
+## Codex educational-video skill (turn 12)
+
+Use the repo-local `$educational-video` skill when producing or revising tutorials. It follows the existing audio/SRT, source register, conceptual storyboard, component registry, cue anchors and evidence-based review. See `docs/RESEARCH.md` and `docs/SKILL-EVALUATION.md`; the latter defines manual local test cases, not completed agent evaluations. The source and review templates are in `projects/template/` (copy them explicitly into an imported project when needed). No API evaluator is required.

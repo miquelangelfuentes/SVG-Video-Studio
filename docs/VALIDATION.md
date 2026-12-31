@@ -70,3 +70,9 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames, six seconds, original inputs preserved.
 - `node tests/prepare-gallery.js output/gallery-frames` generated the local raster and metadata for thirteen components and all 780 sample frames. FFmpeg encoded a silent 78-second H.264 MP4 at 640×360, 10 fps; ffprobe confirmed duration, resolution and frame count. Thirteen decoded final-state frames inspected, no visible clipping in those samples.
 - Browser gallery interactions, responsive layout, keyboard navigation and real narration are unverified. Browser test not re-run due to previously recorded restriction. The gallery requires prior local sample preparation with FFmpeg librsvg; no new dependencies. The registry is descriptive and sample-specific. The existing focus pattern has no event anchors.
+
+## 2026-12-31 — turn 12 research and skill
+
+- Re-ran the existing local runtime regression suite: JS 36/36, Python 4/4; Python compilation passed. The local registry, guided component, shared component and registry-test blobs match the published baseline. No runtime source changes or new dependencies this turn.
+- Reviewed indexed Brame article/PubMed record, indexed Guo abstract and Brame's discussion, W3C WAI guidance, OpenAI developer guidance, Motion Canvas timing docs and HyperFrames third-party credits. Direct PMC retrieval blocked; no full systematic review or third-party dependency audit claimed. The cited technical docs are retained baseline references.
+- Added source/review templates and eight proposed local evaluation cases. Static repository document/path checks are not agent runs. No new rendered video or browser execution claimed; full agent behavior, Chromium integration, real speech synchronization and pilot evaluation remain open.

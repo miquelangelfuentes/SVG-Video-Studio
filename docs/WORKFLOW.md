@@ -20,3 +20,7 @@ Declare supported scene targets, then assign absolute or subtitle-relative event
 ## Guided demonstrations and privacy
 
 Capture actual software states from the relevant version, not generated substitutes. Inspect the entire image, remove private pixels and metadata permanently in a separate derivative, verify source and permission, record its SHA-256, and confirm review before creating an approved raster. Use original pixel coordinates for highlights and crops; the embedded PNG still contains the entire approved derivative. For document excerpts, preserve wording and record source/rights. Check screenshots and labels at playback size, inspect actual animation timing, and obtain separate publication permission where needed.
+
+## Acceptance and evidence (turn 12)
+
+Use the source-register.md and review.md templates from projects/template (copy into imported projects if absent). Map each material visual claim to its source, keep unsupported claims out of the storyboard, and distinguish illustrative data from factual data. Identify visual information not conveyed by narration and provide a descriptive transcript or equivalent appropriate to the audience. Existing SRT is immutable: flag missing relevant audio information and provide an approved separate accessible derivative if needed. No fixed video-length rule overrides approved narration. Follow the skill's definition of done; evaluate skill behavior with docs/SKILL-EVALUATION.md before claiming it reliably produces finished tutorials. A real user pilot and local browser verification remain required.

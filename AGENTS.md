@@ -1,11 +1,11 @@
 # Repository instructions
 
 - Preserve supplied narration and SRT bytes. Read actual audio duration using ffprobe; flag timing mismatches, never silently stretch or rewrite input.
-- Read the educational-video skill when producing a tutorial. Keep scenes organized by meaning, not by subtitle count. Respect approved sources and terminology; do not invent facts, screenshots, or citations.
+- Use the repo-local `$educational-video` skill (`.agents/skills/educational-video/SKILL.md`) when producing or revising a tutorial; do not force it for engine-only maintenance. Keep scenes organized by meaning, not by subtitle count. Respect approved sources and terminology; do not invent facts, screenshots, or citations.
 - Use native editable SVG/JS and local assets. No generated illustrations unless requested; no remote dependencies at runtime, proprietary framework, paid API, telemetry, or cloud render. Audit licences before introducing any dependency.
 - Each scene is a deterministic function of scene-local seconds, with a fixed 1920×1080 coordinate system. Never use wall-clock time, unseeded randomness, CSS autoplay or network-dependent content. Escape data interpolated into SVG. Restrict source to trusted local code.
 - Do not commit raw recordings, private assets, rendered output or secrets. Check actual publication rights; keep an asset register. Never silently publish user media.
-- Run `npm test`, `python -m py_compile studio_tool.py`, `python studio_tool.py review <id>`, then a short draft render before a full render. Inspect the video, not only code or screenshots. Document skipped checks and reasons in the review log. Do not claim a browser or render check passed without running it.
+- For runtime changes run `npm test`, Python import regressions and compilation; for video production also run `python studio_tool.py review <id>` and a draft render before the full render. Docs-only changes need appropriate document/link checks. Inspect the video, not only code or screenshots. Document skipped checks and reasons in the review log. Do not claim a browser or render check passed without running it.
 - Keep changes small, reproducible and documented. Update docs/ROADMAP.md and project review after each milestone.
 
 - Prefer `python import_project.py create <id> <audio> <srt>` and `python import_project.py verify <id>` for new projects. Keep the integrity record and original inputs private; replace the placeholder only after storyboarding. Run `python -m unittest discover -s tests -p 'test_*.py'` for import regression tests.
@@ -18,4 +18,4 @@
 
 - For captures, use authentic approved local PNG derivatives, record source/version and rights, permanently redact private pixels and metadata before embedding, and verify hashes. A crop or overlay is not redaction. Do not set human approval flags without review. Keep user images and metadata private unless explicitly approved for publication. Quote excerpts faithfully and identify their source.
 
-- Consult `studio/registry.js` and `docs/PORTFOLIO.md` when selecting a visual pattern. Treat example parameters and targets as sample-specific, not an exhaustive schema. Do not copy fictional data or fallback timings into a real tutorial. Regenerate the local gallery with `node tests/prepare-gallery.js`; keep generated files ignored.
+- Consult `studio/registry.js` and `docs/PORTFOLIO.md` when selecting a visual pattern; keep detailed production steps in the skill and workflow references. Treat example parameters and targets as sample-specific, not an exhaustive schema. Do not copy fictional data or fallback timings into a real tutorial. Regenerate the local gallery with `node tests/prepare-gallery.js`; keep generated files ignored.
