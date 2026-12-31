@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Sixteen of the proposed 20 development turns have been executed; 4 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Seventeen of the proposed 20 development turns have been addressed; 3 remain provisionally, plus the outstanding Windows acceptance gate from turn 17.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Verify actual browser measurements, semantic synchronization and complete renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
-| 10. Refinement | Streaming, cache, WebM export and manifest generation implemented | Verify Chromium path, Windows setup and complete licence audit; final regressions |
+| 10. Refinement | Streaming, cache, WebM export, manifest generation and Windows setup/acceptance tooling implemented | Execute actual Windows acceptance, complete licence audit and final regressions |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -46,5 +46,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 16: VP9/Opus WebM profile, decoded-frame validation, render provenance and local installed dependency inventory. 56 combined JS/Python tests pass; actual SVG-only demo encoded in both formats with unchanged inputs. Licence audit is partial; integrated browser render remains open.
 
+- Turn 17: Windows setup script, diagnostic and acceptance runner, explicit JS/WAV MIME mappings. Linux diagnostics 9/9; 6/13 acceptance stages pass, seven blocked by Chromium navigation or prerequisites; 56 regression tests pass. PowerShell and Windows execution remain pending.
+
 ## Next milestone
-Turn 17: Windows installation and integration testing. Supply reproducible local setup, verify executable and codec availability, and test full browser rendering, gallery, timeline and persistence on a Windows machine if available; otherwise document pending verification. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Run the Windows acceptance suite and resolve failures before turn 18 real tutorial production. Turn 18 requires an original audio file, matching SRT, source materials and approved storyboard. If those are missing, prepare the pilot plan but do not claim a finished video. Turn 19 evaluates and refines the real pilot; turn 20 is a stable release only if all mandatory gates are met. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

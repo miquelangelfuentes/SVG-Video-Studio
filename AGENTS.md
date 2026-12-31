@@ -27,3 +27,5 @@
 - Follow `docs/RENDERING.md`. Use incremental rendering only for pure SVG scenes, not external style changes or mutable browser state. Never treat frame cache hits as visual QA. Preserve input hashes, inspect encoded output, and report browser/cache testing scope accurately.
 
 - Prefer WebM when an open-format output is suitable; retain MP4 compatibility. Check actual encoded streams and input/output hashes, keep render manifests private by default, and distinguish installed licence metadata from a complete dependency audit.
+
+- Follow `docs/WINDOWS.md` for local setup and acceptance. Run `local_integration.py` on a permitted target installation; preserve its per-stage results and inspect the actual encoded fixture. Do not bypass browser policy, misrepresent a Linux run as Windows validation, or proceed to a stable release without resolving the browser and real-pilot gates.

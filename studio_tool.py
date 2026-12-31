@@ -1,6 +1,9 @@
-import argparse, contextlib, functools, hashlib, http.server, json, math, os, re, shutil, subprocess, tempfile, threading, wave
+import argparse, contextlib, functools, hashlib, http.server, json, math, mimetypes, os, re, shutil, subprocess, tempfile, threading, wave
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+# Windows registry MIME mappings can report JavaScript as text/plain.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("audio/wav", ".wav")
 
 def project(id):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',id): raise ValueError('Invalid project ID')
@@ -27,19 +30,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 def server(port): return http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(Handler,directory=str(ROOT)))
 
+def chromium_path():
+    return os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("chromium-browser")
+
 @contextlib.contextmanager
-def page_for(id,width,height):
+def page_for(id,width,height,interactive=False):
     from playwright.sync_api import sync_playwright
     srv=server(0);thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
     try:
         with sync_playwright() as pw:
-            exe=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium') or shutil.which('chromium-browser')
+            exe=chromium_path()
             browser=pw.chromium.launch(executable_path=exe,headless=True)
             try:
                 page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
                 errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.on('requestfailed',lambda r: errors.append(r.url+': '+str(r.failure)))
                 page.route('**/*',lambda route: route.continue_() if route.request.url.startswith(f'http://127.0.0.1:{srv.server_port}/') else route.abort())
-                page.goto(f'http://127.0.0.1:{srv.server_port}/studio/index.html?project={id}&render=1');page.wait_for_function('!!window.studio')
+                mode='' if interactive else '&render=1'
+                page.goto(f'http://127.0.0.1:{srv.server_port}/studio/index.html?project={id}{mode}');page.wait_for_function('!!window.studio')
                 yield page,errors
             finally: browser.close()
     finally: srv.shutdown();srv.server_close();thread.join()

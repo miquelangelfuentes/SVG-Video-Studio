@@ -121,3 +121,7 @@ Rendering now streams PNG frames directly into FFmpeg. Add `--incremental --cach
 ## Open-format export and render provenance (turn 16)
 
 Use `python studio_tool.py render <id> --format webm` for VP9/Opus; MP4 remains default. WebM outputs use a separate `output/<id>/webm/` folder. Both preserve the original SRT sidecar and validate decoded frame counts. Successful renders write `render-manifest.json` with source/output hashes and environment metadata. Run `python reproducibility.py` for local dependency metadata. See `docs/DEPENDENCIES.md` and `docs/RENDERING.md` for audit scope and limitations; no full binary licence certification or browser integration pass is claimed.
+
+## Windows setup and local acceptance (turn 17)
+
+See [Windows setup](docs/WINDOWS.md). With Python, Node and FFmpeg/ffprobe available, run `setup-windows.ps1` in PowerShell, then `.venv\Scripts\python.exe local_integration.py`. Diagnostics and acceptance are separate; the runner uses a disposable silent demo and writes a local JSON report. Linux regression tests pass, but Chromium navigation is blocked in the managed environment. Windows acceptance and the real tutorial pilot remain pending.
