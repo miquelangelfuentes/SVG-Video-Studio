@@ -36,3 +36,5 @@ Example local review and render commands (after replacing the placeholder and ob
 ```
 
 Inspect the draft before replacing it or starting final output. Review uses the manifest frame rate, so adapt the draft command to the manifest if it differs from 30 fps. A successful encoder or QA report alone does not establish semantic synchronization or educational effectiveness. Turn 19 evaluates and refines the actual narrated pilot; turn 20 is conditional on the release gates. Neither can be marked complete using this scaffold.
+
+For turn 19 use `docs/PILOT-EVALUATION.md` and `evaluate_pilot.py` after actual pilot production. The human assessment is tied to current artifacts and does not authorize publication.

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Seventeen turns have been addressed; turn 18 preparation is implemented, but actual pilot production remains pending. Three planned turns (18–20) remain open, plus the outstanding Windows acceptance gate from turn 17.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Seventeen turns have been addressed; turn 18 and 19 preparation is implemented, but actual pilot production and evaluation remain pending. Three planned turns (18–20) remain open, plus the outstanding Windows acceptance gate from turn 17.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -49,6 +49,8 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 - Turn 17: Windows setup script, diagnostic and acceptance runner, explicit JS/WAV MIME mappings. Linux diagnostics 9/9; 6/13 acceptance stages pass, seven blocked by Chromium navigation or prerequisites; 56 regression tests pass. PowerShell and Windows execution remain pending.
 
 - Turn 18 preparation: private pilot initializer and verification, source hashes, zero-based cue index, brief and review templates, explicit handoff and Git ignore protection. 59 combined JS/Python regression tests pass. No real media supplied or pilot rendered; turn 18 remains open.
+
+- Turn 19 preparation: evidence consistency checker, current toolkit hashes in acceptance reports, source/screenshot hashes in visual review, blank human assessment and refinement protocol. 63 combined regression tests pass. Linux acceptance still 6/13; no real pilot or Windows acceptance. Turn 19 remains open.
 
 ## Next milestone
 Run the Windows acceptance suite and resolve failures before turn 18 real tutorial production. Turn 18 requires an original audio file, matching SRT, source materials and approved storyboard. If those are missing, prepare the pilot plan but do not claim a finished video. Turn 19 evaluates and refines the real pilot; turn 20 is a stable release only if all mandatory gates are met. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

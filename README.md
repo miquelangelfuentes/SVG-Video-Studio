@@ -129,3 +129,7 @@ See [Windows setup](docs/WINDOWS.md). With Python, Node and FFmpeg/ffprobe avail
 ## Private tutorial pilot (turn 18 preparation)
 
 See [pilot handoff](docs/PILOT.md). `python prepare_pilot.py create pilot-M2A <audio> <subtitles> --source <document>` initializes an entirely Git-ignored pilot directory with byte-preserved originals, a private cue index, source hashes and planning/review templates. Run `python prepare_pilot.py verify pilot-M2A` to verify the imported inputs and source copies. This is preparation, not storyboard approval or a finished video. Complete the local Windows acceptance gate, use the actual supplied materials and obtain storyboard approval before full pilot production.
+
+## Pilot evaluation (turn 19 preparation)
+
+Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. Real pilot and Windows validation remain open.

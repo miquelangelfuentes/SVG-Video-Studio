@@ -1,0 +1,53 @@
+{
+  "reviewer": "",
+  "reviewed_at": "",
+  "evidence_sha256": {},
+  "gates": {
+    "real_narration": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "storyboard_approved": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "source_fidelity": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "rights_and_privacy": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "encoded_playback_reviewed": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "no_unresolved_issues": {
+      "accepted": false,
+      "evidence": ""
+    }
+  },
+  "dimensions": {
+    "educational_progression": {
+      "score": null,
+      "evidence": ""
+    },
+    "visual_clarity": {
+      "score": null,
+      "evidence": ""
+    },
+    "purposeful_motion": {
+      "score": null,
+      "evidence": ""
+    },
+    "synchronization": {
+      "score": null,
+      "evidence": ""
+    },
+    "accessibility": {
+      "score": null,
+      "evidence": ""
+    }
+  }
+}

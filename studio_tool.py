@@ -67,6 +67,9 @@ def review(id,width,height):
         check_import(p);check_audio(p,m)
         if min(width,height)<=0 or width*9!=height*16:raise ValueError('Review requires 16:9 dimensions')
         report['preflight']=preflight(p,m)
+        from reproducibility import snapshot
+        from render_pipeline import file_digest
+        report['source_sha256']=snapshot(ROOT,p)
         with page_for(id,width,height) as (page,errors):
             page.evaluate("document.body.classList.add('qa-captions')")
             samples=report['preflight']['sample_indices']
@@ -77,10 +80,11 @@ def review(id,width,height):
                 caption=page.evaluate('window.studio.reviewCaption()')
                 result['issues']+=caption['issues'];result['caption_status']=caption['status']
                 frame=f'{i:03d}.png';page.screenshot(path=str(out/frame))
-                report['frames'].append({'time':t,'frame':n,'scene':scene,'image':frame,**result})
+                report['frames'].append({'time':t,'frame':n,'scene':scene,'image':frame,'sha256':file_digest(out/frame),**result})
             page.evaluate('window.studio.renderAt(1)');a=page.screenshot();page.evaluate('window.studio.renderAt(0)');page.evaluate('window.studio.renderAt(1)');b=page.screenshot()
             if hashlib.sha256(a).digest()!=hashlib.sha256(b).digest(): errors.append('Repeated frame differs')
             report['runtime_errors']=errors
+            if snapshot(ROOT,p)!=report['source_sha256']:errors.append('Review sources changed during review')
             issues=[i for f in report['frames'] for i in f['issues']]
             report['status']='fail' if errors or any(i['severity']=='error' for i in issues) else 'review_required'
             if report['status']=='fail':raise RuntimeError('Visual QA errors; see visual-qa.json')

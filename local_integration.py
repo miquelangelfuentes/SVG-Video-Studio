@@ -75,6 +75,8 @@ def diagnostics():
 
 def acceptance():
     report = diagnostics()
+    from evaluate_pilot import toolkit_snapshot
+    report['toolkit_sha256'] = toolkit_snapshot(ROOT)
     stages = report['stages'] = {}
     report['scope'] = 'Synthetic local fixture; no real tutorial or full licence certification'
     out = ROOT/'output'/'local-acceptance'
@@ -189,7 +191,8 @@ def acceptance():
     finally:
         if (p/'review').is_dir():shutil.copytree(p/'review',out/'review',dirs_exist_ok=True)
         if p.exists():shutil.rmtree(p)
-        report['status']='pass' if all(x['status']=='pass' for x in stages.values()) and all(x['status'] in ('pass','optional_missing') for x in report['checks'].values()) else 'incomplete'
+        report['toolkit_unchanged'] = report['toolkit_sha256'] == toolkit_snapshot(ROOT)
+        report['status']='pass' if report['toolkit_unchanged'] and all(x['status']=='pass' for x in stages.values()) and all(x['status'] in ('pass','optional_missing') for x in report['checks'].values()) else 'incomplete'
         report['fixture_outputs']=str(results.relative_to(ROOT))
         (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
         print('Report:',out/'report.json',flush=True)

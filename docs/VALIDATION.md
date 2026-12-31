@@ -114,3 +114,9 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 
 - Implemented `prepare_pilot.py`, pilot brief, private pilot Git ignore pattern and `docs/PILOT.md`. The local importer and turn 17 runner source hashes match the published baseline. `npm test`: 43/43 pass; Python regression tests: 16/16 pass including three new pilot fixture tests for source/cue preservation, overwrite refusal, tampering detection and invalid/missing sources. Python compilation passes.
 - Tests use synthetic two-second WAV/SRT and source text, not actual user media. No storyboard approved, no narrated pilot created and no new browser execution claimed. Windows acceptance and real tutorial production remain open. No new dependencies. Input verification is not content/rights review or production approval.
+
+## 2026-12-31 — turn 19 preparation only
+
+- Implemented `evaluate_pilot.py`, blank human assessment template and `docs/PILOT-EVALUATION.md`. Acceptance reports now fingerprint the toolkit and check for changes during the run; visual QA records source hashes and screenshot hashes.
+- `npm test`: 43/43 pass. Python tests: 20/20 pass, including four evidence tests for incomplete/stale acceptance, review image tampering, source changes and human assessment. Compilation passes. Missing-pilot CLI returns incomplete, exit 1.
+- Re-ran Linux local acceptance: six passing stages, seven blocked by Chromium navigation or prerequisites. Toolkit snapshot recorded 57 files and remained unchanged. No policy changes attempted. Actual browser screenshot hash collection, Windows acceptance, full real-pilot checker success, human evaluation and independent Codex-agent runs remain unverified. No real media or new dependencies introduced. No stable release claim.
