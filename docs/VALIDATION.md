@@ -42,3 +42,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `npm test`: 20/20 pass; four new tests check bounded monotonic easing, exact endpoints, backwards seeking with cue anchors, interpolation/transform/reveal, line tracing, complementary crossfade and single emphasis. Python import tests: 4/4 pass.
 - `python smoke_test.py --svg-only`: PASS, 60 frames, 640×360, 10 fps, six seconds, originals unchanged. The separate `tests/export-motion-frames.js` fixture produced another 60 SVG frames encoded with FFmpeg librsvg into a silent six-second H.264 MP4 at 640×360. ffprobe confirmed duration, frame count and resolution. Six decoded representative frames inspected; no visible clipping in those samples. This is not a narrated pilot. No new dependencies.
 - Browser preview and Chromium integrated rendering remain unverified due to the previously documented restriction; not re-run this turn. Local crossfade is not a global scene transition system. Straight connectors are supported; arbitrary path morphs and continuous actual caption validation remain pending.
+
+## 2026-12-31 — turn 8 process portfolio
+
+- `npm test`: 24/24 pass; four new tests cover supported counts, escaping, deterministic output, cue-anchored progress after seeking and transformation states. Python import tests: 4/4 pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, input bytes unchanged.
+- `tests/export-process-frames.js`: 180 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 18 seconds (ffprobe confirmed). Six decoded intermediate/final frames inspected; no visible clipping in these examples. No new dependencies.
+- The examples use fallback timings, not real speech. Cue anchors were exercised in unit tests. Arbitrary glyph widths, real caption overlays, the browser interface and complete production rendering remain unverified; browser check not re-run due to previously recorded restriction.

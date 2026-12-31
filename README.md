@@ -71,3 +71,7 @@ The provisional visual system is implemented in `studio/design.js`, with a share
 ## Motion design (turn 7)
 
 `studio/motion.js` provides deterministic, event-aware progress, four easing curves, timing tokens, reveal, translation/scaling, straight-line tracing, local crossfade and emphasis. See `docs/MOTION.md` for usage and the reproducible SVG-only motion fixture. Browser rendering and real narration integration remain open.
+
+## Expanded portfolio (turn 8)
+
+`studio/process-patterns.js` adds a numbered sequence with details, an aligned comparison matrix and an input-operation-output transformation. See `docs/PORTFOLIO.md` for parameter and event target conventions and the reproducible 18-second sample. All six current components remain editable SVG.
