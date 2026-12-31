@@ -1,0 +1,65 @@
+{
+  "reviewer": "",
+  "reviewed_at": "",
+  "evidence": {},
+  "gates": {
+    "dependency_licences": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "binary_and_font_provenance": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "source_privacy_and_rights": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "documentation_and_known_limits": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "pilot_refinement_reviewed": {
+      "accepted": false,
+      "evidence": ""
+    },
+    "release_authorization": {
+      "accepted": false,
+      "evidence": ""
+    }
+  },
+  "skill_cases": {
+    "trigger_positive": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "source_fidelity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "missing_inputs": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "inconsistent_timing": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "guided_demonstration": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "revision": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "blocked_renderer": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "trigger_negative": {
+      "status": "pending",
+      "evidence": ""
+    }
+  }
+}

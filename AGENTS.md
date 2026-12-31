@@ -33,3 +33,5 @@
 - For a real private pilot follow `docs/PILOT.md` and `prepare_pilot.py`; keep `projects/pilot-*/` ignored, including editable scene content, and never force-add it. Verify source hashes and cue index before and after production. Record actual Windows acceptance and storyboard approval before claiming pilot completion. No silent fixture counts as a narrated pilot.
 
 - Follow `docs/PILOT-EVALUATION.md` when evaluating a real pilot. Require current acceptance/render/review evidence and a human-authored assessment; do not fabricate approvals or substitute synthetic fixtures for actual pilot playback. Keep assessment files private and distinguish consistent evidence from a stable release decision.
+
+- Follow `docs/RELEASE.md` for the stable release. Do not create v1.0 until the current `release_check.py` result and real supporting evidence have been reviewed and the maintainer explicitly authorizes publication. The path allowlist is not a content/privacy scan. No automatic release action; keep all assessment reports private.

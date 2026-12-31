@@ -133,3 +133,7 @@ See [pilot handoff](docs/PILOT.md). `python prepare_pilot.py create pilot-M2A <a
 ## Pilot evaluation (turn 19 preparation)
 
 Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. Real pilot and Windows validation remain open.
+
+## Stable release preparation (turn 20)
+
+All planned development areas have been addressed, but actual Windows acceptance, real pilot production/evaluation, independent skill cases and the remaining licence review are outstanding. This is not a stable v1.0 release. See [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks the current source tree, pilot and human release evidence; it never creates tags or publishes files. Complete the remaining gates on the target machine before a manual release decision.

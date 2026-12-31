@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Seventeen turns have been addressed; turn 18 and 19 preparation is implemented, but actual pilot production and evaluation remain pending. Three planned turns (18–20) remain open, plus the outstanding Windows acceptance gate from turn 17.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. All twenty planned turns have been addressed to the extent possible in the managed environment. Turns 17–20 remain open as acceptance milestones: actual Windows integration, real pilot production, pilot evaluation and the stable release. The release tooling is prepared; v1.0 is not released.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Verify actual browser measurements, semantic synchronization and complete renders |
 | 9. Real pilot | Private preparation tooling and handoff implemented; actual pilot pending | Supply original audio/SRT, source documents, approved storyboard and Windows acceptance; render and inspect real tutorial |
-| 10. Refinement | Streaming, cache, WebM export, manifest generation and Windows setup/acceptance tooling implemented | Execute actual Windows acceptance, complete licence audit and final regressions |
+| 10. Refinement | Streaming, cache, exports, provenance, Windows setup and release evidence tooling implemented | Execute Windows acceptance, complete real pilot and review, skill cases, remaining licence audit and manual release decision |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -52,5 +52,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 19 preparation: evidence consistency checker, current toolkit hashes in acceptance reports, source/screenshot hashes in visual review, blank human assessment and refinement protocol. 63 combined regression tests pass. Linux acceptance still 6/13; no real pilot or Windows acceptance. Turn 19 remains open.
 
-## Next milestone
-Run the Windows acceptance suite and resolve failures before turn 18 real tutorial production. Turn 18 requires an original audio file, matching SRT, source materials and approved storyboard. If those are missing, prepare the pilot plan but do not claim a finished video. Turn 19 evaluates and refines the real pilot; turn 20 is a stable release only if all mandatory gates are met. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+- Turn 20 preparation: source-tree allowlist and clean Git check, evidence-bound release checker, blank release assessment, changelog and local handoff. 67 combined regression tests pass; SVG-only smoke passes. Missing evidence correctly returns not_ready. No stable release created.
+
+## Next milestone — local handoff
+Follow docs/RELEASE.md. Run the Windows acceptance suite and resolve failures before turn 18 real tutorial production. Turn 18 requires an original audio file, matching SRT, source materials and approved storyboard. If those are missing, prepare the pilot plan but do not claim a finished video. Turn 19 evaluates and refines the real pilot; turn 20 is a stable release only if all mandatory gates are met. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

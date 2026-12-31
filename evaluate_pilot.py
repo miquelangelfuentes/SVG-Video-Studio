@@ -30,7 +30,7 @@ def toolkit_snapshot(root):
         path=root/'projects'/'demo'/name;result[path.relative_to(root).as_posix()]=file_digest(path)
     for path in sorted((root/'tests').glob('*')):
         if path.is_file(): result[path.relative_to(root).as_posix()]=file_digest(path)
-    for name in ('local_integration.py','apply-timeline.js','setup-windows.ps1','prepare_pilot.py','evaluate_pilot.py','smoke_test.py'):
+    for name in ('local_integration.py','apply-timeline.js','setup-windows.ps1','prepare_pilot.py','evaluate_pilot.py','smoke_test.py','release_check.py','.agents/skills/educational-video/SKILL.md'):
         result[name]=file_digest(root/name)
     return result
 
