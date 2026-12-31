@@ -13,3 +13,5 @@
 - Declare animation targets in `eventTargets` and use the third renderer argument's `progress` method; keep cue references zero-based and respect original subtitle timing. Apply exported timeline drafts with `node apply-timeline.js <id> <draft-file>`; never overwrite audio or subtitles. Test event timing and stale-draft rejection.
 
 - Use the shared visual tokens in `studio/design.js` and follow `docs/DESIGN.md`. Check planned geometry and opaque colour-pair contrast, and inspect actual text bounds, animation states and subtitles; do not claim those are validated from token tests alone. Use explicit line breaks for long labels or redesign the layout. Keep series-specific identity provisional until approved.
+
+- Prefer shared deterministic primitives in `studio/motion.js` and follow `docs/MOTION.md`. Use cue-aware progress for declared targets, keep connectors attached to moving objects, avoid decorative loops and check intermediate states as well as endpoints.

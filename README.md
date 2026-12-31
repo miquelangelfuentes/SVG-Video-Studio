@@ -67,3 +67,7 @@ The local CLI rejects stale drafts, changed locked metadata and invalid events, 
 ## Visual design (turn 6)
 
 The provisional visual system is implemented in `studio/design.js`, with a shared palette, type scale, spacing, safe-area coordinates, grid layout and contrast helper. Starter components now use these tokens, support explicit two-line labels and preserve alignment. Read `docs/DESIGN.md`. The static palette tests and SVG-only rendering pass; actual text metrics, long captions and browser playback still require review. The design has not yet been approved for a particular training series.
+
+## Motion design (turn 7)
+
+`studio/motion.js` provides deterministic, event-aware progress, four easing curves, timing tokens, reveal, translation/scaling, straight-line tracing, local crossfade and emphasis. See `docs/MOTION.md` for usage and the reproducible SVG-only motion fixture. Browser rendering and real narration integration remain open.

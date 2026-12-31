@@ -13,3 +13,7 @@ Demo exercises process and compare; focus is implemented but not demonstrated in
 ## Turn 6 visual system
 
 All three starter components use the shared design tokens. Process and focus support one to three labels; comparison requires exactly two. Each label supports one or two explicit lines. The focus pattern uses a pointer as well as a colour change. The three patterns and a multiline variant were rendered at 640 × 360 and visually inspected independently of Chromium. Review actual glyph widths and caption collisions before use; these examples are not a complete animated portfolio.
+
+## Turn 7 motion foundation
+
+Process and comparison use the shared phase/timing functions and declared reveal targets. The separate motion fixture demonstrates reveal, straight-line tracing, translation, local crossfade and a single emphasis pulse. See `docs/MOTION.md` for reproduction. This fixture is not a fourth production component; the expanded catalogue begins in turn 8.

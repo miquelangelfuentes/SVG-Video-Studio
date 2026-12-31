@@ -1,4 +1,5 @@
-import {esc,progress,ease} from './engine.js';
+import {esc} from './engine.js';
+import {motion,phase,revealState} from './motion.js';
 import {design,columns} from './design.js';
 const {color:c,font:f,safe,canvas,space,radius,stroke}=design;
 export function base(title,body){return `<rect width="${canvas.width}" height="${canvas.height}" fill="${c.paper}"/><g font-family="${f.family}" fill="${c.ink}"><text x="${safe.left}" y="150" font-size="${f.title}" font-weight="700">${esc(title)}</text>${body}</g>`}
@@ -6,15 +7,15 @@ function label(text,x,y,size,fill,anchor='middle'){
   const lines=String(text).split('\n');if(lines.length>2||lines.some(s=>!s.trim()))throw Error('Use one or two nonempty label lines');
   return `<text x="${x}" y="${y-(lines.length-1)*size*f.lineHeight/2}" font-size="${size}" text-anchor="${anchor}" fill="${fill}">${lines.map((s,i)=>`<tspan x="${x}" dy="${i?size*f.lineHeight:0}">${esc(s)}</tspan>`).join('')}</text>`;
 }
-function reveal(ctx,t,i,start,duration){return ease(ctx?ctx.progress(`reveal-${i}`,start,duration):progress(t,start,duration))}
+function reveal(ctx,t,i,start,duration){return phase(t,start,duration,{ctx,target:`reveal-${i}`})}
 export function process(title,labels,t,duration,ctx){
   if(labels.length<1||labels.length>3)throw Error('Process supports one to three stages');
   const step=duration/labels.length,gap=space.xl;
-  return base(title,columns(labels.length,gap).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*step,Math.min(.4,step*.8)),active=i===labels.length-1;return `<g opacity="${p}" transform="translate(0 ${20*(1-p)})">${i?`<path d="M${x-gap+12} 490H${x-12}m-20 -20l20 20l-20 20" fill="none" stroke="${c.connector}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`:''}<rect x="${x}" y="370" width="${width}" height="240" rx="${radius}" fill="${active?c.accent:c.surface}"/>${label(labels[i],x+width/2,507,48,active?c.onAccent:c.ink)}</g>`}).join(''));
+  return base(title,columns(labels.length,gap).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*step,Math.min(motion.transition,step*.8)),active=i===labels.length-1,r=revealState(p);return `<g opacity="${p}" transform="translate(${r.x} ${r.y})">${i?`<path d="M${x-gap+12} 490H${x-12}m-20 -20l20 20l-20 20" fill="none" stroke="${c.connector}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`:''}<rect x="${x}" y="370" width="${width}" height="240" rx="${radius}" fill="${active?c.accent:c.surface}"/>${label(labels[i],x+width/2,507,48,active?c.onAccent:c.ink)}</g>`}).join(''));
 }
 export function compare(title,labels,t,duration,ctx){
   if(labels.length!==2)throw Error('Comparison requires two labels');
-  return base(title,columns(2,space.lg).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*duration*.35,.35);return `<g opacity="${p}"><rect x="${x}" y="350" width="${width}" height="290" rx="${radius}" fill="${i?c.accent:c.surface}"/>${label(labels[i],x+width/2,510,55,i?c.onAccent:c.ink)}</g>`}).join(''));
+  return base(title,columns(2,space.lg).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*duration*.35,Math.min(motion.reveal,duration*.65));return `<g opacity="${p}"><rect x="${x}" y="350" width="${width}" height="290" rx="${radius}" fill="${i?c.accent:c.surface}"/>${label(labels[i],x+width/2,510,55,i?c.onAccent:c.ink)}</g>`}).join(''));
 }
 export function focus(title,labels,t,duration){
   if(labels.length<1||labels.length>3)throw Error('Focus supports one to three labels');

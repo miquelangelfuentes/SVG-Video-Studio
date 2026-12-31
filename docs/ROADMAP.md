@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Six of the proposed 20 development turns have been executed; 14 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Seven of the proposed 20 development turns have been executed; 13 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 2. Architecture/licensing | Partial | Audit exact dependency tree, codecs and installed binaries |
 | 3. Core engine and import | Partial; SVG-only integration and import tests pass | Run integrated Chromium render and playback on normal local installation; validate other audio codecs |
 | 4. Preview and timeline | Partial; scene/cue tracks, boundary edits, cue-anchored events and local draft persistence implemented | Verify actual browser interactions and Windows persistence; consider waveform and direct save |
-| 5. Design and motion guides | Visual tokens and guide implemented; provisional | Turn 7 motion primitives; approve series identity and test actual browser text/captions |
+| 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
 | 6. Portfolio | Starter | Validate three initial patterns; extend with animated examples |
 | 7. Codex skill | Draft | Test on an actual tutorial, incorporate expanded portfolio and QA |
 | 8. QA | Partial | Add text overlap, contrast, subtitle collision, asset audit and duration checks; inspect renders |
@@ -26,5 +26,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 6: shared design tokens, safe layout helpers, static contrast targets, explicit multiline labels, revised starter components and visual guide; 20 combined JS/Python tests pass. Four SVG-only sample compositions inspected. Series identity remains provisional.
 
+- Turn 7: deterministic motion primitives and timing/easing tokens, event-aware progress, integration into starter components, SVG-only motion fixture and four new JS tests. 24 combined JS/Python tests pass; 60-frame demo and 60-frame motion fixture encoded. Six representative motion frames inspected.
+
 ## Next milestone
-Turn 7: implement reusable deterministic motion primitives, timing/easing tokens, meaningful transitions and event-context integration. Add regression tests and SVG-only examples; avoid decorative animation. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 8: expand the animated component portfolio with processes, comparisons and transformations, using shared visual and motion primitives, declared event targets, meaningful examples and regression tests. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
