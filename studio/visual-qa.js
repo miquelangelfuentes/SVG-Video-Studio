@@ -48,3 +48,17 @@ export function collectVisual(canvas){
   });
 }
 export function reviewVisual(canvas){return inspectVisual(collectVisual(canvas))}
+
+export function inspectCaption(items,box){
+  if(!box)return {status:'no_active_caption',issues:[]};
+  if(!finiteBox(box)||box.width===0||box.height===0)return {status:'unverified',issues:[]};
+  const issues=[];
+  if(!within(box,{left:0,top:0,right:1920,bottom:1080}))issues.push({severity:'error',code:'caption-overflow',ids:[],detail:'Caption exceeds canvas'});
+  for(const a of items){if(a.visible!==false&&a.opacity>.01&&finiteBox(a.box)&&intersection(a.box,box)>16)issues.push({severity:'warning',code:'caption-collision',ids:[a.id],detail:'Caption intersects measured content; inspect rendered frame'})}
+  return {status:'measured',issues};
+}
+export function reviewCaption(canvas,caption){
+  if(caption.hidden||!caption.textContent.trim())return inspectCaption([],null);
+  const root=canvas.getBoundingClientRect(),r=caption.getBoundingClientRect(),sx=1920/root.width,sy=1080/root.height;
+  return inspectCaption(collectVisual(canvas),{x:(r.left-root.left)*sx,y:(r.top-root.top)*sy,width:r.width*sx,height:r.height*sy});
+}

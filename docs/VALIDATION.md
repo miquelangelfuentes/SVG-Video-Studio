@@ -83,3 +83,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, original inputs preserved. This does not exercise the browser collector.
 - `python studio_tool.py review demo --width 640 --height 360` re-run: Chromium returned `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Verified that `projects/demo/review/visual-qa.json` is written with status `blocked_or_failed`, an empty frames array and the exact failure. No successful DOM geometry or actual contrast capture claimed.
 - Bounds and text intersections are heuristics; alignment is opt-in, contrast checks declared opaque pairs only, unknowns counted separately. Actual captions, image contrast, full animation sampling and arbitrary text glyph measurements remain open. No new dependencies.
+
+## 2026-12-31 — turn 14 temporal QA
+
+- `npm test`: 43/43 pass, including two new synthetic caption geometry tests. `python -m unittest discover -s tests -p 'test_*.py'`: 8/8 pass, including four new timing, critical-frame and inventory tests. Python compilation passes.
+- `python studio_tool.py preflight demo`: PASS, 180 manifest frames and 12 distinct critical samples, no registered assets (demo has none). `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360 and 10 fps, six seconds, input bytes preserved.
+- `python studio_tool.py review demo --width 640 --height 360`: blocked by `net::ERR_BLOCKED_BY_ADMINISTRATOR`; verified report version 2 with preflight result, 12 planned samples and zero measured browser frames. No real caption geometry or semantic speech synchronization verified.
+- Asset verification covers declared local PNG inventory only; approval statements and actual usage require human review. Timing sampling covers explicit event boundaries and subtitle/scene edges, not every frame or implicit fallback events. No new dependency or narrated pilot.

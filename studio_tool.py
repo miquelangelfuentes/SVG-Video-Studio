@@ -53,16 +53,24 @@ def check_audio(p,meta):
     return audio
 
 def review(id,width,height):
-    p,m=project(id);check_import(p);check_audio(p,m);out=p/'review';out.mkdir(exist_ok=True)
-    report={'version':1,'project':id,'viewport':[width,height],'status':'incomplete','frames':[],'runtime_errors':[], 'scope':'Sampled browser geometry and declared opaque contrast; manual review required'}
+    p,m=project(id);out=p/'review';out.mkdir(exist_ok=True)
+    report={'version':2,'project':id,'viewport':[width,height],'status':'incomplete','frames':[],'runtime_errors':[], 'scope':'Critical frames, sampled geometry, captions and declared opaque contrast; manual review required'}
     try:
+        from temporal_qa import preflight
+        check_import(p);check_audio(p,m)
+        if min(width,height)<=0 or width*9!=height*16:raise ValueError('Review requires 16:9 dimensions')
+        report['preflight']=preflight(p,m)
         with page_for(id,width,height) as (page,errors):
-            samples=sorted({0,*[s['start']+(s['end']-s['start'])*q for s in m['scenes'] for q in (.05,.5,.95)]})
-            for i,t in enumerate(samples):
+            page.evaluate("document.body.classList.add('qa-captions')")
+            samples=report['preflight']['sample_indices']
+            for i,n in enumerate(samples):
+                t=n/m['fps']
                 scene=page.evaluate('(t)=>window.studio.renderAt(t)',t)
                 result=page.evaluate('window.studio.reviewVisual()')
+                caption=page.evaluate('window.studio.reviewCaption()')
+                result['issues']+=caption['issues'];result['caption_status']=caption['status']
                 frame=f'{i:03d}.png';page.screenshot(path=str(out/frame))
-                report['frames'].append({'time':t,'scene':scene,'image':frame,**result})
+                report['frames'].append({'time':t,'frame':n,'scene':scene,'image':frame,**result})
             page.evaluate('window.studio.renderAt(1)');a=page.screenshot();page.evaluate('window.studio.renderAt(0)');page.evaluate('window.studio.renderAt(1)');b=page.screenshot()
             if hashlib.sha256(a).digest()!=hashlib.sha256(b).digest(): errors.append('Repeated frame differs')
             report['runtime_errors']=errors
@@ -101,12 +109,15 @@ def render(id,width,height,fps):
     print(f'PASS: {out / "video.mp4"}')
 
 def main():
-    parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='cmd',required=True);sub.add_parser('demo');s=sub.add_parser('preview');s.add_argument('--port',type=int,default=8000)
+    parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='cmd',required=True);sub.add_parser('demo');s=sub.add_parser('preflight');s.add_argument('project');s=sub.add_parser('preview');s.add_argument('--port',type=int,default=8000)
     for name in ['render','review']:
         s=sub.add_parser(name);s.add_argument('project');s.add_argument('--width',type=int,default=1920);s.add_argument('--height',type=int,default=1080)
         if name=='render':s.add_argument('--fps',type=int)
     a=parser.parse_args()
     if a.cmd=='demo':demo()
+    elif a.cmd=='preflight':
+        from temporal_qa import preflight
+        p,m=project(a.project);check_import(p);check_audio(p,m);print(json.dumps(preflight(p,m),indent=2))
     elif a.cmd=='preview':
         with server(a.port) as srv:print(f'http://127.0.0.1:{a.port}/studio/index.html?project=demo',flush=True);srv.serve_forever()
     elif a.cmd=='review':review(a.project,a.width,a.height)

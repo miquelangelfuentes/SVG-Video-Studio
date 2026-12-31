@@ -109,3 +109,7 @@ Use the repo-local `$educational-video` skill when producing or revising tutoria
 ## Visual QA (turn 13)
 
 The local review command now produces `projects/<id>/review/visual-qa.json`, with sampled canvas and safe-area bounds, text-box overlap warnings, declared alignment and opaque contrast checks. Read `docs/VISUAL-QA.md` for author annotations, exceptions and coverage limitations. Unknown backgrounds and blocked checks are not passes. Actual browser metrics remain unverified in the managed environment; the SVG-only smoke test does not execute this collector.
+
+## Temporal QA (turn 14)
+
+Run `python studio_tool.py preflight <id>` before reviewing to check scene coverage, subtitle/event timing and declared local asset hashes. Review now samples frame indices around critical boundaries and includes caption-box checks in its JSON report. Register approved PNG derivatives in `input/assets.json`; see `docs/VISUAL-QA.md`. Actual browser caption geometry remains unverified. No new dependencies.

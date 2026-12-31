@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Thirteen of the proposed 20 development turns have been executed; 7 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Fourteen of the proposed 20 development turns have been executed; 6 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
 | 6. Portfolio | Thirteen patterns and local animated gallery implemented | Verify gallery interactions, browser and real media |
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
-| 8. QA | Sampled visual evaluator and JSON report implemented; synthetic tests pass | Verify DOM collector; add animation timing, subtitle collision and asset checks; inspect renders |
+| 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Verify actual browser measurements, semantic synchronization and complete renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
 | 10. Refinement | Pending | Incremental renders, WebM export, reproducibility manifest, cross-platform setup, regression suite |
 
@@ -40,5 +40,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 13: sampled visual QA evaluator, browser collector integration, error/warning classification, declared contrast and alignment, opt-in exceptions, JSON reports. 45 combined JS/Python tests pass. Browser review re-run and blocked; failure report verified.
 
+- Turn 14: browser-independent temporal preflight, critical-frame sampling, declared PNG inventory checks and caption geometry evaluator integrated with review JSON. 51 combined JS/Python tests pass; demo preflight and SVG-only smoke test pass. Chromium still blocked; actual caption geometry remains unverified.
+
 ## Next milestone
-Turn 14: implement animation, event timing and actual subtitle collision checks, asset integrity review and more meaningful frame sampling. Test pure logic and record actual browser validation separately. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 15: optimize rendering with bounded resource use, progress reporting and safe incremental reuse; verify cache invalidation and avoid changing original inputs. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

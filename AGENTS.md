@@ -21,3 +21,5 @@
 - Consult `studio/registry.js` and `docs/PORTFOLIO.md` when selecting a visual pattern; keep detailed production steps in the skill and workflow references. Treat example parameters and targets as sample-specific, not an exhaustive schema. Do not copy fictional data or fallback timings into a real tutorial. Regenerate the local gallery with `node tests/prepare-gallery.js`; keep generated files ignored.
 
 - Follow `docs/VISUAL-QA.md`: inspect the JSON report and rendered samples. Declare backgrounds and alignment only when justified; document any intentional overlap or safe-area exception. Never treat unverified contrast, warnings, or a blocked browser as a pass.
+
+- Run `python studio_tool.py preflight <id>` before visual review; resolve invalid timing and changed/unregistered assets. Keep `input/assets.json` private by default, with human-reviewed records. Use the sampled caption report as evidence only for measured content, and inspect semantic speech alignment and real overlays manually.
