@@ -1,0 +1,6 @@
+---
+name: educational-video
+description: Create or revise source-grounded educational SVG videos from existing narration and subtitle files, including storyboard, frame-based motion, preview, rendering and review. Use for tutorial production, not rewriting narration or creating unrelated illustrations.
+---
+
+Read AGENTS.md and the relevant docs/WORKFLOW.md, DESIGN.md, MOTION.md and PORTFOLIO.md. Inspect inputs, ffprobe duration, SRT cues and source materials; report missing inputs and preserve originals. Establish the learning objective and a progressive conceptual structure. Produce a storyboard mapping each scene to cues, educational intent, visual state changes, sources and hold times. Obtain approval for the storyboard before full production if the user requests approval checkpoints. Use existing components when suitable; design new editable SVG for new explanatory purposes. Validate scene boundaries, timing, clipping and deterministic output. Produce sample frames and a draft render; review pedagogy, legibility, motion, audio sync and subtitle accessibility. Iterate on actual defects and render the final video only after checks. Report exact commands, outputs, test results and outstanding limitations. No generated media, paid service or modification of original audio/subtitles.

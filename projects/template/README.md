@@ -1,0 +1,1 @@
+Copy this directory to a new project ID. Replace all example data, add original narration in input/, preserve the real SRT, measure duration with ffprobe, then author scenes.js and a storyboard. Do not treat the sample as approved teaching content.

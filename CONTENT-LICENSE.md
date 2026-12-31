@@ -1,0 +1,1 @@
+Original sample educational wording and visual content in projects/demo and projects/template are offered under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Software source is GPL-3.0-only (LICENSE). User-provided audio, subtitles and assets are not relicensed automatically. The owner must confirm publication rights before distribution.

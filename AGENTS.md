@@ -1,0 +1,9 @@
+# Repository instructions
+
+- Preserve supplied narration and SRT bytes. Read actual audio duration using ffprobe; flag timing mismatches, never silently stretch or rewrite input.
+- Read the educational-video skill when producing a tutorial. Keep scenes organized by meaning, not by subtitle count. Respect approved sources and terminology; do not invent facts, screenshots, or citations.
+- Use native editable SVG/JS and local assets. No generated illustrations unless requested; no remote dependencies at runtime, proprietary framework, paid API, telemetry, or cloud render. Audit licences before introducing any dependency.
+- Each scene is a deterministic function of scene-local seconds, with a fixed 1920×1080 coordinate system. Never use wall-clock time, unseeded randomness, CSS autoplay or network-dependent content. Escape data interpolated into SVG. Restrict source to trusted local code.
+- Do not commit raw recordings, private assets, rendered output or secrets. Check actual publication rights; keep an asset register. Never silently publish user media.
+- Run `npm test`, `python -m py_compile studio_tool.py`, `python studio_tool.py review <id>`, then a short draft render before a full render. Inspect the video, not only code or screenshots. Document skipped checks and reasons in the review log. Do not claim a browser or render check passed without running it.
+- Keep changes small, reproducible and documented. Update docs/ROADMAP.md and project review after each milestone.
