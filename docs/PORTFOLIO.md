@@ -56,3 +56,27 @@ node tests/export-concept-frames.js output/concept-frames
 ffmpeg -framerate 10 -i output/concept-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/concept-demo.mp4
 ```
 Four six-second examples, 240 frames. Eight decoded intermediate/final frames were inspected. No visible clipping in those samples. Actual browser rendering, longer labels, source accuracy for real datasets and real captions remain to be verified.
+
+## Turn 10: screenshot and document demonstrations
+
+Three additional patterns in `studio/guided-patterns.js` bring the portfolio to thirteen components.
+
+| Pattern | Educational purpose | Data / event targets | Limitations |
+| --- | --- | --- | --- |
+| screenshotFocus | Preserve context and enlarge a selected region | {asset,area,note}; screenshotTargets = highlight, detail | PNG, one crop; no invented UI |
+| guidedScreenshot | Guide attention through successive areas of one image | {asset,steps:[{area,label}]}; guidedTargets(n), 1–3 steps | Static screenshot, not an interactive or multi-screen walkthrough |
+| documentExcerpt | Highlight quoted text without altering its wording | {lines,source}; excerptTargets(n), 1–4 short lines | Manual line breaks; verify quotation and publication rights |
+
+Areas use original image pixels: {x,y,width,height}. The renderer fits the full image and the crop without distortion, with dual-stroke outlines. Cropping is a viewing technique, not redaction: embedded image bytes retain the entire supplied PNG, including pixels outside the crop. Permanently remove all sensitive information and metadata from a separate approved derivative before it is embedded; do not rely on overlays, blur, or viewport clipping. Keep original assets private. The code checks a local path, SHA-256, header/dimension limits and explicit human attestations of provenance, permission, redaction review and use approval; it does not determine whether an image is authentic, fully valid, free of private data, or legal to publish.
+
+Use `loadRaster(new URL('./',import.meta.url),record)` once at the top level of a trusted scene module. Store the approved PNG in the ignored `input/assets/` directory and the record privately if needed. The record includes path, source, permission, redactionReviewed, useApproved and sha256. Fetching is same-origin under the project and redirects are refused. Pass the approved object to the renderer; do not insert arbitrary remote URLs or unreviewed SVG. Keep captures high-resolution and limit their size. Do not mark user content publication-approved without separate permission. Ensure steps and cue anchors progress in intended order; the latest started numbered step is selected.
+
+The sample uses a real raster of the project's own hierarchy diagram (not an external application screenshot) and a line-broken excerpt of AGENTS.md. No third-party interface or personal data is depicted. Reproduce locally:
+```sh
+node tests/export-concept-frames.js output/guided-source
+ffmpeg -v error -y -i output/guided-source/059.svg -frames:v 1 output/guided-source.png
+node tests/export-guided-frames.js output/guided-frames output/guided-source.png
+ffmpeg -framerate 10 -i output/guided-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/guided-demo.mp4
+```
+
+Three six-second examples were encoded and six representative frames inspected. The browser loader, actual software screenshots, real captions, image decoding in Chromium and production performance of embedded PNGs remain unverified. No automated redaction or screenshot capture feature is claimed.

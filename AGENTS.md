@@ -15,3 +15,5 @@
 - Use the shared visual tokens in `studio/design.js` and follow `docs/DESIGN.md`. Check planned geometry and opaque colour-pair contrast, and inspect actual text bounds, animation states and subtitles; do not claim those are validated from token tests alone. Use explicit line breaks for long labels or redesign the layout. Keep series-specific identity provisional until approved.
 
 - Prefer shared deterministic primitives in `studio/motion.js` and follow `docs/MOTION.md`. Use cue-aware progress for declared targets, keep connectors attached to moving objects, avoid decorative loops and check intermediate states as well as endpoints.
+
+- For captures, use authentic approved local PNG derivatives, record source/version and rights, permanently redact private pixels and metadata before embedding, and verify hashes. A crop or overlay is not redaction. Do not set human approval flags without review. Keep user images and metadata private unless explicitly approved for publication. Quote excerpts faithfully and identify their source.

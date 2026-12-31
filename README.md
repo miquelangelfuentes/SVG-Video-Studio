@@ -79,3 +79,7 @@ The provisional visual system is implemented in `studio/design.js`, with a share
 ## Concept and data portfolio (turn 9)
 
 `studio/concept-patterns.js` adds hierarchy, binary decision, labelled relationships and a fixed zero-based bar chart with explicit units and source. Ten reusable SVG patterns are now available. See `docs/PORTFOLIO.md` for parameters, event targets, limitations and the reproducible 24-second example.
+
+## Guided demonstrations (turn 10)
+
+`studio/guided-patterns.js` adds screenshot context/detail, guided highlights and document excerpt emphasis. Images are local reviewed PNG derivatives with SHA-256, source and permission records. Cropping is not redaction: the complete PNG is embedded, so remove private pixels and metadata before import. See `docs/PORTFOLIO.md` for the parameter conventions, reproduction commands and remaining limitations. The portfolio now contains thirteen patterns.

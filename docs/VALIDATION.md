@@ -56,3 +56,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, input bytes unchanged.
 - `tests/export-concept-frames.js`: 240 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 24 seconds, verified with ffprobe. Eight decoded representative frames inspected. No visible clipping in these samples. Chart uses explicitly fictional data. No new dependencies.
 - Diagram layouts are bounded templates, not a general graph engine. Chart accepts nonnegative values only; displayed numeric precision is capped at 10 significant digits. Actual glyph widths for arbitrary data, caption overlays, browser interactions and synchronization with real speech remain unverified. Browser check not re-run due to previously recorded restriction.
+
+## 2026-12-31 — turn 10 guided demonstrations
+
+- `npm test`: 33/33 pass; four new tests exercise local PNG path/provenance/approval and hash checks, rejection of invalid headers or out-of-bounds crops, actual embedded image output, deterministic cue-anchored guided highlight switching, quotation escaping and required source. Python import tests: 4/4 pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, originals unchanged.
+- `tests/export-guided-frames.js`: 180 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 18 seconds (ffprobe confirmed). Six decoded intermediate/final frames inspected: context and enlarged crop are visible, outlines move to the intended regions, quotation remains legible. The PNG is a raster of an existing project-owned composition, not a software UI screenshot. No new dependencies.
+- The SVG-only fixture exercises approval and image rendering, not the browser fetch loader. The checks cannot verify redaction, provenance truth, or full PNG validity; cropped assets retain full image bytes. Actual Chromium image loading, frame-by-frame screenshot timing, real subtitles and external UI screenshots remain unverified. Browser check not re-run due to previously recorded restriction.

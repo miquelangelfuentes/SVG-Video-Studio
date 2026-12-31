@@ -16,3 +16,7 @@ Use `python import_project.py create <id> <audio> <srt>` to copy inputs byte-for
 ## Cue-anchored animation events
 
 Declare supported scene targets, then assign absolute or subtitle-relative event timing. Check each event fits inside its scene. Review actual visual changes before exporting. Use the local draft-application CLI to validate and persist only the manifest; reload the preview and verify original input integrity. One event per target is supported; custom scenes must consume the animation context explicitly.
+
+## Guided demonstrations and privacy
+
+Capture actual software states from the relevant version, not generated substitutes. Inspect the entire image, remove private pixels and metadata permanently in a separate derivative, verify source and permission, record its SHA-256, and confirm review before creating an approved raster. Use original pixel coordinates for highlights and crops; the embedded PNG still contains the entire approved derivative. For document excerpts, preserve wording and record source/rights. Check screenshots and labels at playback size, inspect actual animation timing, and obtain separate publication permission where needed.
