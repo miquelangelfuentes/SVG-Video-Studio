@@ -18,3 +18,14 @@ Frame progress reports total frames, percentage, reused frames and captured fram
 ## Validation scope
 
 A browser-independent test streamed actual PNG rasterizations of the existing six-second SVG demo through the new encoder/cache. First run: 25 captures, 35 reused frames. Second run: zero captures, 60 reused. Both encoded 60 frames at 640×360 and 10 fps; decoded video frame hashes were identical and original audio/SRT hashes unchanged. This establishes reuse for the SVG-only fixture, not a measured browser performance speedup. Synthetic regression cases check selective invalidation, resource fingerprinting, cache size, corruption, failed-run cleanup and real FFmpeg encoding. Actual integrated Chromium screenshot capture and Windows cache behavior remain pending.
+
+## Turn 16: output formats and reproducibility
+
+```sh
+python studio_tool.py render M2A --format webm --width 1920 --height 1080
+python reproducibility.py
+```
+
+MP4 remains the default (H.264/AAC). WebM uses VP9, CRF 30, and Opus at 96 kb/s; outputs and cache are stored under output/<id>/webm/ so they do not overwrite existing MP4 outputs. Both formats retain a byte-identical SRT sidecar; no embedded captions are added. ffprobe counts decoded frames and verifies codec, resolution, rate and duration (WebM can include small audio padding). Render manifests record format, resolution, rate, count, actual browser version, source and output SHA-256 hashes, and tool/dependency metadata. Source trees are fingerprinted before and after the render; a detected change aborts output publication. Reports remain private in ignored output directories. This is provenance evidence, not a guarantee of byte-identical outputs across platforms; font and OS configuration, external trusted code, and all transitive binary versions are not completely captured.
+
+Both export profiles were tested through the same streaming encoder using the six-second SVG-only demo: MP4 60 decoded frames, 6.000 s; WebM 60 decoded frames, 6.008 s. Original project inputs unchanged. Actual browser rendering and end-to-end production manifest publication remain unverified in the managed environment.

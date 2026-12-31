@@ -25,3 +25,5 @@
 - Run `python studio_tool.py preflight <id>` before visual review; resolve invalid timing and changed/unregistered assets. Keep `input/assets.json` private by default, with human-reviewed records. Use the sampled caption report as evidence only for measured content, and inspect semantic speech alignment and real overlays manually.
 
 - Follow `docs/RENDERING.md`. Use incremental rendering only for pure SVG scenes, not external style changes or mutable browser state. Never treat frame cache hits as visual QA. Preserve input hashes, inspect encoded output, and report browser/cache testing scope accurately.
+
+- Prefer WebM when an open-format output is suitable; retain MP4 compatibility. Check actual encoded streams and input/output hashes, keep render manifests private by default, and distinguish installed licence metadata from a complete dependency audit.

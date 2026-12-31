@@ -90,19 +90,22 @@ def check_import(p):
         from import_project import verify
         verify(p)
 
-def render(id,width,height,fps,incremental=False,cache_mib=512):
+def render(id,width,height,fps,incremental=False,cache_mib=512,format="mp4"):
     from render_pipeline import FrameCache,render_scope,frame_bytes,encode_frames,file_digest
     from temporal_qa import preflight
+    from reproducibility import snapshot,manifest,verify_video
+    if format not in ("mp4","webm"):raise ValueError("Unsupported export format")
     p,m=project(id);check_import(p);preflight(p,m)
     if any(s['id']=='placeholder' for s in m['scenes']):raise ValueError('Replace the storyboard placeholder before rendering')
     audio=check_audio(p,m);subs=(p/m['subtitles']).resolve();original=(file_digest(audio),file_digest(subs));source_files=[p/'project.json',p/'scenes.js'];source_before=tuple(file_digest(f) for f in source_files)
-    fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out.mkdir(parents=True,exist_ok=True)
+    fps=fps or m['fps'];count=math.ceil(m['duration']*fps);out=ROOT/'output'/id;out=out/'webm' if format=='webm' else out;out.mkdir(parents=True,exist_ok=True)
     if min(width,height,fps)<=0 or width%2 or height%2 or width*9!=height*16:raise ValueError('Use positive even 16:9 dimensions and positive fps')
     if cache_mib<1:raise ValueError('Cache limit must be positive')
-    hits=0
+    hits=0;before=snapshot(ROOT,p)
     with tempfile.TemporaryDirectory(dir=out) as tmp:
-        tmp=Path(tmp);target=tmp/'video.mp4'
+        tmp=Path(tmp);target=tmp/('video.'+format)
         with page_for(id,width,height) as (page,errors):
+            browser_version=page.context.browser.version
             scope=None
             if incremental:
                 try:scope=render_scope(ROOT,p,page.context.browser.version,width,height)
@@ -122,28 +125,28 @@ def render(id,width,height,fps,incremental=False,cache_mib=512):
                         if (i+1)%max(1,fps)==0 or i+1==count:print(f'Frames {i+1}/{count} ({100*(i+1)/count:.1f}%) | reused {hits} | captured {i+1-hits}',flush=True)
                         yield data
                 print('Rendering and encoding concurrently',flush=True)
-                encode_frames(frames(),audio,target,fps)
+                encode_frames(frames(),audio,target,fps,format)
                 if errors:raise RuntimeError('\n'.join(errors))
                 if tuple(file_digest(f) for f in source_files)!=source_before:raise RuntimeError('Scene source or manifest changed during render')
                 if scope and scope!=render_scope(ROOT,p,page.context.browser.version,width,height):raise RuntimeError('Rendering resources changed during render')
-        info=probe(target);streams={s['codec_type']:s for s in info['streams']}
-        v=streams['video']
-        if (v['width'],v['height'],int(v['nb_frames']))!=(width,height,count) or 'audio' not in streams:raise RuntimeError('Unexpected output stream metadata')
-        if abs(float(info['format']['duration'])-m['duration'])>1/fps+.05:raise RuntimeError('Unexpected output duration')
+        info=verify_video(target,format,width,height,fps,count,m['duration'])
+        if snapshot(ROOT,p)!=before:raise RuntimeError('Rendering sources or inputs changed during render')
         if (file_digest(audio),file_digest(subs))!=original:raise RuntimeError('Original inputs changed during render')
         shutil.copyfile(subs,tmp/'subtitles.srt')
         if file_digest(tmp/'subtitles.srt')!=original[1]:raise RuntimeError('Subtitle copy mismatch')
         (tmp/'ffprobe.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
         (tmp/'render-stats.json').write_text(json.dumps({'frames':count,'reused':hits,'captured':count-hits,'cache_enabled':bool(scope),'fps':fps,'resolution':[width,height]},indent=2),encoding='utf-8')
-        for name in ('video.mp4','subtitles.srt','ffprobe.json','render-stats.json'):os.replace(tmp/name,out/name)
-    print(f'PASS: {out / "video.mp4"} | reused {hits}/{count}',flush=True)
+        record=manifest(before,target,tmp/'subtitles.srt',format,width,height,fps,count,browser_version)
+        (tmp/'render-manifest.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
+        for name in (target.name,'subtitles.srt','ffprobe.json','render-stats.json','render-manifest.json'):os.replace(tmp/name,out/name)
+    print(f'PASS: {out / target.name} | reused {hits}/{count}',flush=True)
 
 def main():
     parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='cmd',required=True);sub.add_parser('demo');s=sub.add_parser('preflight');s.add_argument('project');s=sub.add_parser('preview');s.add_argument('--port',type=int,default=8000)
     for name in ['render','review']:
         s=sub.add_parser(name);s.add_argument('project');s.add_argument('--width',type=int,default=1920);s.add_argument('--height',type=int,default=1080)
         if name=='render':
-            s.add_argument('--fps',type=int);s.add_argument('--incremental',action='store_true');s.add_argument('--cache-mib',type=int,default=512)
+            s.add_argument('--fps',type=int);s.add_argument('--incremental',action='store_true');s.add_argument('--cache-mib',type=int,default=512);s.add_argument('--format',choices=['mp4','webm'],default='mp4')
     a=parser.parse_args()
     if a.cmd=='demo':demo()
     elif a.cmd=='preflight':
@@ -152,5 +155,5 @@ def main():
     elif a.cmd=='preview':
         with server(a.port) as srv:print(f'http://127.0.0.1:{a.port}/studio/index.html?project=demo',flush=True);srv.serve_forever()
     elif a.cmd=='review':review(a.project,a.width,a.height)
-    else:render(a.project,a.width,a.height,a.fps,a.incremental,a.cache_mib)
+    else:render(a.project,a.width,a.height,a.fps,a.incremental,a.cache_mib,a.format)
 if __name__=='__main__':main()

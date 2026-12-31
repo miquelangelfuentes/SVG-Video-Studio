@@ -1,11 +1,11 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Fifteen of the proposed 20 development turns have been executed; 5 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Sixteen of the proposed 20 development turns have been executed; 4 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
 | 1. Research baseline | Targeted review extended | Real pilot and viewer feedback; not a systematic review |
-| 2. Architecture/licensing | Partial | Audit exact dependency tree, codecs and installed binaries |
+| 2. Architecture/licensing | Installed Python chain and FFmpeg build inventoried; WebM export added | Complete binary/shared-library/font audit and Windows distribution checks |
 | 3. Core engine and import | Partial; SVG-only integration and import tests pass | Run integrated Chromium render and playback on normal local installation; validate other audio codecs |
 | 4. Preview and timeline | Partial; scene/cue tracks, boundary edits, cue-anchored events and local draft persistence implemented | Verify actual browser interactions and Windows persistence; consider waveform and direct save |
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
@@ -13,7 +13,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Verify actual browser measurements, semantic synchronization and complete renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
-| 10. Refinement | Streaming and optional frame caching implemented; independent tests pass | Verify Chromium incremental path, add WebM export, reproducibility manifest, licence audit, cross-platform setup and final regressions |
+| 10. Refinement | Streaming, cache, WebM export and manifest generation implemented | Verify Chromium path, Windows setup and complete licence audit; final regressions |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -44,5 +44,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 15: streaming MP4 encoder, optional size-limited content-addressed PNG cache, source/resource fingerprinting, frame progress and output stats. 55 combined JS/Python tests pass; SVG-only demo repeated with 35/60 and 60/60 cache hits and identical decoded frame hashes. Actual Chromium capture and Windows remain unverified.
 
+- Turn 16: VP9/Opus WebM profile, decoded-frame validation, render provenance and local installed dependency inventory. 56 combined JS/Python tests pass; actual SVG-only demo encoded in both formats with unchanged inputs. Licence audit is partial; integrated browser render remains open.
+
 ## Next milestone
-Turn 16: add open WebM export, reproducibility metadata and a documented dependency/licence audit. Test actual encoded streams, retain original inputs and distinguish verified binaries from unreviewed transitive dependencies. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 17: Windows installation and integration testing. Supply reproducible local setup, verify executable and codec availability, and test full browser rendering, gallery, timeline and persistence on a Windows machine if available; otherwise document pending verification. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

@@ -117,3 +117,7 @@ Run `python studio_tool.py preflight <id>` before reviewing to check scene cover
 ## Streaming and incremental rendering (turn 15)
 
 Rendering now streams PNG frames directly into FFmpeg. Add `--incremental --cache-mib 512` to reuse identical SVG frames from a private bounded cache; progress reports submitted frames and reuse/capture counts. The complete MP4 is still encoded on every run. See `docs/RENDERING.md` for the pure-renderer contract, invalidation, cache cleanup and limitations. The SVG-only fixture and streaming tests pass; the integrated browser path remains unverified.
+
+## Open-format export and render provenance (turn 16)
+
+Use `python studio_tool.py render <id> --format webm` for VP9/Opus; MP4 remains default. WebM outputs use a separate `output/<id>/webm/` folder. Both preserve the original SRT sidecar and validate decoded frame counts. Successful renders write `render-manifest.json` with source/output hashes and environment metadata. Run `python reproducibility.py` for local dependency metadata. See `docs/DEPENDENCIES.md` and `docs/RENDERING.md` for audit scope and limitations; no full binary licence certification or browser integration pass is claimed.

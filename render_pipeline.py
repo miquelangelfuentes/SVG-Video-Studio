@@ -1,4 +1,4 @@
-"""Bounded local frame cache and streaming MP4 encoder."""
+"""Bounded local frame cache and streaming video encoder."""
 import hashlib
 import os
 import platform
@@ -97,9 +97,14 @@ def frame_bytes(markup,scope,capture,cache=None):
     data=capture();cache.put(key,data);return data,False
 
 
-def encode_frames(frames,audio,target,fps):
+def encode_frames(frames,audio,target,fps,format="mp4"):
     """Stream one PNG at a time; FFmpeg encodes video and original audio in one pass."""
-    args=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',str(fps),'-vcodec','png','-i','pipe:0','-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(target)]
+    profiles={
+        'mp4':['-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart'],
+        'webm':['-c:v','libvpx-vp9','-pix_fmt','yuv420p','-crf','30','-b:v','0','-c:a','libopus','-b:a','96k'],
+    }
+    if format not in profiles:raise ValueError('Unsupported export format')
+    args=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',str(fps),'-vcodec','png','-i','pipe:0','-i',str(audio),'-map','0:v:0','-map','1:a:0',*profiles[format],str(target)]
     with tempfile.TemporaryFile() as err:
         proc=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=err)
         try:
