@@ -63,3 +63,7 @@ node apply-timeline.js M2A path/to/timeline-draft.json
 ```
 
 The local CLI rejects stale drafts, changed locked metadata and invalid events, checks source hashes (including the import integrity record if present), and atomically replaces only the project manifest. A lock prevents concurrent CLI saves. It does not expose a server write endpoint. Reload the browser to see persisted changes. Only trusted local scene modules should be used. Actual browser interactions and Windows-specific persistence are still unverified.
+
+## Visual design (turn 6)
+
+The provisional visual system is implemented in `studio/design.js`, with a shared palette, type scale, spacing, safe-area coordinates, grid layout and contrast helper. Starter components now use these tokens, support explicit two-line labels and preserve alignment. Read `docs/DESIGN.md`. The static palette tests and SVG-only rendering pass; actual text metrics, long captions and browser playback still require review. The design has not yet been approved for a particular training series.

@@ -9,3 +9,7 @@ Implemented in `studio/components.js`:
 | focus | Shift emphasis through a stable list | up to three short labels; no use of colour alone for factual differences |
 
 Demo exercises process and compare; focus is implemented but not demonstrated in a browser. These are starter patterns, not ready-made final layouts. Before reusing, check visual purpose, label lengths, reading time, colour contrast and subtitle space. Add reference examples and preview clips after browser validation. Planned: transformations, branching decision trees, conceptual networks, annotated screenshots, data charts and semantic path animations.
+
+## Turn 6 visual system
+
+All three starter components use the shared design tokens. Process and focus support one to three labels; comparison requires exactly two. Each label supports one or two explicit lines. The focus pattern uses a pointer as well as a colour change. The three patterns and a multiline variant were rendered at 640 × 360 and visually inspected independently of Chromium. Review actual glyph widths and caption collisions before use; these examples are not a complete animated portfolio.

@@ -1,6 +1,22 @@
 import {esc,progress,ease} from './engine.js';
-const ink='#182536',accent='#245f85',muted='#a9becb',paper='#f8fafc';
-export function base(title,body){return `<rect width="1920" height="1080" fill="${paper}"/><g font-family="DejaVu Sans, sans-serif" fill="${ink}"><text x="120" y="150" font-size="68" font-weight="700">${esc(title)}</text>${body}</g>`}
-export function process(title,labels,t,duration,ctx){const step=duration/labels.length;return base(title,labels.map((label,i)=>{const x=120+i*560,p=ease(ctx?ctx.progress(`reveal-${i}`,i*step,Math.min(.4,step*.8)):progress(t,i*step,Math.min(.4,step*.8)));return `<g opacity="${p}" transform="translate(0 ${20*(1-p)})">${i?`<path d="M${x-110} 490h80l-20 -20m20 20l-20 20" fill="none" stroke="${muted}" stroke-width="10" stroke-linecap="round"/>`:''}<rect x="${x}" y="370" width="450" height="240" rx="20" fill="${i===labels.length-1?accent:'#dbe7ee'}"/><text x="${x+225}" y="507" font-size="48" text-anchor="middle" fill="${i===labels.length-1?'white':ink}">${esc(label)}</text></g>`}).join(''))}
-export function compare(title,labels,t,duration,ctx){return base(title,labels.map((label,i)=>{const x=120+i*880,p=ease(ctx?ctx.progress(`reveal-${i}`,i*duration*.35,.35):progress(t,i*duration*.35,.35));return `<g opacity="${p}"><rect x="${x}" y="350" width="800" height="290" rx="16" fill="${i?accent:'#dbe7ee'}"/><text x="${x+400}" y="510" text-anchor="middle" font-size="55" fill="${i?'white':ink}">${esc(label)}</text></g>`}).join(''))}
-export function focus(title,labels,t,duration){return base(title,labels.map((label,i)=>{const active=Math.min(labels.length-1,Math.floor(t/duration*labels.length))===i;return `<g><rect x="120" y="${300+i*170}" width="1680" height="125" rx="12" fill="${active?accent:'#e3ebf0'}"/><text x="170" y="${380+i*170}" font-size="52" fill="${active?'white':ink}">${esc(label)}</text></g>`}).join(''))}
+import {design,columns} from './design.js';
+const {color:c,font:f,safe,canvas,space,radius,stroke}=design;
+export function base(title,body){return `<rect width="${canvas.width}" height="${canvas.height}" fill="${c.paper}"/><g font-family="${f.family}" fill="${c.ink}"><text x="${safe.left}" y="150" font-size="${f.title}" font-weight="700">${esc(title)}</text>${body}</g>`}
+function label(text,x,y,size,fill,anchor='middle'){
+  const lines=String(text).split('\n');if(lines.length>2||lines.some(s=>!s.trim()))throw Error('Use one or two nonempty label lines');
+  return `<text x="${x}" y="${y-(lines.length-1)*size*f.lineHeight/2}" font-size="${size}" text-anchor="${anchor}" fill="${fill}">${lines.map((s,i)=>`<tspan x="${x}" dy="${i?size*f.lineHeight:0}">${esc(s)}</tspan>`).join('')}</text>`;
+}
+function reveal(ctx,t,i,start,duration){return ease(ctx?ctx.progress(`reveal-${i}`,start,duration):progress(t,start,duration))}
+export function process(title,labels,t,duration,ctx){
+  if(labels.length<1||labels.length>3)throw Error('Process supports one to three stages');
+  const step=duration/labels.length,gap=space.xl;
+  return base(title,columns(labels.length,gap).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*step,Math.min(.4,step*.8)),active=i===labels.length-1;return `<g opacity="${p}" transform="translate(0 ${20*(1-p)})">${i?`<path d="M${x-gap+12} 490H${x-12}m-20 -20l20 20l-20 20" fill="none" stroke="${c.connector}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`:''}<rect x="${x}" y="370" width="${width}" height="240" rx="${radius}" fill="${active?c.accent:c.surface}"/>${label(labels[i],x+width/2,507,48,active?c.onAccent:c.ink)}</g>`}).join(''));
+}
+export function compare(title,labels,t,duration,ctx){
+  if(labels.length!==2)throw Error('Comparison requires two labels');
+  return base(title,columns(2,space.lg).map(({x,width},i)=>{const p=reveal(ctx,t,i,i*duration*.35,.35);return `<g opacity="${p}"><rect x="${x}" y="350" width="${width}" height="290" rx="${radius}" fill="${i?c.accent:c.surface}"/>${label(labels[i],x+width/2,510,55,i?c.onAccent:c.ink)}</g>`}).join(''));
+}
+export function focus(title,labels,t,duration){
+  if(labels.length<1||labels.length>3)throw Error('Focus supports one to three labels');
+  return base(title,labels.map((text,i)=>{const active=Math.min(labels.length-1,Math.floor(t/duration*labels.length))===i,y=280+i*170;return `<g><rect x="${safe.left}" y="${y}" width="${safe.right-safe.left}" height="150" rx="${radius}" fill="${active?c.accent:c.surfaceAlt}"/>${active?`<path d="M145 ${y+55}l18 20-18 20" fill="none" stroke="${c.onAccent}" stroke-width="${stroke}"/>`:''}${label(text,190,y+92,f.label,active?c.onAccent:c.ink,'start')}</g>`}).join(''));
+}
