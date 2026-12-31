@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Twelve of the proposed 20 development turns have been executed; 8 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Thirteen of the proposed 20 development turns have been executed; 7 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
 | 6. Portfolio | Thirteen patterns and local animated gallery implemented | Verify gallery interactions, browser and real media |
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
-| 8. QA | Partial | Add text overlap, contrast, subtitle collision, asset audit and duration checks; inspect renders |
+| 8. QA | Sampled visual evaluator and JSON report implemented; synthetic tests pass | Verify DOM collector; add animation timing, subtitle collision and asset checks; inspect renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
 | 10. Refinement | Pending | Incremental renders, WebM export, reproducibility manifest, cross-platform setup, regression suite |
 
@@ -38,5 +38,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 12: targeted source review, comparative workflow/licence notes, consolidated educational-video skill, claim/review templates and manual agent evaluation protocol. No new runtime dependencies. Agent evaluations and real tutorial pilot not yet executed.
 
+- Turn 13: sampled visual QA evaluator, browser collector integration, error/warning classification, declared contrast and alignment, opt-in exceptions, JSON reports. 45 combined JS/Python tests pass. Browser review re-run and blocked; failure report verified.
+
 ## Next milestone
-Turn 13: implement automated visual QA for text bounds, unintended overlaps, alignment and static contrast; define meaningful exceptions and distinguish planned geometry from actual browser metrics. Add regression fixtures and produce machine-readable review results. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 14: implement animation, event timing and actual subtitle collision checks, asset integrity review and more meaningful frame sampling. Test pure logic and record actual browser validation separately. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.

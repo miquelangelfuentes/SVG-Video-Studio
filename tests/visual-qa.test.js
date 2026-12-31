@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectVisual} from '../studio/visual-qa.js';
+const item=(id,x=120,y=100,extra={})=>({id,kind:'text',box:{x,y,width:200,height:60},opacity:1,fill:'#182536',background:'#F8FAFC',backgroundCertain:true,...extra});
+const codes=r=>r.issues.map(i=>i.code);
+test('safe geometry and declared contrast pass',()=>{const r=inspectVisual([item('a'),item('b',400)]);assert.deepEqual(r.issues,[]);assert.equal(r.counts.contrastChecked,2)});
+test('canvas and safe area violations are distinct',()=>{const r=inspectVisual([item('a',1800),item('b',400,900)]);assert.ok(codes(r).includes('canvas-overflow'));assert.ok(codes(r).includes('safe-area'));assert.deepEqual(codes(inspectVisual([item('b',400,900,{allowSafe:true})])),[])});
+test('overlap warns, intentional pair and invisible elements are excluded',()=>{assert.ok(codes(inspectVisual([item('a'),item('b',150)])).includes('text-overlap'));assert.deepEqual(codes(inspectVisual([item('a',120,100,{overlapGroup:'fade'}),item('b',150,100,{overlapGroup:'fade'}),item('c',120,100,{opacity:0})])),[])});
+test('contrast is checked only for declared opaque pairs',()=>{const r=inspectVisual([item('a',120,100,{fill:'#EEEEEE'}),item('b',400,100,{backgroundCertain:false}),item('c',700,100,{opacity:.5})]);assert.deepEqual(codes(r),['static-contrast']);assert.equal(r.counts.contrastChecked,1);assert.equal(r.counts.contrastUnverified,2)});
+test('alignment is opt-in and invalid geometry reported',()=>{const r=inspectVisual([item('a',120,100,{alignGroup:'col',alignEdge:'left'}),item('b',140,300,{alignGroup:'col',alignEdge:'left'}),item('c',400,500,{box:{x:NaN,y:500,width:20,height:30}})]);assert.ok(codes(r).includes('alignment'));assert.ok(codes(r).includes('invalid-geometry'));assert.equal(r.counts.alignmentGroups,1)});

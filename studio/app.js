@@ -1,3 +1,4 @@
+import {reviewVisual} from './visual-qa.js';
 import {validateEvents,animationContext} from './events.js';
 import {validate,parseSrt,sceneAt,clamp} from './engine.js';
 import {mountTimeline} from './timeline.js';
@@ -17,5 +18,5 @@ try{
  audio.addEventListener('loadedmetadata',()=>{if(Math.abs(audio.duration-p.duration)>.05)$('status').textContent='Audio duration mismatch: update project metadata'});audio.addEventListener('error',()=>{$('status').textContent='Audio could not be loaded'});audio.addEventListener('seeked',()=>renderAt(audio.currentTime));
  function tick(){if(!audio.paused)renderAt(audio.currentTime);requestAnimationFrame(tick)}
  if(!params.has('render')){timeline=mountTimeline($('controls'),p,cues,{onSeek:jump,onChange:next=>{audio.pause();p=next;window.studio.project=p;renderAt(current)},getTime:()=>current,targets});requestAnimationFrame(tick);}
- await document.fonts.ready;renderAt(0);window.studio={renderAt,project:p,cues};$('status').textContent=p.title;
+ await document.fonts.ready;renderAt(0);window.studio={renderAt,project:p,cues,reviewVisual:()=>reviewVisual($('canvas'))};$('status').textContent=p.title;
 }catch(e){$('status').textContent=e.message;throw e}

@@ -76,3 +76,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - Re-ran the existing local runtime regression suite: JS 36/36, Python 4/4; Python compilation passed. The local registry, guided component, shared component and registry-test blobs match the published baseline. No runtime source changes or new dependencies this turn.
 - Reviewed indexed Brame article/PubMed record, indexed Guo abstract and Brame's discussion, W3C WAI guidance, OpenAI developer guidance, Motion Canvas timing docs and HyperFrames third-party credits. Direct PMC retrieval blocked; no full systematic review or third-party dependency audit claimed. The cited technical docs are retained baseline references.
 - Added source/review templates and eight proposed local evaluation cases. Static repository document/path checks are not agent runs. No new rendered video or browser execution claimed; full agent behavior, Chromium integration, real speech synchronization and pilot evaluation remain open.
+
+## 2026-12-31 — turn 13 visual QA
+
+- `npm test`: 41/41 pass, including five new synthetic geometry tests (bounds, safe area, text overlaps, exceptions, declared static contrast, alignment and invalid geometry). Python import tests: 4/4 pass; Python compilation and `node --check studio/app.js` pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, original inputs preserved. This does not exercise the browser collector.
+- `python studio_tool.py review demo --width 640 --height 360` re-run: Chromium returned `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Verified that `projects/demo/review/visual-qa.json` is written with status `blocked_or_failed`, an empty frames array and the exact failure. No successful DOM geometry or actual contrast capture claimed.
+- Bounds and text intersections are heuristics; alignment is opt-in, contrast checks declared opaque pairs only, unknowns counted separately. Actual captions, image contrast, full animation sampling and arbitrary text glyph measurements remain open. No new dependencies.

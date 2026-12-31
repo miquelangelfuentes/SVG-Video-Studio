@@ -19,3 +19,5 @@
 - For captures, use authentic approved local PNG derivatives, record source/version and rights, permanently redact private pixels and metadata before embedding, and verify hashes. A crop or overlay is not redaction. Do not set human approval flags without review. Keep user images and metadata private unless explicitly approved for publication. Quote excerpts faithfully and identify their source.
 
 - Consult `studio/registry.js` and `docs/PORTFOLIO.md` when selecting a visual pattern; keep detailed production steps in the skill and workflow references. Treat example parameters and targets as sample-specific, not an exhaustive schema. Do not copy fictional data or fallback timings into a real tutorial. Regenerate the local gallery with `node tests/prepare-gallery.js`; keep generated files ignored.
+
+- Follow `docs/VISUAL-QA.md`: inspect the JSON report and rendered samples. Declare backgrounds and alignment only when justified; document any intentional overlap or safe-area exception. Never treat unverified contrast, warnings, or a blocked browser as a pass.

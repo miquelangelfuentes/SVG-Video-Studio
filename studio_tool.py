@@ -54,17 +54,28 @@ def check_audio(p,meta):
 
 def review(id,width,height):
     p,m=project(id);check_import(p);check_audio(p,m);out=p/'review';out.mkdir(exist_ok=True)
-    with page_for(id,width,height) as (page,errors):
-        samples=sorted({0,*[s['start']+(s['end']-s['start'])*q for s in m['scenes'] for q in (.05,.5,.95)]})
-        for i,t in enumerate(samples):
-            page.evaluate('(t)=>window.studio.renderAt(t)',t)
-            issues=page.evaluate('''()=>[...document.querySelectorAll('#canvas text')].filter(e=>{if(e.closest('[opacity="0"]'))return false;const b=e.getBoundingClientRect(),r=document.querySelector('#canvas').getBoundingClientRect();return b.left<r.left-1||b.right>r.right+1||b.top<r.top-1||b.bottom>r.bottom+1}).map(e=>e.textContent)''')
-            if issues: errors.append(f'{t:.3f}: text outside canvas: {issues}')
-            page.screenshot(path=str(out/f'{i:03d}.png'))
-        page.evaluate('window.studio.renderAt(1)');a=page.screenshot();page.evaluate('window.studio.renderAt(0)');page.evaluate('window.studio.renderAt(1)');b=page.screenshot()
-        if hashlib.sha256(a).digest()!=hashlib.sha256(b).digest(): errors.append('Repeated frame differs')
-        if errors: raise RuntimeError('\n'.join(errors))
-    print(f'PASS: {len(samples)} sampled frames, bounds and repeat-frame test; inspect {out} manually.')
+    report={'version':1,'project':id,'viewport':[width,height],'status':'incomplete','frames':[],'runtime_errors':[], 'scope':'Sampled browser geometry and declared opaque contrast; manual review required'}
+    try:
+        with page_for(id,width,height) as (page,errors):
+            samples=sorted({0,*[s['start']+(s['end']-s['start'])*q for s in m['scenes'] for q in (.05,.5,.95)]})
+            for i,t in enumerate(samples):
+                scene=page.evaluate('(t)=>window.studio.renderAt(t)',t)
+                result=page.evaluate('window.studio.reviewVisual()')
+                frame=f'{i:03d}.png';page.screenshot(path=str(out/frame))
+                report['frames'].append({'time':t,'scene':scene,'image':frame,**result})
+            page.evaluate('window.studio.renderAt(1)');a=page.screenshot();page.evaluate('window.studio.renderAt(0)');page.evaluate('window.studio.renderAt(1)');b=page.screenshot()
+            if hashlib.sha256(a).digest()!=hashlib.sha256(b).digest(): errors.append('Repeated frame differs')
+            report['runtime_errors']=errors
+            issues=[i for f in report['frames'] for i in f['issues']]
+            report['status']='fail' if errors or any(i['severity']=='error' for i in issues) else 'review_required'
+            if report['status']=='fail':raise RuntimeError('Visual QA errors; see visual-qa.json')
+    except Exception as exc:
+        if report['status']!='fail':report['status']='blocked_or_failed'
+        report['failure']=str(exc)
+        raise
+    finally:
+        (out/'visual-qa.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    print(f"Sampled {len(report['frames'])} frames; inspect {out / 'visual-qa.json'} and screenshots manually.")
 
 def check_import(p):
     if (p/'input/integrity.json').exists():

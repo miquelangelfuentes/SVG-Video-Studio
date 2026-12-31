@@ -105,3 +105,7 @@ Browser interactions remain unverified. The gallery is a local reference, not a 
 ## Codex educational-video skill (turn 12)
 
 Use the repo-local `$educational-video` skill when producing or revising tutorials. It follows the existing audio/SRT, source register, conceptual storyboard, component registry, cue anchors and evidence-based review. See `docs/RESEARCH.md` and `docs/SKILL-EVALUATION.md`; the latter defines manual local test cases, not completed agent evaluations. The source and review templates are in `projects/template/` (copy them explicitly into an imported project when needed). No API evaluator is required.
+
+## Visual QA (turn 13)
+
+The local review command now produces `projects/<id>/review/visual-qa.json`, with sampled canvas and safe-area bounds, text-box overlap warnings, declared alignment and opaque contrast checks. Read `docs/VISUAL-QA.md` for author annotations, exceptions and coverage limitations. Unknown backgrounds and blocked checks are not passes. Actual browser metrics remain unverified in the managed environment; the SVG-only smoke test does not execute this collector.
