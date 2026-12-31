@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {moveBoundary,seekPosition,cueLanes,exportProject} from '../studio/timeline.js';
+import {sceneAt} from '../studio/engine.js';
+const p={duration:6,fps:30,audio:'input/audio.wav',subtitles:'input/subs.srt',scenes:[{id:'a',start:0,end:3},{id:'b',start:3,end:6}]};
+test('moving shared boundary keeps clock, ids and continuity',()=>{const q=moveBoundary(p,0,2.25);assert.equal(q.scenes[0].end,2.25);assert.equal(q.scenes[1].start,2.25);assert.equal(sceneAt(q.scenes,2.25).id,'b');assert.equal(p.scenes[0].end,3);assert.equal(q.duration,p.duration);assert.equal(q.audio,p.audio);assert.equal(q.subtitles,p.subtitles)});
+test('invalid boundaries and nonfinite input rejected',()=>{for(const t of [0,6,-1,NaN,Infinity,.01,5.99])assert.throws(()=>moveBoundary(p,0,t));assert.throws(()=>moveBoundary(p,1,3));assert.throws(()=>moveBoundary(p,-1,3));assert.throws(()=>moveBoundary(p,0,'2'))});
+test('timeline seeking clamps fractions',()=>{assert.equal(seekPosition(.25,6),1.5);assert.equal(seekPosition(-1,6),0);assert.equal(seekPosition(2,6),6);assert.throws(()=>seekPosition(NaN,6));assert.throws(()=>seekPosition(.5,0))});
+test('overlapping cues use separate lanes without mutating original',()=>{const c=[{start:0,end:2,text:'A'},{start:1,end:3,text:'B'},{start:2,end:4,text:'C'},{start:4,end:5,text:'D'}];const copy=JSON.stringify(c);assert.deepEqual(cueLanes(c).map(x=>x.lane),[0,1,0,0]);assert.equal(JSON.stringify(c),copy);assert.deepEqual(cueLanes([]),[])});
+test('export round-trips valid metadata and edited scenes',()=>{const q=moveBoundary(p,0,4);assert.deepEqual(JSON.parse(exportProject(q)),q);assert.throws(()=>exportProject({...q,duration:7}))});

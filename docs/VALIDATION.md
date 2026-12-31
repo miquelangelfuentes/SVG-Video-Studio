@@ -17,3 +17,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `npm test`: 3/3 pass. `python -m unittest discover -s tests -p 'test_*.py' -v`: 4/4 pass using two-second synthetic WAV and SRT fixtures; real ffprobe invocation. Python compilation of importer and studio CLI passes.
 - Tests cover byte preservation (including UTF-8 BOM/CRLF), duration/cue count, refusal to overwrite existing projects, detection of changed imported subtitle, rejection of out-of-range/invalid timestamps, overlap warnings and unsafe/reserved IDs.
 - Review/render recheck recorded hashes when an integrity record is present; render rejects placeholder. The browser path remains unverified, and codecs other than WAV have not been integration-tested. No actual user media imported. No extra dependencies.
+
+## 2026-12-31 — turn 4 visual timeline
+
+- `npm test`: 8/8 pass (five new tests cover immutable boundary changes, minimum duration and invalid inputs, seek clamping, overlap lanes, and manifest export round-trip). Python import regressions: 4/4 pass. `node --check studio/app.js` and Python compilation pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, 6 seconds, originals unchanged.
+- `python smoke_test.py`: still blocked at Chromium navigation by `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Actual interaction, layout, zoom, browser download and keyboard behavior are not verified. The unit tests validate logic, not the DOM.
+- Scene edits are intentionally in-memory with manual JSON export; no server write, no new dependencies. Audio duration track is not a waveform. Animation event editing and safe persistence remain turn 5 work.
