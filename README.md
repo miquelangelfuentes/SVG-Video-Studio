@@ -75,3 +75,7 @@ The provisional visual system is implemented in `studio/design.js`, with a share
 ## Expanded portfolio (turn 8)
 
 `studio/process-patterns.js` adds a numbered sequence with details, an aligned comparison matrix and an input-operation-output transformation. See `docs/PORTFOLIO.md` for parameter and event target conventions and the reproducible 18-second sample. All six current components remain editable SVG.
+
+## Concept and data portfolio (turn 9)
+
+`studio/concept-patterns.js` adds hierarchy, binary decision, labelled relationships and a fixed zero-based bar chart with explicit units and source. Ten reusable SVG patterns are now available. See `docs/PORTFOLIO.md` for parameters, event targets, limitations and the reproducible 24-second example.

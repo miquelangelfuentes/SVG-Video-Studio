@@ -49,3 +49,10 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, input bytes unchanged.
 - `tests/export-process-frames.js`: 180 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 18 seconds (ffprobe confirmed). Six decoded intermediate/final frames inspected; no visible clipping in these examples. No new dependencies.
 - The examples use fallback timings, not real speech. Cue anchors were exercised in unit tests. Arbitrary glyph widths, real caption overlays, the browser interface and complete production rendering remain unverified; browser check not re-run due to previously recorded restriction.
+
+## 2026-12-31 — turn 9 concept and data portfolio
+
+- `npm test`: 29/29 pass; five new tests cover supported diagram sizes, distinct branch conditions, explicit labels, escaping, deterministic seeks, cue-anchor integration, zero-baseline bar scaling, unit/source presence and rejection of invalid values. Python import tests: 4/4 pass.
+- `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360, 10 fps, six seconds, input bytes unchanged.
+- `tests/export-concept-frames.js`: 240 SVG frames encoded into silent H.264 MP4 at 640×360, 10 fps, 24 seconds, verified with ffprobe. Eight decoded representative frames inspected. No visible clipping in these samples. Chart uses explicitly fictional data. No new dependencies.
+- Diagram layouts are bounded templates, not a general graph engine. Chart accepts nonnegative values only; displayed numeric precision is capped at 10 significant digits. Actual glyph widths for arbitrary data, caption overlays, browser interactions and synchronization with real speech remain unverified. Browser check not re-run due to previously recorded restriction.

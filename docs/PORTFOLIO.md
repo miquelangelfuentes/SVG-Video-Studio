@@ -36,3 +36,23 @@ node tests/export-process-frames.js output/process-frames
 ffmpeg -framerate 10 -i output/process-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/process-demo.mp4
 ```
 The three examples (verification sequence, comparison by criteria, revision transformation) each occupy six seconds. The 180-frame sample and six representative decoded frames were inspected independently of Chromium. The fixtures are source-editable and use no external assets. Real captions, long labels and browser playback remain unverified.
+
+## Turn 9: conceptual diagrams, relationships and data
+
+Four additional patterns in `studio/concept-patterns.js` bring the catalogue to ten reusable components.
+
+| Pattern | Educational purpose | Data / event targets | Limitations |
+| --- | --- | --- | --- |
+| hierarchy | Explain categories or a parent-child structure | {parent,children}; 2–3 children; hierarchyTargets(n) | One level; do not imply hierarchy where none exists |
+| decisionTree | Explain a binary decision with labelled conditions and outcomes | {question,branches:[{condition,outcome},...]}; decisionTargets | Exactly two distinct conditions; not an arbitrary-depth tree |
+| relationships | Explain labelled connections from a central concept | {center,links:[{relation,label},...]}; relationshipTargets(n) | Two or three spokes; not a general graph layout |
+| barChart | Compare nonnegative quantities with a fixed zero-based scale | {items:[{label,value},...],max,unit,source}; barTargets(n) | 2–4 values; short labels and source; numeric labels displayed to at most 10 significant digits |
+
+Use explicit semantic relations and branch labels. Reveal children/branches/links only after their parent has begun appearing. Use subtitle anchors for the educational sequence. A chart requires a positive explicit maximum, nonnegative finite values within it, units and source text. Keep the same axis across comparable scenes; use source-grounded data and label fictional examples clearly. Bars grow towards their final lengths; final numeric labels appear when growth finishes. Do not interpret animation frames as intermediate measured values. Review numeric precision, font bounds, and source/units before production. Provide the underlying data in the accessible transcript or accompanying materials. 
+
+Reproduce the silent Catalan example locally:
+```sh
+node tests/export-concept-frames.js output/concept-frames
+ffmpeg -framerate 10 -i output/concept-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/concept-demo.mp4
+```
+Four six-second examples, 240 frames. Eight decoded intermediate/final frames were inspected. No visible clipping in those samples. Actual browser rendering, longer labels, source accuracy for real datasets and real captions remain to be verified.

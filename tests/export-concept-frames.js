@@ -1,0 +1,6 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {hierarchy,decisionTree,relationships,barChart} from '../studio/concept-patterns.js';
+const out=process.argv[2];if(!out)throw Error('Output directory required');mkdirSync(out,{recursive:true});
+const patterns=[t=>hierarchy('Criteris de revisió',{parent:'Revisió de la resposta',children:['Fonts','Coherència','Adequació']},t,6),t=>decisionTree('Decisió de verificació',{question:'Hi ha evidència?',branches:[{condition:'Sí',outcome:'Contrasta la font'},{condition:'No',outcome:'Cerca una font'}]},t,6),t=>relationships('Ús responsable de la IA',{center:'Supervisió humana',links:[{relation:'requereix',label:'Criteris clars'},{relation:'inclou',label:'Verificació'},{relation:'orienta',label:'Decisió final'}]},t,6),t=>barChart('Resultats d’un exemple',{items:[{label:'Verificades',value:16},{label:'Pendents',value:8},{label:'Descartades',value:4}],max:20,unit:'Nombre d’afirmacions',source:'Dades fictícies per il·lustrar el gràfic'},t,6)];
+for(let i=0;i<240;i++){const t=i/10;writeFileSync(join(out,`${String(i).padStart(3,'0')}.svg`),`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 1920 1080">${patterns[Math.floor(t/6)](t%6)}</svg>`)}

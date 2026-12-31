@@ -1,6 +1,6 @@
 # Development roadmap
 
-Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Eight of the proposed 20 development turns have been executed; 12 remain provisionally.
+Progress is tracked by acceptance criteria, not an estimated percentage of total effort. Nine of the proposed 20 development turns have been executed; 11 remain provisionally.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 | 3. Core engine and import | Partial; SVG-only integration and import tests pass | Run integrated Chromium render and playback on normal local installation; validate other audio codecs |
 | 4. Preview and timeline | Partial; scene/cue tracks, boundary edits, cue-anchored events and local draft persistence implemented | Verify actual browser interactions and Windows persistence; consider waveform and direct save |
 | 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and test actual browser text/captions; extend primitives if needed |
-| 6. Portfolio | Six patterns; first expansion implemented | Add conceptual/data patterns, screenshot/document patterns and gallery; verify browser and real media |
+| 6. Portfolio | Ten patterns; conceptual and data expansion implemented | Add screenshot/document patterns and gallery; verify browser and real media |
 | 7. Codex skill | Draft | Test on an actual tutorial, incorporate expanded portfolio and QA |
 | 8. QA | Partial | Add text overlap, contrast, subtitle collision, asset audit and duration checks; inspect renders |
 | 9. Real pilot | Pending | Supply original audio/SRT, source documents and approved storyboard |
@@ -30,5 +30,7 @@ Progress is tracked by acceptance criteria, not an estimated percentage of total
 
 - Turn 8: sequence, criterion comparison matrix and input-operation-output transformation; six total reusable components, four new JS tests, 28 combined JS/Python tests pass. 180-frame sample encoded and six representative frames inspected.
 
+- Turn 9: hierarchy, binary decision tree, labelled relationships and fixed-scale bar chart; ten total reusable components, five additional JS tests, 33 combined JS/Python tests pass. 240-frame sample encoded and eight representative frames inspected.
+
 ## Next milestone
-Turn 9: expand the portfolio with conceptual diagrams, relationships and data visualizations. Use source-grounded data, consistent scales and accessible labels; test event anchors and render representative samples. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
+Turn 10: expand the portfolio with authentic screenshot annotations, document analysis and guided demonstrations. Require local assets, provenance, redaction of private data, and cue-anchored highlights; test and render representative examples. Add a real waveform in a later milestone if useful. Full browser smoke test remains open: run `python smoke_test.py` on a normal local installation and fix defects before real production. The separate `python smoke_test.py --svg-only` check has passed. Do not mark the pilot complete before using actual narration/subtitles.
