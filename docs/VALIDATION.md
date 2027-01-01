@@ -188,3 +188,24 @@ The author subsequently approved the sample and requested the complete productio
 Reviewed and rendered the full timeline at 640×360 and 1920×1080 with incremental capture. The draft reported intersections between line boxes in two multiline labels. The glyphs remained separate on inspection. The final review measured 609 samples, including 514 active caption measurements, without geometry warnings or errors. Verified the decoded Full HD H.264 and stereo AAC streams, original input hashes, identical subtitle sidecar, source hashes and screenshot hashes.
 
 The private player uses a separate caption area. Checked all cue midpoints and scene seeks. Paused on a comparison and compared image pixels with captions enabled and disabled at desktop, fullscreen and simulated mobile sizes, including reduced motion. Physical device and projection review, rights clearance and human assessment remain open. No pilot assets are included in the repository.
+
+## Turn 19 — revised export and standalone playback
+
+The revised pilot supersedes the first full export. Its Full HD review contains 603 samples, 508 with active captions, and no reported geometry issues. Verified the corrections against the encoded file. Preserved the original narration and SRT. The current Windows acceptance and render fingerprints still match. Only private player behavior changed in this round. No shared runtime files changed.
+
+Two earlier Chromium playbacks reported two and five dropped frames. Checked all 3,112 presentation timestamps with ffprobe. Each step is exactly 1/30 s. The bare video and two control runs with the earlier player completed without drops on retest, so the cause of the intermittent drops remains unconfirmed.
+
+Replaced per-refresh control writes in the private player with media cue notifications, media events and value comparisons. During the first 5.6 s, clock mutations fell from 364 to five, play button mutations from 364 to two, and SVG layer mutations from 364 to one. The caption element changed three times in each run.
+
+Ran Windows headless Chromium 143 at normal speed with audio enabled. Each run used a fresh browser. Recorded `getVideoPlaybackQuality()` at the end of playback.
+
+| Condition | Frames counted | Dropped |
+| --- | ---: | ---: |
+| Captions on | 3,112 | 0 |
+| Fullscreen with captions | 3,112 | 0 |
+| Captions hidden | 3,112 | 0 |
+| Delivered player with captions and twelve screenshots | 3,112 | 0 |
+
+All 29 text updates matched the original cue order. Maximum measured onset lag in the three runs without screenshots was 16.94 ms on the media clock. Checked midpoint seeking, all eight chapters, reduced motion and unchanged canvas pixels when toggling captions at five layouts. Browser counters cannot measure physical display refresh or guarantee performance under different workloads.
+
+Rechecked `python prepare_pilot.py verify <id>` and `python evaluate_pilot.py <id> --acceptance <report> --format mp4`. Refreshed only the evidence hashes in the private assessment after the review log changed. Windows, inputs, render and visual checks passed. The checker returned `incomplete` because the reviewer and date are missing. Human ratings and approvals remain blank. The [eight independent workflow cases](SKILL-EVALUATION.md) are recorded separately.

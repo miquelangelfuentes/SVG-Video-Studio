@@ -1,6 +1,6 @@
 # Turn 19 — evaluation and refinement protocol
 
-Preparation only. An actual pilot and Windows acceptance have not passed. No independent Codex-agent evaluation, viewer evaluation or production release is claimed.
+The evaluation covers the encoded pilot, human observations and independent workflow cases. See the current evidence below for outstanding decisions.
 
 ## Collect consistent evidence
 
@@ -24,4 +24,4 @@ Use the eight cases in SKILL-EVALUATION.md in independent local Codex sessions, 
 
 ## Current evidence
 
-The Windows fixture passed on 2027-01-01. The full private pilot has reached review. The author approved the two-scene sample. Human assessment of the complete export remains open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).
+The Windows fixture passed on 2027-01-01. The author approved the sample and reported issues with the complete video. Corrections, retests and viewing conditions are recorded privately. The eight [skill cases](SKILL-EVALUATION.md) have run. The signed-off assessment of the full export and rights clearance remain open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).

@@ -1,19 +1,19 @@
 # Development roadmap
 
-Turn 17 passed on Windows 11 on 2027-01-01. Turn 18 has reached private review of the complete narrated pilot. Human assessment and release remain open. See [validation](VALIDATION.md) for the separate fixture and pilot checks.
+Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revised after author feedback. Turn 19 playback and workflow checks have run. Human assessment and release remain open. See [validation](VALIDATION.md) for the separate fixture and pilot checks.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
 | 1. Research baseline | Targeted review extended | Real pilot and viewer feedback; not a systematic review |
 | 2. Architecture/licensing | Installed Python chain and FFmpeg build inventoried; WebM export added | Complete binary/shared-library/font audit and Windows distribution checks |
 | 3. Core engine and import | Eight synthetic audio formats passed import and Chromium playback on Windows | Check additional real recordings as they arrive |
-| 4. Preview and timeline | Seeking, edits, export, persistence and stale draft rejection verified on Windows. Narration and subtitle lookup checked in preview | Inspect speech, motion and caption placement together in the pilot |
-| 5. Design and motion guides | Shared visual and motion tokens implemented; provisional | Approve series identity and review actual tutorial typography and captions |
-| 6. Portfolio | Thirteen patterns and local animated gallery implemented | Windows gallery controls verified. Review real assets and responsive layout |
-| 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
-| 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Demo geometry measured. Review semantic synchronization and final pilot renders |
-| 9. Real pilot | Author approved the sample. Full narrated timeline produced privately | Review the complete video with the author, including captions and playback on target devices |
-| 10. Refinement | Streaming, cache, exports, provenance, Windows setup and release evidence tooling implemented | Complete real pilot and review, skill cases, licence audit and manual release decision |
+| 4. Preview and timeline | Seeking, edits, persistence, stale draft rejection and export verified on Windows | Retest timing after timeline changes |
+| 5. Design and motion guides | Pilot style approved and applied to the full timeline | Check reading distance and fade contrast |
+| 6. Portfolio | Thirteen patterns, local gallery and pilot assets reviewed | Recheck the register as new tutorials arrive |
+| 7. Codex skill | Used for the narrated pilot and evaluated in eight independent sessions | Compare future revisions against the recorded cases |
+| 8. QA | Revised export and synchronized captions checked in Chromium | Verify physical phone and projection use |
+| 9. Real pilot | Author feedback recorded and corrections retested privately | Obtain dated assessment and rights decisions |
+| 10. Refinement | Standalone player optimized and tested in four full runs | Complete pilot assessment, distribution audit and manual release decision |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -60,9 +60,12 @@ Turn 17 passed on Windows 11 on 2027-01-01. Turn 18 has reached private review o
 
 - Turn 18 sample: prepared two private layouts with synchronized motion, a configurable local preview and verified Full HD exports. The full pilot remains open.
 
-## Next milestone — review the full pilot
+- Turn 18 full production: the sample was approved. The complete private pilot was rendered, revised following author feedback and reviewed again. Windows acceptance passed all 13 stages on the current toolkit.
 
-1. Resume the existing private project with `prepare_pilot.py verify <id>`. Recheck the local acceptance evidence, source register and private review log. Keep the original narration, subtitles and sources unchanged.
-2. Obtain feedback on the full export with sound and separate captions on the intended devices. Record time references, observations, permissions and corrections privately. Retest any edits using [PILOT.md](PILOT.md).
-3. Run the turn 19 checks in [PILOT-EVALUATION.md](PILOT-EVALUATION.md). Keep human ratings pending until an authorized reviewer has assessed the actual export.
-4. Independent skill cases, distribution audit, final evidence and explicit release authorization remain required under [RELEASE.md](RELEASE.md).
+- Turn 19: recorded the author's observations and retested the corrections. The standalone player now updates controls on media events. Four full Windows Chromium runs reported zero dropped frames. All eight [independent cases](SKILL-EVALUATION.md) ran in disposable copies. The pilot checker passed Windows, inputs, render and visual checks. Formal human assessment remains incomplete.
+
+## Next milestone — finish the private assessment
+
+1. Check fades, reading distance and subtitle legibility on a physical phone and in projection. Record any corrections and repeat affected checks under [PILOT.md](PILOT.md).
+2. Resolve rights and obtain the authorized reviewer's dated decisions and individual ratings against the current files. Repeat [PILOT-EVALUATION.md](PILOT-EVALUATION.md) with the actual Windows report.
+3. Before a release decision, complete the distribution and repository audits, refresh final candidate evidence and obtain explicit authorization under [RELEASE.md](RELEASE.md).
