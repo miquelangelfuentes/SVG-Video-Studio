@@ -1,6 +1,6 @@
 # Turn 20 — stable release preparation
 
-Status: not ready for a stable v1.0 release. Windows acceptance passed for the development fixture. Turns 18–20 remain open. Do not create a stable tag or claim production readiness until they are resolved. No stable release has been created.
+Status: not ready for a stable v1.0 release. Windows acceptance passed for the development fixture. The narrated pilot is under review. Do not create a stable tag or claim production readiness while the remaining gates are open. No stable release has been created.
 
 ## Finish locally, in this order
 
@@ -30,4 +30,4 @@ Only after a successful check and explicit maintainer approval, manually create 
 
 ## Current evidence
 
-Windows 11 passed 9 diagnostics, 13 integration stages, 71 regression tests and both smoke tests on 2027-01-01. See [VALIDATION.md](VALIDATION.md). The real pilot, human evaluation, independent skill runs, complete distribution and source review, acceptance on the final candidate and explicit release approval remain outstanding.
+The current Windows development evidence covers nine diagnostics, 13 stages, 73 regression tests and both smoke tests. The narrated pilot and eight independent cases have run. The [distribution inventory](DEPENDENCIES.md) is preliminary. Verify the [current evidence](VALIDATION.md), pilot sign-off, individual dependency and source reviews, final candidate acceptance and explicit release approval before any release decision.

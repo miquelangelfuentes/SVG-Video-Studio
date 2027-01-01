@@ -64,6 +64,10 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 
 - Turn 19: recorded the author's observations and retested the corrections. The standalone player now updates controls on media events. Four full Windows Chromium runs reported zero dropped frames. All eight [independent cases](SKILL-EVALUATION.md) ran in disposable copies. The pilot checker passed Windows, inputs, render and visual checks. Formal human assessment remains incomplete.
 
+- Turn 19 follow-up: corrected a diagram's arrow origins, synchronized a new emphasis, replaced a photograph and animated a controlled example. The standalone player supports volume, mute and queued keyboard seeks. Reviewed the revised Full HD export and checked nine browser layouts. Physical device and human review remain open.
+
+- Turn 20 preparation: recorded package, browser, font and binary inventories and checked local archives. Reviewed the development tree and scanned reachable history for selected privacy indicators. See [DEPENDENCIES.md](DEPENDENCIES.md) for scope and exclusions.
+
 ## Next milestone — finish the private assessment
 
 1. Check fades, reading distance and subtitle legibility on a physical phone and in projection. Record any corrections and repeat affected checks under [PILOT.md](PILOT.md).
