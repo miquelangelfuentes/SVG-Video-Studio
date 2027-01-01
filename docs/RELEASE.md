@@ -1,6 +1,6 @@
 # Turn 20 — stable release preparation
 
-Status: not ready for a stable v1.0 release. Development work on all twenty planned milestones has been addressed to the extent possible in the managed environment, but turns 17–20 have unresolved acceptance gates. Do not create a stable tag or claim production readiness until they are resolved. No stable release has been created.
+Status: not ready for a stable v1.0 release. Windows acceptance passed for the development fixture. Turns 18–20 remain open. Do not create a stable tag or claim production readiness until they are resolved. No stable release has been created.
 
 ## Finish locally, in this order
 
@@ -30,4 +30,4 @@ Only after a successful check and explicit maintainer approval, manually create 
 
 ## Current evidence
 
-67 regression tests pass (43 JavaScript and 24 Python), including four new release-evidence tests. The SVG-only smoke test passes with 60 frames and preserved input bytes. The missing-evidence CLI correctly reports not_ready and exits 1. The managed local working copy is not a clean synced checkout; the clean-tree test uses a disposable Git fixture. The last browser acceptance run remains incomplete; Windows and the actual pilot are not verified. No complete licence audit or independent skill case execution is claimed. No new runtime dependency or stable release tag is introduced.
+Windows 11 passed 9 diagnostics, 13 integration stages, 71 regression tests and both smoke tests on 2027-01-01. See [VALIDATION.md](VALIDATION.md). The real pilot, human evaluation, independent skill runs, complete distribution and source review, acceptance on the final candidate and explicit release approval remain outstanding.

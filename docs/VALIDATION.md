@@ -126,3 +126,27 @@ Blocked: Playwright navigation to localhost returned `net::ERR_BLOCKED_BY_ADMINI
 - Implemented `release_check.py`, release assessment template, `CHANGELOG.md` and `docs/RELEASE.md`. The acceptance fingerprint now includes the skill and release checker. `npm test`: 43/43 pass; Python regression tests: 24/24 pass, including four release tests for allowlisted paths, invalid tracked modes, clean/dirty Git fixture, stale review evidence, incomplete review/case records and missing pilot. Python compilation passes.
 - `python smoke_test.py --svg-only`: PASS, 60 frames at 640×360 and 10 fps, six seconds, input bytes preserved. `python release_check.py pilot-missing --acceptance output/no-report.json --assessment output/no-assessment.json`: not_ready, exit 1. The local development checkout is not synced/clean; the Git source-tree behavior is tested in a disposable fixture. No successful full release-check run claimed.
 - Prior Chromium restrictions remain; no new browser execution claimed. Actual Windows acceptance, real tutorial, human assessment, independent skill cases and complete binary/font/shared-library licence audit are still outstanding. No stable v1.0 tag or release created, no new dependencies. Release review attestations require human verification.
+
+## 2027-01-01 — Turn 17 accepted on Windows 11 x64
+
+The first local run passed five stages. Playwright and its Chromium build were missing and the available FFmpeg builds lacked librsvg. Setup used Python 3.12.16, Node 24.24.0 with npm 11.21.3, Playwright 1.57.0 from PyPI, Chromium 143.0.7499.4 build 1200 from Playwright, FFmpeg and ffprobe n8.1.4-54-gc9f829d653-20261231 from FFmpeg-Builds win64 GPL and DejaVu Sans 2.37 regular and bold. The Node and FFmpeg archive hashes matched the published SHA-256 values. The FFmpeg build reported GPLv3 or later and included librsvg and the five required encoders. The local font licences were retained. Full binary, third-party and distribution review remains open.
+
+### Reproduced defects and fixes
+
+- Chromium initially reported a seekable end of 0 for the six-second WAV. A click at 3 s reverted to 0. Single-range HTTP responses now serve bounded, open and suffix ranges. The browser reported a seekable end of 6 and stayed at 3 s. Tests cover invalid ranges, full-response fallback and server path restrictions.
+- The gallery test navigated away from an active preview download, triggering ERR_ABORTED for narration.wav. Opening the gallery directly preserves request failure checks. Filtering 13 entries down to four, selecting, restarting, playing and pausing passed.
+- Chromium substituted Arial. Local regular and bold files under the ignored studio/fonts directory now load before review. Chromium reported DejaVuSans and DejaVuSans-Bold for the demo. Independent SVG rasterization has separate font discovery and showed different text metrics.
+- Windows code-page decoding corrupted accented filenames in ffprobe JSON. Parsing the JSON bytes directly preserved the tested names with spaces and accents.
+- Restricted access to per-user font files disabled caching. An authorized Windows session could read both font directories. No policy or permission changes were made. The resource test now exercises native Windows discovery without requiring fc-list.
+
+### Commands and results
+
+- `setup-windows.ps1 -Python <python-executable>`, `python -m pip check` and `python local_integration.py --diagnostics-only` ran. Final diagnostics with the portable GPL build passed 9/9.
+- `npm.cmd test` passed 43/43. `python -m unittest discover -s tests -p 'test_*.py'` passed 28/28 with no skips. `python -m py_compile` passed for the ten toolkit scripts.
+- `python smoke_test.py --svg-only` and `python smoke_test.py` each encoded 60 frames at 640×360, 10 fps, 6.000 s. Input hashes were unchanged. Both output samples were inspected.
+- `python local_integration.py` passed 13/13. The browser downloaded an edited draft, the CLI applied it and rejected replay, and the original WAV and SRT stayed byte-identical. The scene boundary moved to 2.5 s while the cue stayed at 3 s as intended for this editing test.
+- The 30 fps manifest review measured all 26 sampled caption boxes and 51 opaque text/background pairs. No reported errors or warnings. Ten transitional text measurements had unverified contrast during fades. Inspection showed progressive reveals, legible held labels and no visible clipping or caption collisions in the samples. No alignment groups were declared.
+- Both 10 fps exports decoded to 60 frames at 640×360. MP4 H.264/AAC lasted 6.000 s, WebM VP9/Opus 6.008 s. Chromium played each to completion with zero reported dropped frames. All decoded frames were inspected in sequence. Both decoded audio tracks were silent. SRT sidecars, output hashes, review images and current toolkit hashes were verified.
+- Incremental MP4 reuse was 35/60 then 60/60. Adding a mark on frame zero produced 59 hits and one capture. Decoded pixels confirmed the mark. Restoring the original reused 60/60. Each pass completed encoding. Private artifacts remain under output/local-acceptance and output.
+
+No narrated pilot, semantic synchronization assessment, series approval or stable release is implied. Repeat acceptance after changing the toolkit or local font files and on the final release candidate.

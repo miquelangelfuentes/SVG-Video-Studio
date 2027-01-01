@@ -1,6 +1,6 @@
 # Windows setup and local acceptance (turn 17)
 
-Use a normal, authorized Windows installation. The setup and test code do not disable administrator restrictions, change execution policy, require a cloud service or install paid software. Windows itself is not part of this open-source toolkit. The PowerShell script and browser-dependent acceptance stages have not yet been verified on Windows.
+Use a normal, authorized Windows installation. The setup and test code do not disable administrator restrictions, change execution policy, require a cloud service or install paid software. Windows itself is not part of this open-source toolkit. The PowerShell setup and all thirteen acceptance stages passed on one Windows 11 x64 installation.
 
 ## Prerequisites
 
@@ -8,13 +8,13 @@ Use a normal, authorized Windows installation. The setup and test code do not di
 - Node.js 22 or later, from a supported LTS line: https://nodejs.org/en/download/
 - FFmpeg and ffprobe on PATH, from a suitable open-source build: https://ffmpeg.org/download.html. Both profiles require libx264, AAC, libvpx-vp9 and libopus encoders. The gallery and SVG-only fixtures require the optional librsvg decoder, which not all Windows builds include.
 - Playwright's matching open-source Chromium build, installed by the setup script, or an approved existing Chromium executable specified via CHROMIUM_PATH. See https://playwright.dev/python/docs/browsers.
-- An approved locally installed open font, preferably DejaVu Sans. Check actual versions and font substitution, and verify any fonts used in the real tutorial.
+- The demo uses DejaVu Sans regular and bold. Install both locally or place `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` and their licence in the Git-ignored `studio/fonts/` directory. The stylesheet checks installed faces first. The acceptance test checks the actual glyph fonts in Chromium. A different approved design needs its corresponding font check. The independent librsvg path uses its own font discovery.
 
 Install prerequisites using their official instructions, check publisher and integrity, and review installed binary and font licences. Do not select a proprietary codec build or assume a binary distribution is entirely open-source from its name. No administrator access is required by the repository scripts themselves.
 
 ## Install from PowerShell
 
-Clone the repository or update an existing clean checkout. In the repository root:
+Clone the repository or update an existing clean checkout. Use a Node distribution with `npm.cmd` for the smoke tests. For portable tools, prepend the Node and FFmpeg binary directories to the current session PATH. To store Chromium inside the checkout, set `$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.venv\browsers"` in the repository root before setup and in each subsequent session. Run these commands from that root.
 
 ```powershell
 .\setup-windows.ps1
@@ -39,12 +39,10 @@ For a custom Chromium executable set $env:CHROMIUM_PATH to its full path before 
 
 ## Acceptance and evidence
 
-The acceptance runner creates a uniquely named disposable project copied from the committed demo and generates its own six-second silent WAV. It does not use real training media. It runs JavaScript and Python regression tests, verifies loopback HTTP MIME types and preflight, prepares the gallery, attempts actual interactive browser checks (audio, scene navigation, captions, boundary/event editing, download), applies the exported draft and rejects stale edits, checks gallery filtering/playback, runs sampled visual review, renders MP4 and WebM, and checks reuse of all 60 frames on the second incremental render. Run on a machine that permits local browser navigation. Failure or blocked prerequisites produce an incomplete result and nonzero exit; the browser-launch diagnostic alone is not browser integration.
+The acceptance runner creates a uniquely named disposable project copied from the committed demo and generates its own six-second silent WAV. It does not use real training media. It runs JavaScript and Python regression tests, verifies loopback HTTP MIME types and preflight, prepares the gallery, attempts actual interactive browser checks (audio, scene navigation, captions, boundary/event editing, download), applies the exported draft and rejects stale edits, checks gallery filtering/playback, runs sampled visual review, renders MP4 and WebM, and checks reuse of all 60 frames on the second incremental render. A disposable edit changes one frame, then restoring the original should reuse all 60 again. Run on a machine that permits local browser navigation. Failure or blocked prerequisites produce an incomplete result and nonzero exit; the browser-launch diagnostic alone is not browser integration.
 
-Each run writes output/local-acceptance/qa-<id>/report.json with stage results and failure details, plus any available screenshots, draft and review report; encoded fixture outputs, if produced, are under output/qa-<id>/. The temporary project is removed. The report is local and ignored by Git. Inspect the actual encoded video and review frames manually even when checks pass. The gallery preparation is required for full acceptance; if librsvg is missing, record that failure rather than treating the gallery as passed. Review skipped unit tests individually, especially the Linux-only fontconfig fixture.
+Each run writes output/local-acceptance/qa-<id>/report.json with stage results and failure details, plus any available screenshots, draft and review report; encoded fixture outputs, if produced, are under output/qa-<id>/. The temporary project is removed. The report is local and ignored by Git. Inspect the actual encoded video and review frames manually even when checks pass. The gallery preparation is required for full acceptance; if librsvg is missing, record that failure rather than treating the gallery as passed. Check for skipped unit tests. The resource test reads Windows font directories on Windows and uses Fontconfig on Linux. If the directories are inaccessible, cache validation requires a session authorized to read them. Do not disable the fingerprint check.
 
 ## Current evidence
 
-Linux diagnostics: 9/9 checks passed, including Chromium launch. Acceptance: 6/13 stages passed; 7/13 blocked. The JavaScript suite passed 43/43 and Python 13/13. Chromium navigation returned ERR_BLOCKED_BY_ADMINISTRATOR for preview, gallery and review; persistence from browser download, MP4/WebM browser rendering and incremental browser capture were therefore blocked. Windows and PowerShell execution remain unverified. No paid dependency added. This milestone prepares the Windows handoff, not a successful Windows acceptance run or a production-ready release.
-
-Before the real tutorial pilot, run the full suite on Windows, inspect artifacts, fix failures and update docs/VALIDATION.md with actual results. Keep the remaining licence and real narration checks open.
+The 2027-01-01 Windows run passed all 9 diagnostics and 13 stages. See [VALIDATION.md](VALIDATION.md) for the tested versions, fixed issues and known limits. Keep reports, font files, generated assets, browser installations and all pilot material private. Rerun acceptance on the exact candidate before release.

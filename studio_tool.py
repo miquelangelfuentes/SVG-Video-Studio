@@ -11,7 +11,7 @@ def project(id):
     return path,json.loads((path/'project.json').read_text(encoding='utf-8'))
 
 def probe(path):
-    return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(path)],text=True))
+    return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(path)]))
 
 def demo():
     p,_=project('demo'); file=p/'input/narration.wav';file.parent.mkdir(exist_ok=True)
@@ -22,6 +22,46 @@ def demo():
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def list_directory(self,path): self.send_error(403);return None
+    def do_GET(self):
+        # Chromium needs byte ranges for media seeking. Ignore unsupported
+        # multipart requests and return the full representation for If-Range.
+        match = re.fullmatch(r'bytes=([0-9]{0,20})-([0-9]{0,20})',
+                             self.headers.get('Range', '').strip(), re.I)
+        if not match or not any(match.groups()) or 'If-Range' in self.headers:
+            return super().do_GET()
+        path = self.translate_path(self.path)
+        if not os.path.isfile(path):
+            return super().do_GET()
+        try:
+            source = open(path, 'rb')
+        except OSError:
+            self.send_error(404)
+            return
+        with source:
+            size = os.fstat(source.fileno()).st_size
+            left, right = match.groups()
+            start = int(left) if left else max(0, size - int(right))
+            end = min(size - 1, int(right)) if left and right else size - 1
+            self.send_response(206 if start <= end else 416)
+            self.send_header('Accept-Ranges', 'bytes')
+            if start > end:
+                self.send_header('Content-Range', f'bytes */{size}')
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
+            remaining = end - start + 1
+            self.send_header('Content-Type', self.guess_type(path))
+            self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+            self.send_header('Content-Length', str(remaining))
+            self.end_headers()
+            source.seek(start)
+            while remaining:
+                data = source.read(min(remaining, 64 * 1024))
+                if not data:
+                    break
+                self.wfile.write(data)
+                remaining -= len(data)
+
     def translate_path(self,path):
         target=Path(super().translate_path(path)).resolve()
         allowed=[ROOT/'studio',ROOT/'projects']
@@ -34,7 +74,7 @@ def chromium_path():
     return os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("chromium-browser")
 
 @contextlib.contextmanager
-def page_for(id,width,height,interactive=False):
+def page_for(id,width,height,interactive=False,*,gallery=False):
     from playwright.sync_api import sync_playwright
     srv=server(0);thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
     try:
@@ -46,7 +86,10 @@ def page_for(id,width,height,interactive=False):
                 errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.on('requestfailed',lambda r: errors.append(r.url+': '+str(r.failure)))
                 page.route('**/*',lambda route: route.continue_() if route.request.url.startswith(f'http://127.0.0.1:{srv.server_port}/') else route.abort())
                 mode='' if interactive else '&render=1'
-                page.goto(f'http://127.0.0.1:{srv.server_port}/studio/index.html?project={id}{mode}');page.wait_for_function('!!window.studio')
+                entry = 'gallery.html' if gallery else f'index.html?project={id}{mode}'
+                page.goto(f'http://127.0.0.1:{srv.server_port}/studio/{entry}')
+                if not gallery:
+                    page.wait_for_function('!!window.studio')
                 yield page,errors
             finally: browser.close()
     finally: srv.shutdown();srv.server_close();thread.join()

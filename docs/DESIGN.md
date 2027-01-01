@@ -60,4 +60,4 @@ Use native SVG paths and editable text. Icons should clarify a concept or role, 
 - Do the captions collide with content, and are they readable on small playback?
 - Are fonts, assets and rights recorded?
 
-Four representative compositions using Catalan labels (process, comparison, selective focus and two-line process labels) were rasterized at 640 × 360 using FFmpeg's SVG decoder and visually reviewed. They are demonstration patterns rather than an approved series style. The main Chromium rendering and actual caption overlays still require integration validation.
+Four representative compositions using Catalan labels (process, comparison, selective focus and two-line process labels) were rasterized at 640 × 360 using FFmpeg's SVG decoder and visually reviewed. They are demonstration patterns rather than an approved series style. Windows acceptance measured actual Chromium demo text and caption overlays using DejaVu Sans. See [WINDOWS.md](WINDOWS.md) for local font setup.

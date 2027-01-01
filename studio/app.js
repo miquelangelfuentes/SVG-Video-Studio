@@ -18,5 +18,9 @@ try{
  audio.addEventListener('loadedmetadata',()=>{if(Math.abs(audio.duration-p.duration)>.05)$('status').textContent='Audio duration mismatch: update project metadata'});audio.addEventListener('error',()=>{$('status').textContent='Audio could not be loaded'});audio.addEventListener('seeked',()=>renderAt(audio.currentTime));
  function tick(){if(!audio.paused)renderAt(audio.currentTime);requestAnimationFrame(tick)}
  if(!params.has('render')){timeline=mountTimeline($('controls'),p,cues,{onSeek:jump,onChange:next=>{audio.pause();p=next;window.studio.project=p;renderAt(current)},getTime:()=>current,targets});requestAnimationFrame(tick);}
- await document.fonts.ready;renderAt(0);window.studio={renderAt,project:p,cues,reviewVisual:()=>reviewVisual($('canvas')),reviewCaption:()=>reviewCaption($('canvas'),$('caption'))};$('status').textContent=p.title;
+ renderAt(0);
+ const fonts=await Promise.allSettled([400,700].map(weight=>document.fonts.load(weight+' 16px "DejaVu Sans"')));
+ await document.fonts.ready;
+ window.studio={renderAt,project:p,cues,reviewVisual:()=>reviewVisual($('canvas')),reviewCaption:()=>reviewCaption($('canvas'),$('caption'))};
+ $('status').textContent=p.title+(fonts.some(f=>f.status==='rejected')?' — DejaVu Sans unavailable. Check font substitution.':'');
 }catch(e){$('status').textContent=e.message;throw e}

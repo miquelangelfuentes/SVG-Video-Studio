@@ -30,11 +30,11 @@ Read [AGENTS.md](AGENTS.md), [workflow](docs/WORKFLOW.md), [design](docs/DESIGN.
 
 ## Status
 
-v0.1 scaffold. Unit tests and an independent FFmpeg encoding smoke test passed. The managed browser in the authoring environment blocked local navigation; browser preview, sampled screenshots, and integrated rendering require verification on a normal local installation. No real training audio or subtitles were supplied. See [validation](docs/VALIDATION.md).
+Development build. On 2027-01-01 Windows 11 passed all 13 integration stages, 71 regression tests and both smoke tests. The narrated pilot still needs real audio, matching SRT and sources. See [validation](docs/VALIDATION.md).
 
 ## Local integration smoke test
 
-Run `python smoke_test.py` to test the six-second demo with Chromium, encoding, decoded frame checks and input/subtitle hashes. For a separate SVG-only check, run `python smoke_test.py --svg-only` (requires an FFmpeg build with the `librsvg` decoder; see `ffmpeg -decoders`). This produces `output/demo/svg-smoke.mp4`, not a production browser render. Neither command uses hosted services. The SVG-only test has passed; the browser test remains blocked in the managed environment.
+Run `python smoke_test.py` to test the six-second demo with Chromium, encoding, decoded frame checks and input/subtitle hashes. For a separate SVG-only check, run `python smoke_test.py --svg-only` (requires an FFmpeg build with the `librsvg` decoder; see `ffmpeg -decoders`). This produces `output/demo/svg-smoke.mp4`, not a production browser render. Neither command uses hosted services. Both tests passed on Windows with the silent demo.
 
 ## Import your existing audio and SRT
 
@@ -48,7 +48,7 @@ The importer probes the original audio, validates UTF-8 SRT timing (up to 1 ms e
 
 ## Visual timeline (turn 4)
 
-The preview now includes scene blocks, locked subtitle cues with separate overlap lanes, a locked audio-duration track, a playhead and zoom from 1× to 8×. Click a block to seek to its start or click an empty track position. Edit a shared scene boundary numerically and apply; the adjacent scenes remain contiguous and must each retain at least one frame of duration. Reset discards draft edits. Export downloads a timeline draft; apply it locally using the command below. The original audio/SRT are never written. The audio track is a duration bar, not a waveform. Adding/deleting scenes, one-click browser persistence and integrated browser validation are pending.
+The preview now includes scene blocks, locked subtitle cues with separate overlap lanes, a locked audio-duration track, a playhead and zoom from 1× to 8×. Click a block to seek to its start or click an empty track position. Edit a shared scene boundary numerically and apply; the adjacent scenes remain contiguous and must each retain at least one frame of duration. Reset discards draft edits. Export downloads a timeline draft; apply it locally using the command below. The original audio/SRT are never written. The audio track is a duration bar, not a waveform. Adding or deleting scenes and one-click browser persistence remain pending.
 
 ## Animation events and local persistence (turn 5)
 
@@ -62,15 +62,15 @@ Export the timeline draft and apply it from the repository root:
 node apply-timeline.js M2A path/to/timeline-draft.json
 ```
 
-The local CLI rejects stale drafts, changed locked metadata and invalid events, checks source hashes (including the import integrity record if present), and atomically replaces only the project manifest. A lock prevents concurrent CLI saves. It does not expose a server write endpoint. Reload the browser to see persisted changes. Only trusted local scene modules should be used. Actual browser interactions and Windows-specific persistence are still unverified.
+The local CLI rejects stale drafts, changed locked metadata and invalid events, checks source hashes (including the import integrity record if present), and atomically replaces only the project manifest. A lock prevents concurrent CLI saves. It does not expose a server write endpoint. Reload the browser to see persisted changes. Only trusted local scene modules should be used. The Windows fixture verifies browser download, persistence and stale draft rejection.
 
 ## Visual design (turn 6)
 
-The provisional visual system is implemented in `studio/design.js`, with a shared palette, type scale, spacing, safe-area coordinates, grid layout and contrast helper. Starter components now use these tokens, support explicit two-line labels and preserve alignment. Read `docs/DESIGN.md`. The static palette tests and SVG-only rendering pass; actual text metrics, long captions and browser playback still require review. The design has not yet been approved for a particular training series.
+The provisional visual system is implemented in `studio/design.js`, with a shared palette, type scale, spacing, safe-area coordinates, grid layout and contrast helper. Starter components now use these tokens, support explicit two-line labels and preserve alignment. Read `docs/DESIGN.md`. The silent demo passed sampled browser geometry checks. Review long captions and actual tutorial text separately. The design has not yet been approved for a particular training series.
 
 ## Motion design (turn 7)
 
-`studio/motion.js` provides deterministic, event-aware progress, four easing curves, timing tokens, reveal, translation/scaling, straight-line tracing, local crossfade and emphasis. See `docs/MOTION.md` for usage and the reproducible SVG-only motion fixture. Browser rendering and real narration integration remain open.
+`studio/motion.js` provides deterministic, event-aware progress, four easing curves, timing tokens, reveal, translation/scaling, straight-line tracing, local crossfade and emphasis. See `docs/MOTION.md` for usage and the reproducible SVG-only motion fixture. Real narration integration remains open.
 
 ## Expanded portfolio (turn 8)
 
@@ -100,7 +100,7 @@ node tests/prepare-gallery.js output/gallery-frames
 ffmpeg -framerate 10 -i output/gallery-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/gallery-demo.mp4
 ```
 
-Browser interactions remain unverified. The gallery is a local reference, not a component editor or a published website.
+The Windows acceptance run verified gallery filtering, selection, restart and playback.
 
 ## Codex educational-video skill (turn 12)
 
@@ -108,23 +108,23 @@ Use the repo-local `$educational-video` skill when producing or revising tutoria
 
 ## Visual QA (turn 13)
 
-The local review command now produces `projects/<id>/review/visual-qa.json`, with sampled canvas and safe-area bounds, text-box overlap warnings, declared alignment and opaque contrast checks. Read `docs/VISUAL-QA.md` for author annotations, exceptions and coverage limitations. Unknown backgrounds and blocked checks are not passes. Actual browser metrics remain unverified in the managed environment; the SVG-only smoke test does not execute this collector.
+The local review command now produces `projects/<id>/review/visual-qa.json`, with sampled canvas and safe-area bounds, text-box overlap warnings, declared alignment and opaque contrast checks. Read `docs/VISUAL-QA.md` for author annotations, exceptions and coverage limitations. Unknown backgrounds and blocked checks are not passes. Windows acceptance exercises the collector in Chromium.
 
 ## Temporal QA (turn 14)
 
-Run `python studio_tool.py preflight <id>` before reviewing to check scene coverage, subtitle/event timing and declared local asset hashes. Review now samples frame indices around critical boundaries and includes caption-box checks in its JSON report. Register approved PNG derivatives in `input/assets.json`; see `docs/VISUAL-QA.md`. Actual browser caption geometry remains unverified. No new dependencies.
+Run `python studio_tool.py preflight <id>` before reviewing to check scene coverage, subtitle/event timing and declared local asset hashes. Review now samples frame indices around critical boundaries and includes caption-box checks in its JSON report. Register approved PNG derivatives in `input/assets.json`; see `docs/VISUAL-QA.md`. The Windows fixture includes measured caption geometry.
 
 ## Streaming and incremental rendering (turn 15)
 
-Rendering now streams PNG frames directly into FFmpeg. Add `--incremental --cache-mib 512` to reuse identical SVG frames from a private bounded cache; progress reports submitted frames and reuse/capture counts. The complete MP4 is still encoded on every run. See `docs/RENDERING.md` for the pure-renderer contract, invalidation, cache cleanup and limitations. The SVG-only fixture and streaming tests pass; the integrated browser path remains unverified.
+Rendering now streams PNG frames directly into FFmpeg. Add `--incremental --cache-mib 512` to reuse identical SVG frames from a private bounded cache; progress reports submitted frames and reuse/capture counts. The complete MP4 is still encoded on every run. See `docs/RENDERING.md` for the pure-renderer contract, invalidation, cache cleanup and limitations. The Windows run verified full reuse, a one-frame edit and restoration.
 
 ## Open-format export and render provenance (turn 16)
 
-Use `python studio_tool.py render <id> --format webm` for VP9/Opus; MP4 remains default. WebM outputs use a separate `output/<id>/webm/` folder. Both preserve the original SRT sidecar and validate decoded frame counts. Successful renders write `render-manifest.json` with source/output hashes and environment metadata. Run `python reproducibility.py` for local dependency metadata. See `docs/DEPENDENCIES.md` and `docs/RENDERING.md` for audit scope and limitations; no full binary licence certification or browser integration pass is claimed.
+Use `python studio_tool.py render <id> --format webm` for VP9/Opus; MP4 remains default. WebM outputs use a separate `output/<id>/webm/` folder. Both preserve the original SRT sidecar and validate decoded frame counts. Successful renders write `render-manifest.json` with source/output hashes and environment metadata. Run `python reproducibility.py` for local dependency metadata. See `docs/DEPENDENCIES.md` and `docs/RENDERING.md` for audit scope and limitations; the full binary audit remains open.
 
 ## Windows setup and local acceptance (turn 17)
 
-See [Windows setup](docs/WINDOWS.md). With Python, Node and FFmpeg/ffprobe available, run `setup-windows.ps1` in PowerShell, then `.venv\Scripts\python.exe local_integration.py`. Diagnostics and acceptance are separate; the runner uses a disposable silent demo and writes a local JSON report. Linux regression tests pass, but Chromium navigation is blocked in the managed environment. Windows acceptance and the real tutorial pilot remain pending.
+See [Windows setup](docs/WINDOWS.md). With Python, Node and FFmpeg/ffprobe available, run `setup-windows.ps1` in PowerShell, then `.venv\Scripts\python.exe local_integration.py`. Diagnostics and acceptance are separate; the runner uses a disposable silent demo and writes a local JSON report. See [Windows results](docs/VALIDATION.md) for the successful run and its limits.
 
 ## Private tutorial pilot (turn 18 preparation)
 
@@ -132,8 +132,8 @@ See [pilot handoff](docs/PILOT.md). `python prepare_pilot.py create pilot-M2A <a
 
 ## Pilot evaluation (turn 19 preparation)
 
-Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. Real pilot and Windows validation remain open.
+Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. Real pilot evaluation remains open.
 
 ## Stable release preparation (turn 20)
 
-All planned development areas have been addressed, but actual Windows acceptance, real pilot production/evaluation, independent skill cases and the remaining licence review are outstanding. This is not a stable v1.0 release. See [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks the current source tree, pilot and human release evidence; it never creates tags or publishes files. Complete the remaining gates on the target machine before a manual release decision.
+Real pilot production and evaluation, independent skill cases, remaining licence review and repeat acceptance on the final candidate are outstanding. This is not a stable v1.0 release. See [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks the current source tree, pilot and human release evidence; it never creates tags or publishes files. Complete the remaining gates on the target machine before a manual release decision.

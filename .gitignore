@@ -9,6 +9,7 @@ projects/*/.timeline-lock/
 projects/*/.timeline-*.tmp
 
 studio/generated/
+studio/fonts/
 
 # Real pilot projects contain private source material and scene content.
 projects/pilot-*/

@@ -5,3 +5,7 @@
 .event-block{background:#865214}.timeline-editor input[type=number]{width:7rem}.timeline-editor select{max-width:20rem}.timeline-editor h3{margin:12px 0 0}.timeline-editor label[hidden]{display:none}
 
 body.render.qa-captions #caption:not([hidden]){display:block!important}
+
+@font-face{font-family:"DejaVu Sans";font-weight:400;src:local("DejaVu Sans"),url("fonts/DejaVuSans.ttf") format("truetype")}
+@font-face{font-family:"DejaVu Sans";font-weight:700;src:local("DejaVu Sans Bold"),url("fonts/DejaVuSans-Bold.ttf") format("truetype")}
+#caption{font-family:"DejaVu Sans",sans-serif}

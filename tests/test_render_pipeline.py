@@ -1,4 +1,4 @@
-import json, tempfile, unittest, wave, subprocess, shutil
+import json, os, tempfile, unittest, wave, subprocess, shutil
 from pathlib import Path
 from render_pipeline import FrameCache,frame_bytes,digest,encode_frames,render_scope
 
@@ -28,7 +28,7 @@ class RenderTests(unittest.TestCase):
         original=digest(audio.read_bytes());encode_frames((self.a if i<5 else self.b for i in range(10)),audio,target,10)
         info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(target)]));v=next(s for s in info['streams'] if s['codec_type']=='video');self.assertEqual((v['width'],v['height'],int(v['nb_frames'])),(64,36,10));self.assertAlmostEqual(float(info['format']['duration']),1,places=1);self.assertEqual(digest(audio.read_bytes()),original)
         decoded=subprocess.check_output(['ffmpeg','-v','error','-i',str(target),'-f','rawvideo','-pix_fmt','rgb24','-']);size=64*36*3;self.assertEqual(len(decoded),size*10);self.assertNotEqual(decoded[:size],decoded[-size:])
-    @unittest.skipUnless(shutil.which('fc-list'),'Fontconfig required for fixture')
+    @unittest.skipUnless(os.name == 'nt' or shutil.which('fc-list'),'Fontconfig required outside Windows')
     def test_scope_tracks_resources_not_scene_text(self):
         studio=self.p/'studio';studio.mkdir();(studio/'style.css').write_text('a');project=self.p/'project';project.mkdir();(project/'scenes.js').write_text('a');(project/'project.json').write_text('{}');(project/'asset.png').write_bytes(self.a)
         a=render_scope(self.p,project,'test',64,36);(project/'scenes.js').write_text('b');self.assertEqual(render_scope(self.p,project,'test',64,36),a);(project/'asset.png').write_bytes(self.b);self.assertNotEqual(render_scope(self.p,project,'test',64,36),a)

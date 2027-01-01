@@ -35,4 +35,4 @@ node tests/export-motion-frames.js output/motion-frames
 ffmpeg -framerate 10 -i output/motion-frames/%03d.svg -c:v libx264 -pix_fmt yuv420p output/motion-demo.mp4
 ```
 
-The six-second silent SVG-only fixture demonstrates reveal, line growth, movement, local crossfade and emphasis. It requires the existing optional FFmpeg librsvg decoder. This tests static SVG frame generation and encoding, not browser playback, full-scene transitions or actual subtitle sync. Browser integration remains pending.
+The six-second silent SVG-only fixture demonstrates reveal, line growth, movement, local crossfade and emphasis. It requires the existing optional FFmpeg librsvg decoder. This tests static SVG frame generation and encoding, not browser playback, full-scene transitions or actual subtitle sync. The Windows integration run separately tested the silent demo in Chromium.

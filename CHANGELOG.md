@@ -2,7 +2,7 @@
 
 ## Unreleased — v1.0 preparation
 
-This is a development snapshot, not a stable v1.0 release. The source toolkit is implemented; Windows acceptance, a real narrated pilot, evaluation and remaining licensing checks are outstanding.
+Development snapshot. Windows acceptance passed on the silent fixture. The real narrated pilot, evaluation, licence audit and release decision remain open.
 
 - Local, editable, deterministic SVG rendering with original audio and SRT preservation.
 - Private project import, cue index and source integrity checks.
@@ -14,6 +14,10 @@ This is a development snapshot, not a stable v1.0 release. The source toolkit is
 - Windows setup/acceptance tooling and private pilot preparation and evaluation.
 - Evidence-bound release checker, explicit manual release decision and handoff.
 
-Current executed evidence: 43 JavaScript and 24 Python regression tests pass; independent 60-frame SVG-only smoke test passes. Last integrated Linux run recorded six passing and seven blocked stages. No stable release tag, binary distribution or real pilot is claimed.
+### 2027-01-01 — Windows acceptance
+
+- Fixed Chromium audio seeking with HTTP byte ranges and preserved Unicode filenames in ffprobe JSON.
+- Added local DejaVu Sans support and measured rendered fonts. Isolated gallery navigation from preview audio.
+- Verified selective cache invalidation and restoration. All 43 JavaScript and 28 Python tests, both smoke tests and all 13 integration stages passed on Windows 11.
 
 See docs/ROADMAP.md, docs/VALIDATION.md and docs/RELEASE.md for remaining gates.

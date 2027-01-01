@@ -1,6 +1,6 @@
 # Turn 18 — real tutorial pilot handoff
 
-The actual pilot remains pending. No real narration, matching subtitle file or source document has been provided to this repository session, and the Windows acceptance gate from turn 17 remains open. Do not generate substitute speech, invent source content, infer approvals or count a silent fixture as a narrated tutorial.
+The actual pilot remains pending. Turn 17 passed on the Windows fixture. The original narration, matching subtitles and source material are still needed. Recheck the local acceptance report against the current toolkit before production. Do not generate substitute speech, invent source content, infer approvals or count a silent fixture as a narrated tutorial.
 
 ## Prepare a private pilot
 

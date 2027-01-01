@@ -3,6 +3,7 @@ import unittest
 import wave
 from pathlib import Path
 from import_project import create, verify, inspect_srt, digest
+from studio_tool import probe
 
 
 class ImportTests(unittest.TestCase):
@@ -32,6 +33,13 @@ class ImportTests(unittest.TestCase):
         (p/'input/subtitles.srt').write_text('changed')
         with self.assertRaisesRegex(ValueError, 'integrity mismatch'):
             verify(p)
+
+    def test_unicode_probe_and_import(self):
+        audio = self.audio.rename(self.root / 'Àudio de la sessió.wav')
+        subs = self.subs.rename(self.root / 'Subtítols de la sessió.srt')
+        self.assertEqual(Path(probe(audio)['format']['filename']), audio)
+        create(self.root, 'accents', audio, subs)
+        self.assertEqual(verify(self.root / 'accents')['integrity'], 'verified')
 
     def test_invalid_srt_does_not_create_project(self):
         self.subs.write_text('1\n00:00:00,000 --> 00:00:03,000\nToo long\n')

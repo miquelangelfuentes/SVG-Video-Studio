@@ -24,6 +24,4 @@ Use the eight cases in SKILL-EVALUATION.md in independent local Codex sessions, 
 
 ## Current evidence
 
-63 combined regression tests pass. Four new tests cover incomplete/stale Windows evidence, missing or changed review screenshots, source revision checks and incomplete human assessment. The Linux acceptance rerun recorded six passing and seven blocked stages; the toolkit fingerprint was unchanged across that run. The missing-pilot command returned incomplete and exit code 1. No successful Windows or real pilot evidence was supplied; turn 19 remains open.
-
-For the subsequent manual release decision, follow RELEASE.md and release_check.py; current acceptance evidence must include the updated toolkit fingerprint. A pilot assessment alone does not close the release gates.
+The Windows fixture passed on 2027-01-01. The report was checked against the toolkit hashes. No narrated pilot or human evaluation has been supplied. Turn 19 remains open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).

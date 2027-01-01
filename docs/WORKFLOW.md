@@ -5,7 +5,7 @@
 3. Review storyboard, then create a few representative compositions and a short synchronized sample. Use real screenshots with redacted data when a real UI is necessary. No decorative images, generated screenshots or unnecessary kinetic text.
 4. Implement deterministic scenes and use the audio clock during preview; events should be aligned to meaningful phrases. Preserve audio and SRT exactly. Use the timeline to inspect transitions, pauses, and cue boundaries; correct the visual timeline rather than altering the narration.
 5. Run tests and inspect review PNGs at full size and small playback size. Watch draft with sound and subtitles on/off, then review final encoded output. Check comprehension, source fidelity, accessibility, timing, and technical details. Log each issue and resolution, including failures and blocked tests.
-6. Export final video plus original subtitles and editable source. Confirm rights and permissions before publication. Keep private inputs local. Archive a manifest of tool versions, source hashes and render parameters; use incremental rendering only after cache invalidation is verified (future feature).
+6. Export final video plus original subtitles and editable source. Confirm rights and permissions before publication. Keep private inputs local. Archive a manifest of tool versions, source hashes and render parameters; use incremental rendering only for pure scenes after validating cache invalidation.
 
 Storyboard columns: scene ID | start/end seconds | subtitle cue IDs | intended learning | visual states and motion | source/asset | review status.
 

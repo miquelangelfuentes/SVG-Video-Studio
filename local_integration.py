@@ -31,6 +31,26 @@ def run(*args, timeout=180):
                                    text=True, encoding='utf-8', errors='replace', timeout=timeout)
 
 
+def fixture_fonts(page):
+    """Inspect glyphs actually used by Chromium, including the caption."""
+    session = page.context.new_cdp_session(page)
+    try:
+        session.send('DOM.enable')
+        session.send('CSS.enable')
+        root = session.send('DOM.getDocument')['root']['nodeId']
+        nodes = session.send('DOM.querySelectorAll', {
+            'nodeId': root, 'selector': '#canvas text, #caption'
+        })['nodeIds']
+        faces = set()
+        for node in nodes:
+            fonts = session.send('CSS.getPlatformFontsForNode', {'nodeId': node})['fonts']
+            faces.update(f['postScriptName'] for f in fonts if f['glyphCount'])
+        require(faces == {'DejaVuSans', 'DejaVuSans-Bold'}, f'Unexpected demo fonts: {sorted(faces)}')
+        return sorted(faces)
+    finally:
+        session.detach()
+
+
 def diagnostics():
     checks = {}
     def check(name, fn, optional=False):
@@ -133,6 +153,7 @@ def acceptance():
                 page.wait_for_function("Math.abs(document.querySelector('audio').currentTime-3)<.05")
                 page.locator('#subs').uncheck();require(page.locator('#caption').is_hidden(),'Caption toggle failed')
                 page.locator('#subs').check();require(page.locator('#caption').is_visible(),'Expected caption')
+                faces = fixture_fonts(page)
                 page.locator('#back').click()
                 page.locator('audio').evaluate('(a)=>a.play()')
                 page.wait_for_function("document.querySelector('audio').currentTime>3.1")
@@ -145,7 +166,8 @@ def acceptance():
                 draft=out/'timeline-draft.json';download.value.save_as(draft)
                 page.screenshot(path=str(out/'preview.png'),full_page=True)
                 require(not errors,'; '.join(errors))
-            return 'Audio playback, scene seeking, captions, boundary and event edits, draft download'
+            return {'checks':'Audio playback, scene seeking, captions, boundary and event edits, draft download',
+                    'rendered_fonts':faces}
         stage('browser_preview',preview,('fixture','preflight'))
         def persistence():
             originals=[p/'input/narration.wav',p/'subtitles.srt'];before=[file_digest(x) for x in originals]
@@ -158,13 +180,14 @@ def acceptance():
             return 'Draft saved, stale draft rejected, inputs unchanged'
         stage('timeline_persistence',persistence,('browser_preview',))
         def gallery():
-            with studio.page_for(id,960,540,interactive=True) as (page,errors):
-                page.goto(page.url.split('/studio/')[0]+'/studio/gallery.html')
+            with studio.page_for(id,960,540,gallery=True) as (page,errors):
                 page.wait_for_function("document.querySelector('#entries').children.length===13")
                 page.locator('#filter').select_option('Conceptes i dades');require(page.locator('#entries button').count()==4,'Gallery filter failed')
                 page.locator('#entries button').last.click();page.locator('#restart').click();page.locator('#play').click()
                 page.wait_for_function("Number(document.querySelector('#seek').value)>.1")
-                page.locator('#play').click();page.screenshot(path=str(out/'gallery.png'),full_page=True)
+                page.locator('#play').click()
+                require(page.locator('#play').inner_text()=='Reprodueix','Gallery did not pause')
+                page.screenshot(path=str(out/'gallery.png'),full_page=True)
                 require(not errors,'; '.join(errors))
             return '13 entries, filter, selection, restart, play/pause'
         stage('browser_gallery',gallery,('fixture','gallery_prepare'))
@@ -186,7 +209,29 @@ def acceptance():
         def cache():
             a=render('mp4',True);b=render('mp4',True)
             require(a['cache_enabled'] and b['cache_enabled'] and b['reused']==60,'Cache unavailable or second render missed frames')
-            return {'first':a,'second':b}
+            # Change only the opening frame of the disposable project. Keep the
+            # unchanged export and its matching manifest as the primary output.
+            source = p/'scenes.js'
+            original = source.read_bytes()
+            baseline = file_digest(results/'video.mp4')
+            try:
+                with source.open('a', encoding='utf-8') as f:
+                    f.write("\nconst initial = scenes.process;\n"
+                            "scenes.process = (t,s,ctx) => initial(t,s,ctx) + "
+                            "(t === 0 ? '<rect x=\"120\" y=\"200\" width=\"80\" height=\"80\"/>' : '');\n")
+                changed = render('mp4',True)
+                require(changed['captured']==1 and changed['reused']==59, 'Expected one invalidated frame')
+                require(file_digest(results/'video.mp4') != baseline, 'Edited video did not change')
+                variant = out/'changed'
+                variant.mkdir()
+                for name in ('video.mp4','render-stats.json','render-manifest.json','ffprobe.json','subtitles.srt'):
+                    shutil.copyfile(results/name,variant/name)
+                shutil.copyfile(source,variant/'scenes.js')
+            finally:
+                source.write_bytes(original)
+            restored = render('mp4',True)
+            require(restored['reused']==60, 'Original cached frames unavailable after edit')
+            return {'first':a,'second':b,'changed':changed,'restored':restored}
         stage('incremental',cache,('mp4',))
     finally:
         if (p/'review').is_dir():shutil.copytree(p/'review',out/'review',dirs_exist_ok=True)
