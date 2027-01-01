@@ -162,3 +162,11 @@ Eight synthetic inputs passed a separate local import and preview check on the W
 An initial in-page HEAD request for the MIME type caused aborted requests during the test. Moving this diagnostic to Playwright's request client isolated it from the media player. Error checks remained enabled. These short probes do not establish support for all streams or browser builds.
 
 For the private pilot, `python prepare_pilot.py verify <id>` and `python studio_tool.py preflight <id>` passed with the placeholder. The interactive preview showed the expected text at each original cue midpoint and hid the caption before and after the subtitled interval. A separate timing check found no issues in the proposed scene and event plan. Production approval, review in motion and encoded output checks remain open. Private evidence stays outside Git.
+
+## Windows follow-up — cancellation while seeking
+
+With a long WAV in the interactive preview, jumping ahead before the download finished cancelled the initial range (Chromium ERR_ABORTED, Windows 10054) and opened a second range. Waiting for the entire track to buffer timed out. The server now ends the abandoned body write on reset, abort or broken pipe. Other I/O errors still propagate. The regression test exercises all three disconnects, a subsequent range and an unrelated write failure.
+
+After `node tests/prepare-gallery.js` and `python studio_tool.py preview`, the local gallery listed 13 entries. Chromium returned two 206 responses during the seek test. The browser still reported the initial cancellation as expected. The replacement request started at a nonzero offset. Each of seven consecutive cue selections displayed its text and played past its start with no media error. The server no longer printed a traceback. Standard acceptance request checks remain unchanged.
+
+Repeated `npm.cmd test` (43), Python unittest discovery (29), compilation of the ten scripts, both smoke tests and `python local_integration.py` on Windows. All 9 diagnostics and 13 stages passed. Review covered 26 sampled frames. Both silent exports decoded and played all 60 frames without drops. MP4 lasted 6.000 s and WebM 6.008 s. The incremental passes reused 35, 60, 59 and 60 frames respectively. Input hashes and the single-frame change were checked. This fixture does not establish narrated video quality.

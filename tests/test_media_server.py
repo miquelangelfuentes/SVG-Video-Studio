@@ -1,6 +1,7 @@
 import http.client
 import threading
 import unittest
+from unittest.mock import Mock
 
 import studio_tool as studio
 
@@ -53,3 +54,24 @@ class MediaServerTests(unittest.TestCase):
     def test_range_keeps_server_path_restrictions(self):
         self.assertEqual(self.request('bytes=0-', '/README.md')[0], 404)
         self.assertEqual(self.request('bytes=0-', '/projects/')[0], 403)
+
+    def test_seek_disconnect_stops_only_the_abandoned_transfer(self):
+        handler = object.__new__(studio.Handler)
+        handler.headers = {'Range': 'bytes=0-'}
+        handler.path = '/projects/demo/subtitles.srt'
+        handler.directory = str(studio.ROOT)
+        handler.request_version = 'HTTP/1.1'
+        handler.requestline = 'GET ' + handler.path + ' HTTP/1.1'
+        handler.wfile = Mock()
+        for error in (ConnectionResetError, BrokenPipeError, ConnectionAbortedError, OSError):
+            with self.subTest(error=error):
+                handler.close_connection = False
+                handler.wfile.write.side_effect = [None, error('write failed')]
+                if error is OSError:
+                    with self.assertRaises(OSError):
+                        handler.do_GET()
+                else:
+                    handler.do_GET()
+                    self.assertTrue(handler.close_connection)
+                    handler.wfile.write.assert_called_with(self.data)
+                    self.assertEqual(self.request('bytes=3-')[2], self.data[3:])

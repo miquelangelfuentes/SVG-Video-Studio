@@ -56,6 +56,8 @@ Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated p
 
 - 2027-01-01 — Turn 17 accepted on Windows 11 x64. All 9 diagnostics and 13 stages passed with 71 regression tests, both smoke tests, verified DejaVu Sans glyphs, selective cache invalidation and inspection of both encoded formats. Recheck the toolkit hashes before reusing local evidence. Repeat acceptance after toolkit changes and on the final release candidate.
 
+- Turn 18 preparation on Windows: verified seeking and playback across seven consecutive subtitle blocks in a long recording. The range handler now stops writing on client disconnect. Repeated acceptance passed 13/13 with 72 regression tests. The narrated sample and complete pilot still need visual and human review.
+
 ## Next milestone — turn 18, private narrated pilot
 
 1. Resume the existing private project with `prepare_pilot.py verify <id>`. Recheck the local acceptance evidence, source register and private review log. Keep the original narration, subtitles and sources unchanged.

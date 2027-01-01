@@ -59,7 +59,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 data = source.read(min(remaining, 64 * 1024))
                 if not data:
                     break
-                self.wfile.write(data)
+                try:
+                    self.wfile.write(data)
+                except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+                    # A seek can cancel this range while a new one is in flight.
+                    self.close_connection = True
+                    return
                 remaining -= len(data)
 
     def translate_path(self,path):
