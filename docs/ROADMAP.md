@@ -12,7 +12,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated p
 | 6. Portfolio | Thirteen patterns and local animated gallery implemented | Windows gallery controls verified. Review real assets and responsive layout |
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Demo geometry measured. Review semantic synchronization and final pilot renders |
-| 9. Real pilot | Private inputs verified and storyboard proposed | Obtain explicit storyboard and style approval, review a narrated sample, then produce and inspect the tutorial |
+| 9. Real pilot | Style approved for a private sample. Two narrated scenes rendered and checked | Review motion with the author before producing and inspecting the complete tutorial |
 | 10. Refinement | Streaming, cache, exports, provenance, Windows setup and release evidence tooling implemented | Complete real pilot and review, skill cases, licence audit and manual release decision |
 
 ## Milestones executed
@@ -58,9 +58,11 @@ Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated p
 
 - Turn 18 preparation on Windows: verified seeking and playback across seven consecutive subtitle blocks in a long recording. The range handler now stops writing on client disconnect. Repeated acceptance passed 13/13 with 72 regression tests. The narrated sample and complete pilot still need visual and human review.
 
+- Turn 18 sample: prepared two private layouts with synchronized motion, a configurable local preview and verified Full HD exports. The full pilot remains open.
+
 ## Next milestone — turn 18, private narrated pilot
 
 1. Resume the existing private project with `prepare_pilot.py verify <id>`. Recheck the local acceptance evidence, source register and private review log. Keep the original narration, subtitles and sources unchanged.
-2. Obtain explicit approval of the proposed storyboard and style. Follow [PILOT.md](PILOT.md) and the repository educational-video skill to prepare a representative sample with the original narration.
-3. Review the sample in motion with the author and incorporate feedback before producing the remaining scenes.
+2. Review the two-scene sample with the author, especially the timing of the separate reveals, subtitle readability and the transition between scenes. Record requested changes or approval in the private review log.
+3. Apply feedback and confirm the remaining storyboard before producing the full timeline. Follow [PILOT.md](PILOT.md) and the repository educational-video skill. Use the complete original recording and SRT, preserving their hashes.
 4. Review the complete draft and final output, then follow [PILOT-EVALUATION.md](PILOT-EVALUATION.md). Independent skill cases, distribution audit, final evidence and explicit release authorization remain required under [RELEASE.md](RELEASE.md).
