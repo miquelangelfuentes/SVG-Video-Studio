@@ -30,4 +30,6 @@ Only after a successful check and explicit maintainer approval, manually create 
 
 ## Current evidence
 
-The current Windows development evidence covers nine diagnostics, 13 stages, 73 regression tests and both smoke tests. The narrated pilot and eight independent cases have run. The [distribution inventory](DEPENDENCIES.md) is preliminary. Verify the [current evidence](VALIDATION.md), pilot sign-off, individual dependency and source reviews, final candidate acceptance and explicit release approval before any release decision.
+The Windows development evidence covers nine diagnostics, 13 stages, 73 regression tests and both smoke tests. The narrated pilot and eight independent cases have run. The [distribution audit](DEPENDENCIES.md) applies to source only. The local evidence includes a separate review of reachable history. Git authorship can expose contact details even if source files are clean. Confirm that disclosure before any push. Keep private assessments and inventories outside the public tree.
+
+From a clean checkout, compare the proposed archive with the reviewed commit using `git archive --format=zip -o output/source.zip HEAD` and `git ls-tree -r HEAD`. Check every member against its Git blob, review the file list and both licence files, and retain SHA-256 digests. Never package the working directory. Recheck [validation](VALIDATION.md), pilot sign-off, rights, final versioned commit and manual approval before any stable release.

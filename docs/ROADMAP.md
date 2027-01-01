@@ -5,7 +5,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
 | 1. Research baseline | Targeted review extended | Real pilot and viewer feedback; not a systematic review |
-| 2. Architecture/licensing | Installed Python chain and FFmpeg build inventoried; WebM export added | Complete binary/shared-library/font audit and Windows distribution checks |
+| 2. Architecture/licensing | Windows source distribution audited, including tool and font provenance | Exclude binaries and fonts. Reaudit if the contents or builds change |
 | 3. Core engine and import | Eight synthetic audio formats passed import and Chromium playback on Windows | Check additional real recordings as they arrive |
 | 4. Preview and timeline | Seeking, edits, persistence, stale draft rejection and export verified on Windows | Retest timing after timeline changes |
 | 5. Design and motion guides | Pilot style approved and applied to the full timeline | Check reading distance and fade contrast |
@@ -13,7 +13,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 | 7. Codex skill | Used for the narrated pilot and evaluated in eight independent sessions | Compare future revisions against the recorded cases |
 | 8. QA | Revised export and synchronized captions checked in Chromium | Verify physical phone and projection use |
 | 9. Real pilot | Author feedback recorded and corrections retested privately | Obtain dated assessment and rights decisions |
-| 10. Refinement | Standalone player optimized and tested in four full runs | Complete pilot assessment, distribution audit and manual release decision |
+| 10. Refinement | Standalone player optimized and tested in four full runs | Complete pilot assessment and manual release decision |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -68,8 +68,10 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 
 - Turn 20 preparation: recorded package, browser, font and binary inventories and checked local archives. Reviewed the development tree and scanned reachable history for selected privacy indicators. See [DEPENDENCIES.md](DEPENDENCIES.md) for scope and exclusions.
 
+- Turn 20: audited source-only distribution and reachable history, tested a fresh archive with cached inputs and documented exceptions. A runtime bundle is outside the reviewed scope. Keep the Git contact metadata decision separate from the archive review.
+
 ## Next milestone — finish the private assessment
 
 1. Check fades, reading distance and subtitle legibility on a physical phone and in projection. Record any corrections and repeat affected checks under [PILOT.md](PILOT.md).
 2. Resolve rights and obtain the authorized reviewer's dated decisions and individual ratings against the current files. Repeat [PILOT-EVALUATION.md](PILOT-EVALUATION.md) with the actual Windows report.
-3. Before a release decision, complete the distribution and repository audits, refresh final candidate evidence and obtain explicit authorization under [RELEASE.md](RELEASE.md).
+3. Before publishing Git history, review author and committer contact details. Repeat the archive checks for any changed tree, refresh the evidence on the final versioned commit, and obtain the six decisions and explicit authorization under [RELEASE.md](RELEASE.md).

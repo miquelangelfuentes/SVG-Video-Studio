@@ -219,3 +219,11 @@ Verified all 3,112 presentation timestamps, input hashes, audio duration and cap
 The private player now exposes volume and mute controls. Three rapid arrow key presses exposed a pending seek in Chromium. The player retains the last requested position while the current seek completes. Retested the sequence, keyboard focus, volume restoration, mute during playback, chapters, caption text, unchanged picture geometry and reduced motion. Nine simulated layouts included small portrait and landscape screens. Physical device, projection and assistive technology checks are still needed.
 
 Ran 44 JavaScript tests, 29 Python tests and compilation of the ten scripts. Reused the fingerprint-matched Windows report because the shared toolkit did not change. The distribution review started with 93 tracked files at 75cc77b. Checked 255 distinct file objects in the 27 commits reachable from that revision for selected binary, embedded data, credential and local identifier patterns. Contact metadata requires human review. See [DEPENDENCIES.md](DEPENDENCIES.md) for local archive comparisons and remaining checks.
+
+## Turn 20 — Windows source distribution audit
+
+Exported 3f0edff with Git and installed into an empty virtual environment with separate profile, temp and cache directories. Verified the four local wheels with pip hash checking, the browser files against a second download and portable tools against their archives. Package indexes were disabled. The host supplied Windows, the base interpreter and Git.
+
+The first run passed 12 of 13 integration stages. A test creating a temporary repository failed because the restricted session PATH omitted Git. Added Git to the documented prerequisites. A fresh extraction with Git on the session PATH passed 9 diagnostics, 13 integration stages, 44 JavaScript tests, 29 Python tests, compilation and both smoke tests. No system policy or runtime code changed.
+
+The [source-only audit](DEPENDENCIES.md) records the licence and provenance exceptions. Retain the exact source manifest, sampled modules, notice index, playback results and subsequent commit checks locally. This test makes no claim about disconnected installation, human pilot approval or the right to redistribute any runtime.

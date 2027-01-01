@@ -136,4 +136,4 @@ Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to chec
 
 ## Stable release preparation (turn 20)
 
-Real pilot production and evaluation, independent skill cases, remaining licence review and repeat acceptance on the final candidate are outstanding. This is not a stable v1.0 release. See [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks the current source tree, pilot and human release evidence; it never creates tags or publishes files. Complete the remaining gates on the target machine before a manual release decision.
+The narrated pilot and eight independent cases have run. The [distribution audit](docs/DEPENDENCIES.md) covers a source-only archive. Keep tools, fonts, generated files and pilot materials separate. The dated pilot assessment, rights decisions, final release review and explicit authorization remain open. See the [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks local evidence without publishing or tagging anything.

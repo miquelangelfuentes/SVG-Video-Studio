@@ -2,7 +2,7 @@
 
 ## Unreleased — v1.0 preparation
 
-Development snapshot. Windows acceptance passed on the silent fixture. The real narrated pilot, evaluation, licence audit and release decision remain open.
+Development snapshot. The Windows fixture passed and the narrated pilot was rendered and revised. Human assessment and the release decision remain open.
 
 - Local, editable, deterministic SVG rendering with original audio and SRT preservation.
 - Private project import, cue index and source integrity checks.
@@ -13,6 +13,11 @@ Development snapshot. Windows acceptance passed on the silent fixture. The real 
 - Streaming MP4/WebM output, bounded optional frame cache and render manifests.
 - Windows setup/acceptance tooling and private pilot preparation and evaluation.
 - Evidence-bound release checker, explicit manual release decision and handoff.
+
+### 2027-01-01 — Source distribution audit
+
+- Documented licence boundaries, example attribution, tool provenance, exceptions and exclusions for a source-only archive.
+- Recorded Git as a test prerequisite and added hash-pinned installation instructions for CPython 3.12 on Windows x64. No runtime, browser, fonts or pilot files are bundled.
 
 ### 2027-01-01 — Windows acceptance
 
