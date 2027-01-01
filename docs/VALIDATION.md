@@ -150,3 +150,15 @@ The first local run passed five stages. Playwright and its Chromium build were m
 - Incremental MP4 reuse was 35/60 then 60/60. Adding a mark on frame zero produced 59 hits and one capture. Decoded pixels confirmed the mark. Restoring the original reused 60/60. Each pass completed encoding. Private artifacts remain under output/local-acceptance and output.
 
 No narrated pilot, semantic synchronization assessment, series approval or stable release is implied. Repeat acceptance after changing the toolkit or local font files and on the final release candidate.
+
+## 2027-01-01 — Additional Windows audio checks
+
+Eight synthetic inputs passed a separate local import and preview check on the Windows setup above. These checks are independent of the 13 acceptance stages.
+
+1. Generate a fresh test file for each pair with `ffmpeg -v error -f lavfi -i sine=frequency=440:sample_rate=48000:duration=3 -c:a <encoder> <file>`. The extension and encoder pairs were WAV/pcm_s16le, MP3/libmp3lame, M4A/aac, AAC/aac, OGG/libvorbis, Opus/libopus, FLAC/flac and WebM/libopus.
+2. Use accented filenames with spaces and a UTF-8 SRT with BOM, CRLF and two blocks numbered 7 and 19 covering 0–1 and 1–2.950 seconds. Run `import_project.create` and `temporal_qa.preflight` on each temporary project.
+3. Open the interactive preview through `studio_tool.page_for`. Select the second cue, check its accented text and seek position within 50 ms of 1 second, then play beyond 1.3 seconds. Chromium and probe durations agreed within 50 ms. All eight previews reported zero request or page errors. Import verification and before/after hashes passed for both originals in every case.
+
+An initial in-page HEAD request for the MIME type caused aborted requests during the test. Moving this diagnostic to Playwright's request client isolated it from the media player. Error checks remained enabled. These short probes do not establish support for all streams or browser builds.
+
+For the private pilot, `python prepare_pilot.py verify <id>` and `python studio_tool.py preflight <id>` passed with the placeholder. The interactive preview showed the expected text at each original cue midpoint and hid the caption before and after the subtitled interval. A separate timing check found no issues in the proposed scene and event plan. Production approval, review in motion and encoded output checks remain open. Private evidence stays outside Git.
