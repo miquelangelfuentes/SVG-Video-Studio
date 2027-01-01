@@ -1,6 +1,8 @@
 # Turn 20 — stable release preparation
 
-Status: not ready for a stable v1.0 release. Windows acceptance passed for the development fixture. The narrated pilot is under review. Do not create a stable tag or claim production readiness while the remaining gates are open. No stable release has been created.
+The first local candidate is `1.0.0-rc.1`. Its version is recorded in package.json, README.md and CHANGELOG.md. Keep the candidate archive and checksum bound to its exact commit. No stable tag or release has been created.
+
+Changing package.json also changes the toolkit and render fingerprints. Even a version-only change requires fresh Windows acceptance and private pilot evidence. Keep earlier reports and outputs separate, and check the new version before any release decision.
 
 ## Finish locally, in this order
 

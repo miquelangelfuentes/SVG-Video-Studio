@@ -1,10 +1,12 @@
 # SVG Video Studio
 
+**1.0.0-rc.1** · Local release candidate for testing. Start with the [Windows instructions](docs/WINDOWS.md) and [known limitations](CHANGELOG.md). The archive excludes runtime tools, fonts, recorded media and private projects.
+
 An independent, local-first toolkit for producing narrated educational videos from editable SVG scenes, existing audio and SRT subtitles. No paid rendering service, AI API, Remotion or GSAP. Code: GPL-3.0-only. Original educational content can use CC BY 4.0; check each asset's rights before publishing.
 
 ## Quick start
 
-Install Python 3.10+ (3.13 tested for non-browser checks), Node.js 22+ for tests, FFmpeg/ffprobe with libx264, and an open-source Chromium build. Use a virtual environment and install the pinned Playwright package. If no system Chromium is available, `python -m playwright install chromium` downloads a compatible browser. `CHROMIUM_PATH` can point to an existing Chromium executable. On Windows, use PowerShell and set `$env:CHROMIUM_PATH` if needed. Install DejaVu Sans or choose an approved open font; pin its version for production. Installation needs internet; rendering is local.
+Install Python 3.10+ (3.13 tested for non-browser checks), Node.js 22+ with npm and Git for tests, FFmpeg/ffprobe with libx264, and an open-source Chromium build. Use a virtual environment and install the pinned Playwright package. If no system Chromium is available, `python -m playwright install chromium` downloads a compatible browser. `CHROMIUM_PATH` can point to an existing Chromium executable. On Windows, use PowerShell and set `$env:CHROMIUM_PATH` if needed. Install DejaVu Sans or choose an approved open font; pin its version for production. Installation needs internet; rendering is local.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -136,4 +138,4 @@ Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to chec
 
 ## Stable release preparation (turn 20)
 
-The narrated pilot and eight independent cases have run. The [distribution audit](docs/DEPENDENCIES.md) covers a source-only archive. Keep tools, fonts, generated files and pilot materials separate. The dated pilot assessment, rights decisions, final release review and explicit authorization remain open. See the [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks local evidence without publishing or tagging anything.
+The narrated pilot and eight independent cases have run. The [distribution audit](docs/DEPENDENCIES.md) covers a source-only archive. Keep tools, fonts, generated files and pilot materials separate. The release decision requires current pilot evidence, rights review and explicit authorization. See the [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks local evidence without publishing or tagging anything.

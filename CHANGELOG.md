@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — v1.0 preparation
+## 1.0.0-rc.1 — 2027-01-01
 
-Development snapshot. The Windows fixture passed and the narrated pilot was rendered and revised. Human assessment and the release decision remain open.
+First local candidate for testing. The private narrated tutorial and review records are excluded.
 
 - Local, editable, deterministic SVG rendering with original audio and SRT preservation.
 - Private project import, cue index and source integrity checks.
@@ -13,6 +13,13 @@ Development snapshot. The Windows fixture passed and the narrated pilot was rend
 - Streaming MP4/WebM output, bounded optional frame cache and render manifests.
 - Windows setup/acceptance tooling and private pilot preparation and evaluation.
 - Evidence-bound release checker, explicit manual release decision and handoff.
+
+### Known limits
+
+- The archive requires separately supplied tools and fonts. The cached installation used an existing Windows host. It did not simulate a disconnected bare machine.
+- Geometry and caption checks sample selected frames. Text transitions, speech alignment, image contrast and viewing conditions still need human review.
+- Export a timeline draft and apply it explicitly to persist edits. Use trusted scene code only.
+- An archive cannot supply the private acceptance records or Git history required for a release decision. A stable release requires separate authorization.
 
 ### 2027-01-01 — Source distribution audit
 

@@ -22,6 +22,6 @@ For each observed defect, record its scene, timestamp, severity, expected and ac
 
 Use the eight cases in SKILL-EVALUATION.md in independent local Codex sessions, record the actual results and revise the skill if needed. The automated evidence checker is not a substitute for these cases or teacher/viewer feedback. Do not make a learning-effectiveness claim without an appropriate study. Obtain explicit publication permission separately; evidence_consistent does not authorize publication or certify v1.0.
 
-## Current evidence
+## Current evidence for 1.0.0-rc.1
 
-The Windows fixture passed on 2027-01-01. The author approved the sample and reported issues with the complete video. Corrections, retests and viewing conditions are recorded privately. The eight [skill cases](SKILL-EVALUATION.md) have run. The signed-off assessment of the full export and rights clearance remain open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).
+The author approved the sample, reported issues with the complete video and reviewed a revised cut. Corrections, viewing conditions and the scope of consent are recorded privately. The eight [skill cases](SKILL-EVALUATION.md) have run. Verify the exact encoded file covered by each assessment. A new encode requires its own playback check and human confirmation. Private review does not grant public media rights. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).

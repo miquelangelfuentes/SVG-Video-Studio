@@ -1,6 +1,6 @@
 # Development roadmap
 
-Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revised after author feedback. Turn 19 playback and workflow checks have run. Human assessment and release remain open. See [validation](VALIDATION.md) for the separate fixture and pilot checks.
+Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revised after author feedback. Turn 19 playback and workflow checks have run. The release decision remains open. See [validation](VALIDATION.md) for the separate fixture and pilot checks.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 | 6. Portfolio | Thirteen patterns, local gallery and pilot assets reviewed | Recheck the register as new tutorials arrive |
 | 7. Codex skill | Used for the narrated pilot and evaluated in eight independent sessions | Compare future revisions against the recorded cases |
 | 8. QA | Revised export and synchronized captions checked in Chromium | Verify physical phone and projection use |
-| 9. Real pilot | Author feedback recorded and corrections retested privately | Obtain dated assessment and rights decisions |
+| 9. Real pilot | Author feedback recorded and corrections retested privately | Verify assessment scope and rights for each export |
 | 10. Refinement | Standalone player optimized and tested in four full runs | Complete pilot assessment and manual release decision |
 
 ## Milestones executed
@@ -70,8 +70,8 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 
 - Turn 20: audited source-only distribution and reachable history, tested a fresh archive with cached inputs and documented exceptions. A runtime bundle is outside the reviewed scope. Keep the Git contact metadata decision separate from the archive review.
 
-## Next milestone — finish the private assessment
+## Candidate 1.0.0-rc.1
 
-1. Check fades, reading distance and subtitle legibility on a physical phone and in projection. Record any corrections and repeat affected checks under [PILOT.md](PILOT.md).
-2. Resolve rights and obtain the authorized reviewer's dated decisions and individual ratings against the current files. Repeat [PILOT-EVALUATION.md](PILOT-EVALUATION.md) with the actual Windows report.
-3. Before publishing Git history, review author and committer contact details. Repeat the archive checks for any changed tree, refresh the evidence on the final versioned commit, and obtain the six decisions and explicit authorization under [RELEASE.md](RELEASE.md).
+1. Retain the private review of the revised pilot, including the three educational animations, viewing feedback and rights scope. Distinguish the reviewed reference video from a fresh toolkit export when evaluating [pilot evidence](PILOT-EVALUATION.md).
+2. Keep the clean archive, exact Git tree, Windows results, render evidence and open decisions together in the private candidate record. Repeat checks after any change to the version or sources.
+3. Before publishing Git history, resolve the author and committer contact details. Obtain the six release decisions and explicit authorization under [RELEASE.md](RELEASE.md).

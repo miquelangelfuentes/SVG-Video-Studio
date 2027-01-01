@@ -227,3 +227,9 @@ Exported 3f0edff with Git and installed into an empty virtual environment with s
 The first run passed 12 of 13 integration stages. A test creating a temporary repository failed because the restricted session PATH omitted Git. Added Git to the documented prerequisites. A fresh extraction with Git on the session PATH passed 9 diagnostics, 13 integration stages, 44 JavaScript tests, 29 Python tests, compilation and both smoke tests. No system policy or runtime code changed.
 
 The [source-only audit](DEPENDENCIES.md) records the licence and provenance exceptions. Retain the exact source manifest, sampled modules, notice index, playback results and subsequent commit checks locally. This test makes no claim about disconnected installation, human pilot approval or the right to redistribute any runtime.
+
+## Candidate 1.0.0-rc.1
+
+The revised external edit had a different MP4 digest and an identical SRT. Recovered its eight scenes and 53 events in a separate private project. Verified the original audio, subtitles, cue index and ten source documents. Preflight found no issues and verified three registered PNGs. The new package version invalidates the previous toolkit fingerprints.
+
+Record the final Windows checks, archive comparison, encoded playback and evaluator results outside Git against the exact candidate commit. The previous revision's acceptance report cannot be reused for this candidate. Retain both video hashes and distinguish author feedback on the external edit from technical results on the new export.
