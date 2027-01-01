@@ -13,7 +13,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 | 7. Codex skill | Used for the narrated pilot and evaluated in eight independent sessions | Compare future revisions against the recorded cases |
 | 8. QA | Revised export and synchronized captions checked in Chromium | Verify physical phone and projection use |
 | 9. Real pilot | Author feedback recorded and corrections retested privately | Verify assessment scope and rights for each export |
-| 10. Refinement | Standalone player optimized and tested in four full runs | Complete pilot assessment and manual release decision |
+| 10. Refinement | Standalone player optimized and tested in four full runs | Verify the version-bound evidence and obtain a manual release decision |
 
 ## Milestones executed
 - v0.1: initial engine, preview, guides, skill, portfolio and tests published.
@@ -70,8 +70,8 @@ Turn 17 passed on Windows 11 on 2027-01-01. The complete turn 18 pilot was revis
 
 - Turn 20: audited source-only distribution and reachable history, tested a fresh archive with cached inputs and documented exceptions. A runtime bundle is outside the reviewed scope. Keep the Git contact metadata decision separate from the archive review.
 
-## Candidate 1.0.0-rc.1
+## Version 1.0.0
 
-1. Retain the private review of the revised pilot, including the three educational animations, viewing feedback and rights scope. Distinguish the reviewed reference video from a fresh toolkit export when evaluating [pilot evidence](PILOT-EVALUATION.md).
-2. Keep the clean archive, exact Git tree, Windows results, render evidence and open decisions together in the private candidate record. Repeat checks after any change to the version or sources.
-3. Before publishing Git history, resolve the author and committer contact details. Obtain the six release decisions and explicit authorization under [RELEASE.md](RELEASE.md).
+- Completed a private review of the revised release candidate. The reviewer confirmed the six pilot criteria and assessed all five dimensions. The pilot and its original inputs remain private.
+- Preserved the public base and prepared the unpublished changes with the repository contributor’s existing GitHub privacy address. Original development history remains separate.
+- Keep the refreshed Windows, archive, rendering and assessment records outside the public tree. Follow [RELEASE.md](RELEASE.md) for the six human decisions, consent to publish the reviewed history and verification of any authorized publication.

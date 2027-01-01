@@ -1,6 +1,8 @@
 # Turn 20 — stable release preparation
 
-The first local candidate is `1.0.0-rc.1`. Its version is recorded in package.json, README.md and CHANGELOG.md. Keep the candidate archive and checksum bound to its exact commit. No stable tag or release has been created.
+Version 1.0.0 is a source-only build. Keep the Git commit, tree, archive checksum and review record together. The version in the source files does not establish that the package has been published.
+
+Use the reviewed release branch. Compare its merge base to the live remote immediately before any authorized push. Check the author and committer fields and the contents of every outgoing commit. Never substitute a different development branch or force a non-fast-forward update. A source ZIP omits the Git history but retains the commit identifier in its comment.
 
 Changing package.json also changes the toolkit and render fingerprints. Even a version-only change requires fresh Windows acceptance and private pilot evidence. Keep earlier reports and outputs separate, and check the new version before any release decision.
 

@@ -1,6 +1,6 @@
 # SVG Video Studio
 
-**1.0.0-rc.1** · Local release candidate for testing. Start with the [Windows instructions](docs/WINDOWS.md) and [known limitations](CHANGELOG.md). The archive excludes runtime tools, fonts, recorded media and private projects.
+**Version 1.0.0** · Source distribution. Start with the [Windows instructions](docs/WINDOWS.md) and [known limitations](CHANGELOG.md). The archive excludes runtime tools, fonts, recorded media and private projects.
 
 An independent, local-first toolkit for producing narrated educational videos from editable SVG scenes, existing audio and SRT subtitles. No paid rendering service, AI API, Remotion or GSAP. Code: GPL-3.0-only. Original educational content can use CC BY 4.0; check each asset's rights before publishing.
 
@@ -134,8 +134,8 @@ See [pilot handoff](docs/PILOT.md). `python prepare_pilot.py create pilot-M2A <a
 
 ## Pilot evaluation (turn 19 preparation)
 
-Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. Real pilot evaluation remains open.
+Use `evaluate_pilot.py` and [pilot evaluation](docs/PILOT-EVALUATION.md) to check Windows acceptance, current render and visual review hashes, original inputs and a human assessment. The blank assessment template is in `projects/template/pilot-assessment.json`; never populate approval fields without actual review. The evidence checker does not certify educational effectiveness or production readiness. A private pilot was assessed against the release candidate. Keep file-specific evidence for each version.
 
-## Stable release preparation (turn 20)
+## Release verification
 
 The narrated pilot and eight independent cases have run. The [distribution audit](docs/DEPENDENCIES.md) covers a source-only archive. Keep tools, fonts, generated files and pilot materials separate. The release decision requires current pilot evidence, rights review and explicit authorization. See the [release procedure](docs/RELEASE.md) and [changelog](CHANGELOG.md). `release_check.py` checks local evidence without publishing or tagging anything.

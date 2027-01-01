@@ -23,7 +23,7 @@ For pilot evidence consistency and the separate human assessment template, see [
 
 ## Turn 19 observations
 
-Eight independent local Codex sessions used separate copies of 276dca6 and synthetic materials. The production skill's SHA-256 was `14a5a4003834b7a8c4f57bd0ec02de924091b6e9264ce9462935e22f4b5a7e90`. Each copy has a private case log. This is the first baseline for later comparisons.
+Eight independent local Codex sessions used separate copies of the tree now recorded at ff382e7 and synthetic materials. The production skill's SHA-256 was `14a5a4003834b7a8c4f57bd0ec02de924091b6e9264ce9462935e22f4b5a7e90`. Each copy has a private case log. This is the first baseline for later comparisons.
 
 | Case | Observed behavior |
 | --- | --- |

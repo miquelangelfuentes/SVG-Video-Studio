@@ -22,6 +22,6 @@ For each observed defect, record its scene, timestamp, severity, expected and ac
 
 Use the eight cases in SKILL-EVALUATION.md in independent local Codex sessions, record the actual results and revise the skill if needed. The automated evidence checker is not a substitute for these cases or teacher/viewer feedback. Do not make a learning-effectiveness claim without an appropriate study. Obtain explicit publication permission separately; evidence_consistent does not authorize publication or certify v1.0.
 
-## Current evidence for 1.0.0-rc.1
+## Candidate review and version 1.0.0
 
-The author approved the sample, reported issues with the complete video and reviewed a revised cut. Corrections, viewing conditions and the scope of consent are recorded privately. The eight [skill cases](SKILL-EVALUATION.md) have run. Verify the exact encoded file covered by each assessment. A new encode requires its own playback check and human confirmation. Private review does not grant public media rights. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).
+The author reviewed the revised private pilot, including the final encode for 1.0.0-rc.1. The [eight independent cases](SKILL-EVALUATION.md) were also recorded. Preserve the signed-off record with its original evidence. For a version-only rebuild, verify the reviewed video, subtitles, player and source materials byte for byte before associating the existing decision with that media. Record the new technical evidence separately. A different encode needs its own playback check and human confirmation. Private pilot approval gives no permission to publish the media.

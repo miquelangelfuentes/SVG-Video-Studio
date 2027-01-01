@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.0.0-rc.1 — 2027-01-01
+## 1.0.0
 
-First local candidate for testing. The private narrated tutorial and review records are excluded.
+First source distribution of the local SVG production workflow. The private narrated tutorial and assessment files are excluded.
+
+The engine and dependencies match 1.0.0-rc.1. The final source updates version metadata, documentation and references to the reviewed Git history. Revalidate each extracted archive using [the Windows procedure](docs/WINDOWS.md).
 
 - Local, editable, deterministic SVG rendering with original audio and SRT preservation.
 - Private project import, cue index and source integrity checks.
@@ -32,4 +34,4 @@ First local candidate for testing. The private narrated tutorial and review reco
 - Added local DejaVu Sans support and measured rendered fonts. Isolated gallery navigation from preview audio.
 - Verified selective cache invalidation and restoration. All 43 JavaScript and 28 Python tests, both smoke tests and all 13 integration stages passed on Windows 11.
 
-See docs/ROADMAP.md, docs/VALIDATION.md and docs/RELEASE.md for remaining gates.
+See [validation](docs/VALIDATION.md) for the historical results and [release verification](docs/RELEASE.md) for the manual decision procedure.
