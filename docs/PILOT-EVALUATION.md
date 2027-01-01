@@ -24,4 +24,4 @@ Use the eight cases in SKILL-EVALUATION.md in independent local Codex sessions, 
 
 ## Current evidence
 
-The Windows fixture passed on 2027-01-01. The report was checked against the toolkit hashes. No narrated pilot or human evaluation has been supplied. Turn 19 remains open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).
+The Windows fixture passed on 2027-01-01. The full private pilot has reached review. The author approved the two-scene sample. Human assessment of the complete export remains open. See [VALIDATION.md](VALIDATION.md) and [RELEASE.md](RELEASE.md).

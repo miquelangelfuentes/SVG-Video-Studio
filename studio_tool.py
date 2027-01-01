@@ -127,7 +127,7 @@ def review(id,width,height):
                 result=page.evaluate('window.studio.reviewVisual()')
                 caption=page.evaluate('window.studio.reviewCaption()')
                 result['issues']+=caption['issues'];result['caption_status']=caption['status']
-                frame=f'{i:03d}.png';page.screenshot(path=str(out/frame))
+                frame=f'{i:03d}.png';page.screenshot(path=str(out/frame),full_page=m.get('captionPlacement')=='below')
                 report['frames'].append({'time':t,'frame':n,'scene':scene,'image':frame,'sha256':file_digest(out/frame),**result})
             page.evaluate('window.studio.renderAt(1)');a=page.screenshot();page.evaluate('window.studio.renderAt(0)');page.evaluate('window.studio.renderAt(1)');b=page.screenshot()
             if hashlib.sha256(a).digest()!=hashlib.sha256(b).digest(): errors.append('Repeated frame differs')

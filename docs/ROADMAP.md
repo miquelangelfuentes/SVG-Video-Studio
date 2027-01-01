@@ -1,6 +1,6 @@
 # Development roadmap
 
-Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated pilot. Turns 18–20 remain open. See [validation](VALIDATION.md) for the scope of the silent fixture.
+Turn 17 passed on Windows 11 on 2027-01-01. Turn 18 has reached private review of the complete narrated pilot. Human assessment and release remain open. See [validation](VALIDATION.md) for the separate fixture and pilot checks.
 
 | Phase | Status | Acceptance / remaining work |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated p
 | 6. Portfolio | Thirteen patterns and local animated gallery implemented | Windows gallery controls verified. Review real assets and responsive layout |
 | 7. Codex skill | Consolidated repo-local workflow and evaluation protocol | Execute agent evaluation cases and test on actual tutorial |
 | 8. QA | Visual and temporal preflight, asset inventory and caption geometry hooks implemented | Demo geometry measured. Review semantic synchronization and final pilot renders |
-| 9. Real pilot | Style approved for a private sample. Two narrated scenes rendered and checked | Review motion with the author before producing and inspecting the complete tutorial |
+| 9. Real pilot | Author approved the sample. Full narrated timeline produced privately | Review the complete video with the author, including captions and playback on target devices |
 | 10. Refinement | Streaming, cache, exports, provenance, Windows setup and release evidence tooling implemented | Complete real pilot and review, skill cases, licence audit and manual release decision |
 
 ## Milestones executed
@@ -60,9 +60,9 @@ Turn 17 passed on Windows 11 on 2027-01-01. The next milestone is the narrated p
 
 - Turn 18 sample: prepared two private layouts with synchronized motion, a configurable local preview and verified Full HD exports. The full pilot remains open.
 
-## Next milestone — turn 18, private narrated pilot
+## Next milestone — review the full pilot
 
 1. Resume the existing private project with `prepare_pilot.py verify <id>`. Recheck the local acceptance evidence, source register and private review log. Keep the original narration, subtitles and sources unchanged.
-2. Review the two-scene sample with the author, especially the timing of the separate reveals, subtitle readability and the transition between scenes. Record requested changes or approval in the private review log.
-3. Apply feedback and confirm the remaining storyboard before producing the full timeline. Follow [PILOT.md](PILOT.md) and the repository educational-video skill. Use the complete original recording and SRT, preserving their hashes.
-4. Review the complete draft and final output, then follow [PILOT-EVALUATION.md](PILOT-EVALUATION.md). Independent skill cases, distribution audit, final evidence and explicit release authorization remain required under [RELEASE.md](RELEASE.md).
+2. Obtain feedback on the full export with sound and separate captions on the intended devices. Record time references, observations, permissions and corrections privately. Retest any edits using [PILOT.md](PILOT.md).
+3. Run the turn 19 checks in [PILOT-EVALUATION.md](PILOT-EVALUATION.md). Keep human ratings pending until an authorized reviewer has assessed the actual export.
+4. Independent skill cases, distribution audit, final evidence and explicit release authorization remain required under [RELEASE.md](RELEASE.md).

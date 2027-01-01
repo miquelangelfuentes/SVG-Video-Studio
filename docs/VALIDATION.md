@@ -180,3 +180,11 @@ The approved style was tested on a separate two-scene excerpt. The sample copied
 - Both final reviews measured 146 frames each with zero reported issues, including 123 active caption measurements per review. Separately checked the exported layouts across the frame timeline. Transitional opacity remains outside the static contrast check. Verified output hashes, decoded frame counts, stereo audio, normal-speed Chromium playback without dropped frames and the original input hashes. Open captions apply to one private viewing copy only. A fixed full-height export does not reserve space for external overlay subtitles.
 
 Author review of the sample is pending. No complete narrated pilot, release assessment or distribution approval is implied.
+
+## Turn 18 — complete private pilot
+
+The author subsequently approved the sample and requested the complete production. The studio now supports optional captions below the canvas. Frame capture defers audio loading to the encoder. Repeated the Windows acceptance run after these changes. All nine diagnostics, 13 stages, 44 JavaScript tests and 29 Python tests passed, including both smoke workflows. Checked both short fixture exports and verified the current toolkit hashes.
+
+Reviewed and rendered the full timeline at 640×360 and 1920×1080 with incremental capture. The draft reported intersections between line boxes in two multiline labels. The glyphs remained separate on inspection. The final review measured 609 samples, including 514 active caption measurements, without geometry warnings or errors. Verified the decoded Full HD H.264 and stereo AAC streams, original input hashes, identical subtitle sidecar, source hashes and screenshot hashes.
+
+The private player uses a separate caption area. Checked all cue midpoints and scene seeks. Paused on a comparison and compared image pixels with captions enabled and disabled at desktop, fullscreen and simulated mobile sizes, including reduced motion. Physical device and projection review, rights clearance and human assessment remain open. No pilot assets are included in the repository.

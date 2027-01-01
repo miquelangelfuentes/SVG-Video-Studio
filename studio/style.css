@@ -9,3 +9,5 @@ body.render.qa-captions #caption:not([hidden]){display:block!important}
 @font-face{font-family:"DejaVu Sans";font-weight:400;src:local("DejaVu Sans"),url("fonts/DejaVuSans.ttf") format("truetype")}
 @font-face{font-family:"DejaVu Sans";font-weight:700;src:local("DejaVu Sans Bold"),url("fonts/DejaVuSans-Bold.ttf") format("truetype")}
 #caption{font-family:"DejaVu Sans",sans-serif}
+#caption[data-placement="below"]{position:static;width:100%;overflow-wrap:anywhere;line-height:1.15;background:#fff;color:#111;min-height:3.3em}
+body:has(#caption[data-placement="below"]){scrollbar-gutter:stable}
